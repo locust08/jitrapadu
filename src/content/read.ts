@@ -1,5 +1,5 @@
 import { getEmDashCollection, getEmDashEntry, getMenu } from 'emdash'
-import type { NavItem, PageData, PageKey, Partner, SiteData } from './types'
+import type { NavItem, PageData, PageKey, Partner, Project, SiteData, SolutionSlug } from './types'
 
 export class ContentError extends Error {}
 
@@ -36,3 +36,8 @@ export async function readAll<T>(collection: string, orderBy: Record<string, 'as
 }
 
 export const getPartners = () => readAll<Partner>('partners', { display_order: 'asc' })
+
+export async function getProjects(solution?: SolutionSlug): Promise<Project[]> {
+  const projects = await readAll<Project>('projects', { display_order: 'asc' })
+  return solution ? projects.filter(project => project.solution === solution) : projects
+}

@@ -1,0 +1,27 @@
+---
+import { present } from '../content/rules'
+import FigmaIcon from './FigmaIcon.astro'
+interface Props { items?: { question?: string; answer?: string }[] }
+const items = (Astro.props.items ?? []).filter(item => present(item.question))
+---
+<div class="tower-faq-list relative flex w-full shrink-0 flex-col items-start md:w-[1053px]" data-node-id="92:449">
+  {items.map((item, index) => {
+    const open = index === 0
+    return <div data-open={String(open)} class:list={['tower-faq-row flex w-full flex-col gap-0 border-b border-solid border-[#c5ced8] p-[24px] font-sans md:p-[40px]', open ? 'rounded-[16px] bg-[#007cf8] text-white' : 'text-[#102033]']}>
+      <h3 class="w-full">
+        <button type="button" id={`faq-question-${index}`} aria-expanded={String(open)} aria-controls={`faq-answer-${index}`} class="flex w-full cursor-pointer items-center gap-[10px] text-left text-[18px] leading-[26px] font-semibold tracking-[-0.3px] focus-visible:outline-2 focus-visible:outline-offset-4 md:text-[24px] md:leading-[32px]">
+          <span class="min-w-0 flex-1">{item.question}</span>
+          <FigmaIcon name="arrow-down" class={`tower-faq-arrow shrink-0 ${open ? 'text-[#e8f3ff]' : ''}`} />
+        </button>
+      </h3>
+      <div id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`} aria-hidden={String(!open)} inert={!open} class:list={['tower-faq-panel w-full', { 'is-open': open }]}>
+        <div class="tower-faq-panel-inner">
+          <p class="tower-faq-answer w-full text-[16px] leading-[26px] font-normal md:text-[18px] md:leading-[30px]">{item.answer}</p>
+        </div>
+      </div>
+    </div>
+  })}
+</div>
+<script>
+  import '../scripts/faq'
+</script>

@@ -62,7 +62,26 @@ export type FactoryData = Seo & {
   benefits_title?: string; benefits: Rows<Card>
 }
 
+export type SolutionSlug = 'telecom-tower-monopole' | 'rapid-deployment-system' | 'smart-pole-lamp-pole'
+export type Project = {
+  slug: string; title: string; location?: string; solution: SolutionSlug; description?: string
+  image?: ImageValue; gallery?: { image?: ImageValue; alt?: string }[]
+}
+export type SolutionData = Seo & {
+  hero_images: Rows<{ image?: ImageValue }>; title: string
+  intro_eyebrow?: string; intro_title?: string; intro_image?: ImageValue; intro_copy: Rows<{ text?: string }>; main_image?: ImageValue
+  products_title?: string; products_text?: string; products: Rows<{ title?: string; text?: string; image?: ImageValue; overlay?: ImageValue }>
+  steps_eyebrow?: string; steps_title?: string; steps: Rows<Card>
+  applications_title?: string; applications_text?: string; applications: Rows<Card>
+  featured_title?: string; featured_text?: string; featured_link_label?: string
+  faq_eyebrow?: string; faq_title?: string; faqs: Rows<{ question?: string; answer?: string }>
+  cta_title?: string; cta_text?: string
+}
+
 export interface PageData {
+  solution_tower: SolutionData
+  solution_rds: SolutionData
+  solution_smart: SolutionData
   factory: FactoryData
   about: AboutData
   home: HomeData

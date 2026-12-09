@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro'
+import '../styles/tower-fluid.css'
+import '../styles/solution-fluid.css'
+import { getPage, getProjects } from '../content/read'
+import { imageSrc, lines, present } from '../content/rules'
+import type { SolutionSlug } from '../content/types'
+import Faq from './Faq.astro'
+import FigmaIcon from './FigmaIcon.astro'
+import FoldText from './FoldText.astro'
+import ProjectCard from './ProjectCard.astro'
+import ProjectGallery from './ProjectGallery.astro'
+import ShaderFill from './ShaderFill.astro'
+
+interface Props { solution: SolutionSlug; name: 'solution_tower' | 'solution_rds' | 'solution_smart'; page: string; title?: string; description?: string }
+const { solution, name, page, title, description } = Astro.props
+const [data, projects] = await Promise.all([getPage(name), getProjects(solution)])
+// The tower page is its own Figma composition; the other two share one.
+const tower = solution === 'telecom-tower-monopole'
+const rds = solution === 'rapid-deployment-system'
+const color = { r: .9450980424880981, g: .9450980424880981, b: .9450980424880981, a: 1 }
+const workflowRings = { falloff: 2.299999952316284, inverseFalloff: false, ringCount: 30, offset: 1, shape: 1, transform: { x: .8832286596298218, y: 64.27672576904297, radius: 28.776113510131836, angle: 0 }, color }
+const faqRings = { falloff: 2.299999952316284, inverseFalloff: false, ringCount: 30, offset: 1, shape: 1, transform: { x: 50, y: 100, radius: 22.97724151611328, angle: -90 }, color }
+---
+<Base page={page} canvas={tower ? 'tower-page' : 'tower-page additional-solution'} title={title} description={description} seo={data.seo} cta={{ title: data.cta_title, text: data.cta_text }}>
+  <section class="tower-hero page-banner">
+    <div class="tower-hero-images" aria-hidden="true">{(data.hero_images ?? []).map(row => imageSrc(row.image) && <img src={imageSrc(row.image)} alt="" />)}</div>
+    <div class="tower-shell"><h1 data-reveal><FoldText text={data.title} /></h1></div>
+  </section>
+  <section class="tower-shell tower-section tower-intro">
+    <div class="tower-intro-copy" data-reveal>{present(data.intro_eyebrow) && <p class="tower-eyebrow">{data.intro_eyebrow}</p>}{present(data.intro_title) && <h2><FoldText text={data.intro_title} /></h2>}</div>
+    <div class="tower-intro-detail">
+      {imageSrc(data.intro_image) && (tower
+        ? <img data-reveal src={imageSrc(data.intro_image)} alt={data.intro_image?.alt ?? ''} />
+        : <div class="solution-intro-image"><img src={imageSrc(data.intro_image)} alt={data.intro_image?.alt ?? ''} /></div>)}
+      <div data-reveal>{(data.intro_copy ?? []).filter(row => present(row.text)).map(row => <p>{row.text}</p>)}</div>
+    </div>
+    <div class="tower-intro-main" data-reveal>{imageSrc(data.main_image) && <img src={imageSrc(data.main_image)} alt={data.main_image?.alt ?? ''} />}</div>
+  </section>
+  <section class="tower-section tower-muted"><div class="tower-shell">
+    <div class="tower-section-heading" data-reveal>{present(data.products_title) && <h2><FoldText text={data.products_title} /></h2>}{present(data.products_text) && <p>{data.products_text}</p>}</div>
+    <div class:list={['tower-products', !tower && ['solution-products', rds ? 'rds-product-images' : 'smart-product-images']]}>
+      {(data.products ?? []).map(product => <article class="tower-product" data-card data-reveal>
+        {present(product.title) && <h3>{product.title}</h3>}
+        {imageSrc(product.image) && <div class="tower-product-image" data-card-image><img src={imageSrc(product.image)} alt={product.title ?? ''} />{imageSrc(product.overlay) && <img class="rds-single-overlay" src={imageSrc(product.overlay)} alt="" />}</div>}
+        {present(product.text) && <p>{product.text}</p>}
+      </article>)}
+    </div>
+  </div></section>
+  <section class="tower-section tower-workflow">
+    {(tower || rds) && <div class="tower-pattern" aria-hidden="true"><ShaderFill class="absolute" params={workflowRings} /></div>}
+    <div class="tower-shell tower-workflow-layout">
+      <div class="tower-workflow-heading"><div data-reveal>{present(data.steps_eyebrow) && <p class="tower-eyebrow">{data.steps_eyebrow}</p>}{present(data.steps_title) && <h2><FoldText text={lines(data.steps_title).join('\n')} /></h2>}</div></div>
+      <ol class="tower-steps">{(data.steps ?? []).map((step, index) => <li data-reveal>
+        <div class="tower-step-icon" aria-hidden="true">{imageSrc(step.icon) && <span style={`mask-image:url("${imageSrc(step.icon)}")`}></span>}</div>
+        <div><p class="tower-step-number">Step {index + 1}:</p>{present(step.title) && <h3>{step.title}</h3>}{present(step.text) && <p>{step.text}</p>}</div>
+      </li>)}</ol>
+    </div>
+  </section>
+  <section class="tower-section tower-muted"><div class="tower-shell">
+    <div class="tower-section-heading" data-reveal>{present(data.applications_title) && <h2><FoldText text={data.applications_title} /></h2>}{present(data.applications_text) && <p>{data.applications_text}</p>}</div>
+    <div class:list={['tower-applications', !tower && 'solution-application-slots']}>
+      {(data.applications ?? []).map(application => <article data-card data-reveal>
+        {tower
+          ? <div data-card-image>{imageSrc(application.image) && <img src={imageSrc(application.image)} alt="" />}</div>
+          : <div class="solution-application-image" aria-hidden="true">{imageSrc(application.image) && <img src={imageSrc(application.image)} alt="" data-card-image />}</div>}
+        {present(application.title) && <h3>{application.title}</h3>}
+      </article>)}
+    </div>
+  </div></section>
+  {projects.length > 0 && <section class="tower-section tower-shell" id={tower ? 'featured-projects' : undefined}>
+    <div class="tower-featured-heading">
+      <div data-reveal>{present(data.featured_title) && <h2><FoldText text={data.featured_title} /></h2>}{present(data.featured_text) && <p>{data.featured_text}</p>}</div>
+      {present(data.featured_link_label) && <a class="tower-project-label" href={`/portfolio/${solution}/`}>{data.featured_link_label} <FigmaIcon name="arrow-right" /></a>}
+    </div>
+    <div class="tower-projects">{projects.map(project => <ProjectCard project={project} />)}</div>
+  </section>}
+  <section class="tower-section tower-faq">
+    <div class="tower-pattern" aria-hidden="true"><ShaderFill class="absolute" params={faqRings} /></div>
+    <div class="tower-shell">
+      <div class="tower-section-heading" data-reveal>{present(data.faq_eyebrow) && <p class="tower-eyebrow">{data.faq_eyebrow}</p>}{present(data.faq_title) && <h2><FoldText text={data.faq_title} /></h2>}</div>
+      <Faq items={data.faqs} />
+    </div>
+  </section>
+  <ProjectGallery slot="after" />
+</Base>

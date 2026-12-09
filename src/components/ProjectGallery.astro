@@ -1,0 +1,29 @@
+---
+import '../styles/project-gallery.css'
+import Icon from './Icon.astro'
+---
+<dialog class="project-gallery" aria-labelledby="project-dialog-title">
+  <button type="button" class="project-gallery-close" aria-label="Close project" autofocus><Icon name="x" size={24} /></button>
+  <div class="project-gallery-layout">
+    <div class="project-gallery-media">
+      <div class="project-gallery-stage">
+        <img class="project-gallery-photo" alt="" />
+        <div class="project-gallery-controls">
+          <button type="button" data-step="-1" aria-label="Previous project image"><Icon name="arrow-left" size={22} /></button>
+          <p role="status" aria-live="polite"></p>
+          <button type="button" data-step="1" aria-label="Next project image"><Icon name="arrow-right" size={22} /></button>
+        </div>
+      </div>
+      <div class="project-gallery-thumbnails" aria-label="Choose project image"></div>
+    </div>
+    <div class="project-gallery-copy">
+      <p class="project-gallery-category"></p>
+      <h2 id="project-dialog-title"></h2>
+      <dl><div><dt>Location</dt><dd data-field="location"></dd></div><div><dt>Structure</dt><dd data-field="structure"></dd></div></dl>
+      <a href="/contact-us">Discuss a similar project<Icon name="arrow-right" size={18} /></a>
+    </div>
+  </div>
+</dialog>
+<script>
+  import '../scripts/gallery'
+</script>

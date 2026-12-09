@@ -1,0 +1,520 @@
+{
+  "tower": {
+    "title": "Telecom Tower & Monopole Solutions",
+    "intro_eyebrow": "Built for High-Performance Connectivity",
+    "intro_title": "Strong, Reliable and Customisable Tower Infrastructure for Telco Network Expansion",
+    "hero_images": [
+      "/sites/figma-jitrapadu/shared/fa8df.png",
+      "/sites/figma-jitrapadu/shared/73b9c.png"
+    ],
+    "intro_image": [
+      "/sites/figma-jitrapadu/shared/9c687.png",
+      "Telecommunication tower infrastructure"
+    ],
+    "main_image": [
+      "/sites/figma-jitrapadu/shared/4a624.png",
+      "Jitrapadu tower structure"
+    ],
+    "intro_copy": [
+      "Jitrapadu designs and fabricates telecommunication towers and monopoles for diverse deployment needs, from rural coverage to high-capacity urban sites. Our structures are engineered for strength, durability and long-term performance across Malaysia’s climate and terrain conditions.",
+      "We support tower owners, telcos, infrastructure providers and project partners with solutions that can be tailored by height, load capacity, operator requirements, foundation type and site constraints. With in-house fabrication and experienced project teams, we help clients move from engineering concept to field deployment with greater confidence."
+    ],
+    "products_title": "Product Range",
+    "products_text": "Jitrapadu has worked with telecommunication providers, infrastructure owners, public sector organisations and industry partners across Malaysia and beyond.",
+    "products": [
+      {
+        "title": "Angular Tower",
+        "text": "Lattice tower structures available in 3-legged and 4-legged configurations, ranging from 30m to 120m, with light, medium and heavy-duty classifications.",
+        "image": "/sites/figma-jitrapadu/shared/acfba.png"
+      },
+      {
+        "title": "Mono-pole",
+        "text": "Single-legged tubular tapered structures designed for multi-telco installations, with common height options including 30m, 36m, 45m and 50m.",
+        "image": "/sites/figma-jitrapadu/shared/abfaf.png"
+      },
+      {
+        "title": "Rooftop Unipole",
+        "text": "Compact rooftop structures for sites where ground space is limited but elevated telco coverage is required.",
+        "image": "/sites/figma-jitrapadu/shared/0cb46.png"
+      },
+      {
+        "title": "Guyed Mast",
+        "text": "A cost-effective tower option supported by guy wires, suitable for selected open-space or specialised deployment conditions.",
+        "image": "/sites/figma-jitrapadu/shared/3acd4.png"
+      },
+      {
+        "title": "Radar and Broadcast Tower",
+        "text": "Custom steel tower structures for radar, broadcast and communication-related applications.",
+        "image": "/sites/figma-jitrapadu/shared/2c6e1.png"
+      },
+      {
+        "title": "Camouflage Pole",
+        "text": "A telecom structure designed for urban areas where connectivity blends with the environment.",
+        "image": "/sites/figma-jitrapadu/shared/3feec.png"
+      }
+    ],
+    "steps_eyebrow": "our Steps",
+    "steps": [
+      {
+        "title": "Project Requirement Study",
+        "text": "We begin by reviewing the client’s coverage objective, site location, operator load, required height, timeline and access conditions.",
+        "icon": "/sites/figma-jitrapadu/shared/7aa7e.png"
+      },
+      {
+        "title": "Site and Structural Assessment",
+        "text": "Our team evaluates the site constraints, available footprint, terrain, wind exposure, foundation requirements and surrounding environment.",
+        "icon": "/sites/figma-jitrapadu/shared/38685.png"
+      },
+      {
+        "title": "Engineering Design",
+        "text": "The tower or monopole is designed according to the required height, loading category, telco-sharing capacity and applicable structural standards.",
+        "icon": "/sites/figma-jitrapadu/shared/b84b2.png"
+      },
+      {
+        "title": "Cost Baselining and Proposal",
+        "text": "We prepare a practical solution with technical recommendations, estimated cost, fabrication timeline and deployment approach.",
+        "icon": "/sites/figma-jitrapadu/shared/4234d.png"
+      },
+      {
+        "title": "In-House Fabrication",
+        "text": "Approved designs move into fabrication at our Klang facility, where steel components are cut, formed, welded and prepared for finishing.",
+        "icon": "/sites/figma-jitrapadu/shared/2f0e9.png"
+      },
+      {
+        "title": "Galvanising and Coating",
+        "text": "Steel members are finished according to project specifications, including galvanising and aviation-related coating where required.",
+        "icon": "/sites/figma-jitrapadu/shared/0a76a.png"
+      },
+      {
+        "title": "Site Preparation and Foundation Works",
+        "text": "Depending on the structure type, the site is prepared for conventional concrete foundation or RDS-compatible footing solutions.",
+        "icon": "/sites/figma-jitrapadu/shared/88807.png"
+      },
+      {
+        "title": "Delivery and Structure Erection",
+        "text": "Fabricated components are delivered to site and erected by qualified teams, with safety and alignment checked throughout the process.",
+        "icon": "/sites/figma-jitrapadu/shared/60a46.png"
+      },
+      {
+        "title": "Equipment Integration Support",
+        "text": "We coordinate with relevant telco or equipment teams for antenna, cabinet, cable and supporting infrastructure installation.",
+        "icon": "/sites/figma-jitrapadu/shared/36139.png"
+      },
+      {
+        "title": "Inspection, Handover and Support",
+        "text": "Final checks are carried out before handover, with technical support available for maintenance, optimisation or future upgrades.",
+        "icon": "/sites/figma-jitrapadu/shared/9fde5.png"
+      }
+    ],
+    "applications_title": "Applications & Use Cases",
+    "applications_text": "Our telecom tower and monopole solutions are suitable for new network rollout, capacity expansion, infrastructure sharing and specialised communication needs.",
+    "applications": [
+      {
+        "title": "Greenfield Telecommunication Deployment",
+        "image": "/sites/figma-jitrapadu/shared/dd177.png"
+      },
+      {
+        "title": "Multi-operator Telco-sharing Sites",
+        "image": "/sites/figma-jitrapadu/shared/071f5.png"
+      },
+      {
+        "title": "Rural and Suburban Network Expansion",
+        "image": "/sites/figma-jitrapadu/shared/107b7.png"
+      },
+      {
+        "title": "High-capacity Urban Coverage Sites ",
+        "image": "/sites/figma-jitrapadu/shared/97607.png"
+      },
+      {
+        "title": "Radar and Broadcast Infrastructure",
+        "image": "/sites/figma-jitrapadu/shared/49871.png"
+      },
+      {
+        "title": "Rooftop and Space-constrained Deployments",
+        "image": "/sites/figma-jitrapadu/shared/cbc14.png"
+      },
+      {
+        "title": "Long-term 4G and 5G Infrastructure Support",
+        "image": "/sites/figma-jitrapadu/shared/a07fa.png"
+      }
+    ],
+    "featured_title": "Featured Projects",
+    "featured_text": "Explore selected tower and monopole projects that show our ability to deliver reliable structures for different heights, locations, load requirements and site conditions.",
+    "faq_eyebrow": "FAQ",
+    "faq_title": "Your Questions, Answered",
+    "faqs": [
+      {
+        "question": "What types of telecommunication towers does Jitrapadu provide?",
+        "answer": "We provide angular towers, 3-legged towers, 4-legged towers, monopoles, rooftop unipoles, guyed masts and customised tower structures."
+      },
+      {
+        "question": "What height range is available for angular towers?",
+        "answer": "Angular towers range from 30m to 120m, in 3-legged and 4-legged configurations with light, medium and heavy-duty classifications."
+      },
+      {
+        "question": "How many operators can a monopole support?",
+        "answer": "Capacity is tailored to telco-sharing requirements. Our projects include a 36m monopole for five telco sharers."
+      },
+      {
+        "question": "Are the towers fabricated in-house?",
+        "answer": "Yes. Approved designs are fabricated at our Klang facility, where steel components are cut, formed, welded and prepared for finishing."
+      },
+      {
+        "question": "What standards do your structures follow?",
+        "answer": "Structures are designed to applicable structural standards, based on the required height, loading category and telco-sharing capacity."
+      }
+    ],
+    "steps_title": "Installation &\nDeployment Workflow",
+    "featured_link_label": "Explore More Projects"
+  },
+  "rds": {
+    "title": "Rapid Deployment System, RDS",
+    "intro_eyebrow": "Faster, cleaner and more flexible deployment for urgent telco infrastructure needs.",
+    "intro_title": "Designed for Speed, Flexibility and Practical Site Deployment",
+    "hero_images": [
+      "/sites/figma-jitrapadu/client-2026-10-29/586e7.webp"
+    ],
+    "intro_image": [
+      "/sites/figma-jitrapadu/client-2026-10-29/8dd3d.webp",
+      "Rapid Deployment System, RDS installation detail"
+    ],
+    "main_image": [
+      "/sites/figma-jitrapadu/client-2026-10-29/3d90c.webp",
+      "Rapid Deployment System, RDS deployment"
+    ],
+    "intro_copy": [
+      "Jitrapadu’s Rapid Deployment System, RDS, is designed to help clients deploy telecommunication structures with less site complexity and shorter setup time. Instead of relying only on conventional cast-in-place concrete foundations, RDS uses a steel-base foundation with interlocking precast concrete blocks.",
+      "This system is suitable for tight timelines, constrained locations, temporary coverage needs and sites where future relocation may be required. It is one of Jitrapadu’s key innovations and has been recognised as a practical solution for faster telco infrastructure deployment."
+    ],
+    "products_title": "Product Range",
+    "products": [
+      {
+        "title": "RDS Pole System",
+        "text": "Available across selected height ranges including 12m, 15m, 18m and 24m, depending on load category and operator requirement.",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/a2fac.webp"
+      },
+      {
+        "title": "RDS Base Foundation",
+        "text": "Steel-base foundation with interlocking concrete blocks, designed to reduce reliance on conventional cast-in-place foundation works.",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/2d778.webp"
+      },
+      {
+        "title": "RDS for Single-Sharer Sites",
+        "text": "Suitable for selected light-duty deployments where one operator is required.",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/de170.webp",
+        "overlay": "/sites/figma-jitrapadu/client-2026-10-29/222bf.webp"
+      },
+      {
+        "title": "RDS for Double-Sharer Sites",
+        "text": "Medium-duty options can support selected two-operator deployment needs.",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/6e45a.webp"
+      },
+      {
+        "title": "RDS for Triple-Sharer Sites",
+        "text": "Selected 24m medium-duty configurations can be designed for higher sharing capacity.",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/c1f3e.webp"
+      },
+      {
+        "title": "RDS-Compatible Tower Structures",
+        "text": "RDS footing solutions can be adapted for selected tower structures, including light-duty tower deployments.",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/bb2fe.webp"
+      }
+    ],
+    "steps_eyebrow": "Our Steps",
+    "steps": [
+      {
+        "title": "Site and Timeline Assessment",
+        "text": "We review the location, space constraints, required coverage, number of operators and urgency of deployment.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/38685.webp"
+      },
+      {
+        "title": "Structure and Base Selection",
+        "text": "The right pole height, load-bearing category, base size and foundation configuration are selected based on project requirements.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/88807.webp"
+      },
+      {
+        "title": "Engineering Confirmation",
+        "text": "Our engineering team checks the structural design, load requirements and foundation suitability before fabrication begins.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/b84b2.webp"
+      },
+      {
+        "title": "Fabrication of Steel Components",
+        "text": "Pole sections and base components are fabricated at our in-house factory to match the approved configuration.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/79392.webp"
+      },
+      {
+        "title": "Preparation of Interlocking Concrete Blocks",
+        "text": "Precast concrete blocks are prepared for the RDS base system, reducing the need for conventional wet works on site.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/25092.webp"
+      },
+      {
+        "title": "Site Preparation",
+        "text": "The deployment area is prepared with the required platform, access and positioning for the RDS base.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/0a76a.webp"
+      },
+      {
+        "title": "Base Assembly",
+        "text": "The steel-base foundation and interlocking concrete blocks are assembled according to the approved layout.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/e119c.webp"
+      },
+      {
+        "title": "Pole or Tower Erection",
+        "text": "The structure is installed section by section, with alignment and safety checks carried out during erection.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/1ee0d.webp"
+      },
+      {
+        "title": "Equipment Installation Support",
+        "text": "Telco equipment, cabinet components and related accessories are installed according to the site requirement.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/1d376.webp"
+      },
+      {
+        "title": "Testing, Handover and Future Relocation Support",
+        "text": "After final inspection and handover, the structure can be maintained or relocated if the project requires future redeployment.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/9fde5.webp"
+      }
+    ],
+    "applications_title": "Applications & Use Cases",
+    "applications_text": "RDS is suitable for clients who need reliable telecommunication infrastructure with faster setup, flexible foundation options and reduced site disruption.",
+    "applications": [
+      {
+        "title": "Rapid telco site deployment",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/3a1f1.webp"
+      },
+      {
+        "title": "Temporary or semi-permanent coverage",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/f304e.webp"
+      },
+      {
+        "title": "Urgent network expansion",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/862a7.webp"
+      },
+      {
+        "title": "Sites with limited space or setback",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/b5c12.webp"
+      },
+      {
+        "title": "Event or congestion coverage support",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/6240b.webp"
+      },
+      {
+        "title": "Rural and remote connectivity deployment",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/f4c8e.webp"
+      },
+      {
+        "title": "Projects with tight timeline or budget constraints",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/11e76.webp"
+      },
+      {
+        "title": "Relocatable telecommunication infrastructure",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/6ebd7.webp"
+      }
+    ],
+    "featured_title": "Featured Projects",
+    "featured_text": "See selected RDS projects that demonstrate faster deployment, practical foundation design and flexible telco infrastructure setup.",
+    "faq_eyebrow": "FAQ",
+    "faq_title": "Your Questions, Answered",
+    "faqs": [
+      {
+        "question": "What is the Rapid Deployment System?",
+        "answer": "RDS is a telecommunication structure solution that uses a steel-base foundation with interlocking precast concrete blocks to support faster and more flexible deployment."
+      },
+      {
+        "question": "How is RDS different from a conventional foundation?",
+        "answer": "Unlike conventional cast-in-place concrete foundations, RDS uses precast concrete blocks and a steel-base system, helping reduce setup time and site disruption."
+      },
+      {
+        "question": "Can RDS be relocated?",
+        "answer": "Yes. RDS is designed to support easier relocation compared to fully permanent conventional foundation systems."
+      },
+      {
+        "question": "What height options are available?",
+        "answer": "The provided RDS range includes 12m, 15m, 18m and 24m configurations, depending on load capacity and operator requirements."
+      },
+      {
+        "question": "Is RDS suitable for tight spaces?",
+        "answer": "Yes. RDS is especially useful for tight spaces, limited setbacks and sites where a more compact foundation approach is needed."
+      }
+    ],
+    "cta_title": "Need Faster Telco Deployment?",
+    "cta_text": "Share your site requirements with us and we will help you assess whether RDS is the right solution for your timeline, space and load requirements.",
+    "steps_title": "Installation &\nDeployment Workflow",
+    "featured_link_label": "Explore More Projects"
+  },
+  "smart": {
+    "title": "Smart Pole & Lamp Pole Solutions",
+    "intro_eyebrow": "Urban-friendly telecommunication infrastructure for 5G, smart city and street-level coverage.",
+    "intro_title": "Smarter Connectivity for Modern Cities",
+    "hero_images": [
+      "/sites/figma-jitrapadu/client-2026-10-29/9ed0d.webp"
+    ],
+    "intro_image": [
+      "/sites/figma-jitrapadu/client-2026-10-29/0d654.webp",
+      "Smart Pole & Lamp Pole Solutions installation detail"
+    ],
+    "main_image": [
+      "/sites/figma-jitrapadu/client-2026-10-29/3f80a.webp",
+      "Smart Pole & Lamp Pole Solutions deployment"
+    ],
+    "intro_copy": [
+      "Jitrapadu’s Smart Pole and Lamp Pole solutions are designed for urban environments where space, appearance and deployment speed matter. These structures support telecommunication equipment while maintaining a cleaner and more discreet visual presence.",
+      "Our Smart Pole is recognised as Malaysia’s first SIRIM-endorsed smart pole and is DBKL-approved, making it a strong option for modern city deployment. It can support 5G connectivity needs while allowing integration with non-telco features such as IoT sensors, surveillance systems and smart city applications."
+    ],
+    "products_title": "Product Range",
+    "products": [
+      {
+        "title": "Smart Pole",
+        "text": "A compact, urban-friendly pole structure designed for telecommunication equipment, 5G deployment and smart city integration.",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/b4a88.webp"
+      },
+      {
+        "title": "Double-Deck Smart Pole",
+        "text": "A smart pole configuration with additional cabinet or equipment storage capacity for more efficient maintenance and deployment.",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/2a0b9.webp"
+      },
+      {
+        "title": "Smart Street Pole",
+        "text": "A street-level integrated pole solution suitable for urban areas, public roads and municipal environments.",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/5fb67.webp"
+      },
+      {
+        "title": "Lamp Pole",
+        "text": "Slim and lightweight pole structures suitable for street-level telco coverage in dense or space-constrained locations.",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/26256.webp"
+      },
+      {
+        "title": "12m, 15m and 18m Lamp Pole",
+        "text": "Light-duty options suitable for selected single-sharer telco applications.",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/26256.webp"
+      },
+      {
+        "title": "24m Lamp Pole",
+        "text": "Medium-duty options available for selected double-sharer or triple-sharer applications.",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/e8e5a.webp"
+      },
+      {
+        "title": "IoT and Surveillance-Ready Pole",
+        "text": "Smart pole structures can be designed to incorporate selected non-telco features such as CCTV, sensors or smart city equipment.",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/baf16.webp"
+      }
+    ],
+    "steps_eyebrow": "Our Steps",
+    "steps": [
+      {
+        "title": "Urban Site Review",
+        "text": "We assess the site location, road reserve, space availability, visual sensitivity, local authority requirements and telco coverage objective.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/4d88a.webp"
+      },
+      {
+        "title": "Pole Type Selection",
+        "text": "The suitable smart pole or lamp pole configuration is selected based on required height, operator load, equipment arrangement and site constraints.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/38685.webp"
+      },
+      {
+        "title": "Cabinet and Equipment Planning",
+        "text": "For smart pole projects, cabinet layout, RRU storage, power equipment and equipment fitting requirements are reviewed early.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/11233.webp"
+      },
+      {
+        "title": "Engineering Design",
+        "text": "The pole is designed to meet structural, telco and urban deployment requirements, including wind resistance, sway control and maintenance access.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/b84b2.webp"
+      },
+      {
+        "title": "Authority and Compliance Coordination",
+        "text": "Where required, documentation and technical details are prepared to support submission to local authorities or related stakeholders.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/671d4.webp"
+      },
+      {
+        "title": "In-House Fabrication",
+        "text": "Pole sections, cabinets, brackets and steel components are fabricated at our Klang facility.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/2f0e9.webp"
+      },
+      {
+        "title": "Finishing and Protection",
+        "text": "The structure is galvanised, coated or finished according to project requirements to support durability and weather resistance.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/1ae06.webp"
+      },
+      {
+        "title": "Site Installation",
+        "text": "The pole is delivered and installed with proper alignment, foundation connection and safety checks.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/e7cd4.webp"
+      },
+      {
+        "title": "Telco and Smart Feature Integration",
+        "text": "Telecommunication equipment, sensors, surveillance systems or other selected smart city components are installed where required.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/36139.webp"
+      },
+      {
+        "title": "Testing and Handover",
+        "text": "Final checks are completed before handover, including visual inspection, equipment arrangement review and deployment readiness.",
+        "icon": "/sites/figma-jitrapadu/client-2026-10-29/9fde5.webp"
+      }
+    ],
+    "applications_title": "Applications & Use Cases",
+    "applications_text": "Smart Pole and Lamp Pole solutions are ideal for urban connectivity, 5G densification and locations where conventional towers are not suitable.",
+    "applications": [
+      {
+        "title": "5G urban infrastructure deployment",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/386ca.webp"
+      },
+      {
+        "title": "Smart city and IoT integration",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/caf19.webp"
+      },
+      {
+        "title": "Street-level telco coverage",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/37cda.webp"
+      },
+      {
+        "title": "Replacement of selected streetlight locations",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/5aa82.webp"
+      },
+      {
+        "title": "CCTV and surveillance integration",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/582e6.webp"
+      },
+      {
+        "title": "Space-constrained urban sites",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/d0b7a.webp"
+      },
+      {
+        "title": "Visually sensitive public areas",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/4824f.webp"
+      },
+      {
+        "title": "Multi-operator city coverage support",
+        "image": "/sites/figma-jitrapadu/client-2026-10-29/858b6.webp"
+      }
+    ],
+    "featured_title": "Featured Projects",
+    "featured_text": "Explore selected Smart Pole and Lamp Pole deployments that show how Jitrapadu supports urban connectivity with compact, practical and future-ready structures.",
+    "faq_eyebrow": "FAQ",
+    "faq_title": "Your Questions, Answered",
+    "faqs": [
+      {
+        "question": "Is Jitrapadu’s Smart Pole SIRIM-endorsed?",
+        "answer": "Yes. Based on the client’s provided information, Jitrapadu’s Smart Pole is Malaysia’s first SIRIM-endorsed smart pole."
+      },
+      {
+        "question": "Is the Smart Pole DBKL-approved?",
+        "answer": "Yes. The client has confirmed that the Smart Pole can be described as DBKL-approved."
+      },
+      {
+        "question": "What height options are available for Smart Pole?",
+        "answer": "Smart Pole height options include 18m, 20m and 24m, with selected designs reaching up to 30m."
+      },
+      {
+        "question": "What is the difference between Smart Pole and Lamp Pole?",
+        "answer": "Smart Pole is designed to support telco equipment and smart city features within a more integrated structure. Lamp Pole is a slim street-level pole option often used for telco coverage in space-constrained urban environments."
+      },
+      {
+        "question": "Can Smart Pole support IoT or surveillance systems?",
+        "answer": "Yes. Smart Pole can be designed to incorporate non-telco features such as IoT sensors and surveillance systems, depending on the project requirements."
+      }
+    ],
+    "cta_title": "Build Cleaner, Smarter Urban Connectivity",
+    "cta_text": "Speak to our team about Smart Pole or Lamp Pole deployment for your urban site, smart city project or 5G network rollout.",
+    "steps_title": "Installation &\nDeployment Workflow",
+    "featured_link_label": "Explore More Projects"
+  }
+}
