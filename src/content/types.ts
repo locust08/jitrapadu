@@ -51,7 +51,19 @@ export type AboutData = Seo & {
   milestones_eyebrow?: string; milestones_title?: string; milestones: Rows<{ year?: string; text?: string; image?: ImageValue }>
 }
 
+export type Stat = { from?: number; to?: number; suffix?: string; unit?: string; label?: string }
+export type FactoryData = Seo & {
+  hero_image_one?: ImageValue; hero_image_two?: ImageValue; hero_title: string
+  intro_eyebrow?: string; intro_title?: string; intro_copy: Rows<{ text?: string }>; intro_cards: Rows<Card>
+  production_image?: ImageValue; production_title?: string; production_text?: string; stats: Rows<Stat>
+  manufacturing_title?: string; manufacturing_text?: string; capabilities: Rows<Card>
+  workflow_eyebrow?: string; workflow_title?: string; workflow: Rows<Card>
+  quality_image?: ImageValue; quality_title?: string; quality_text?: string
+  benefits_title?: string; benefits: Rows<Card>
+}
+
 export interface PageData {
+  factory: FactoryData
   about: AboutData
   home: HomeData
   site: SiteFields
