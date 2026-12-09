@@ -115,3 +115,11 @@
 .about-page .about-certificate-card { padding:10px; border:1px solid #dde4ec; border-radius:12px; background:#ffffff33; backdrop-filter:blur(5px); }
 .about-page .about-certificate-card > img { display:block; width:100%; height:auto; aspect-ratio:600 / 870; object-fit:contain; border-radius:12px; }
 .about-page .about-certificate-card > p { padding:12px; font-size:20px; line-height:28px; font-weight:600; letter-spacing:-.2px; text-align:center; }
+
+/* Vision and mission cards open on hover, focus or tap. */
+.purpose-card { cursor: pointer; }
+.purpose-card [data-purpose-overlay] { transition: background-color .15s ease-in-out, backdrop-filter .15s ease-in-out; }
+.purpose-card:hover [data-purpose-overlay], .purpose-card:focus-visible [data-purpose-overlay], .purpose-card[data-expanded="true"] [data-purpose-overlay] { background: rgba(0,0,0,.55); backdrop-filter: blur(5px); }
+.purpose-card:hover [data-purpose-icon], .purpose-card:focus-visible [data-purpose-icon], .purpose-card[data-expanded="true"] [data-purpose-icon] { display: none; }
+.purpose-card:hover [data-purpose-description], .purpose-card:focus-visible [data-purpose-description], .purpose-card[data-expanded="true"] [data-purpose-description] { display: block; }
+@media (max-width: 767px) { .about-page .about-purpose-panel.purpose-card [data-purpose-overlay] { padding: 24px; } .purpose-card [data-purpose-description] { font-size: 20px; line-height: 28px; } }

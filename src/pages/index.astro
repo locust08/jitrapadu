@@ -11,6 +11,7 @@ import TrustedPartners from '../components/TrustedPartners.astro'
 const data = await getPage('home')
 // Anchor ids for the three solution columns, by position.
 const anchors = ['telecom-tower', 'rapid-deployment-system', 'smart-pole']
+const nodes = ['133:1462', '133:1483', '133:1498']
 const rings = { falloff: 4, inverseFalloff: false, ringCount: 30, offset: 1, shape: 1, transform: { x: 21.67953109741211, y: 100, radius: 40.80624771118164, angle: 0 }, color: { r: .9450980424880981, g: .9450980424880981, b: .9450980424880981, a: .800000011920929 } }
 ---
 <Base page="home" canvas="home-page" seo={data.seo}>
@@ -33,7 +34,7 @@ const rings = { falloff: 4, inverseFalloff: false, ringCount: 30, offset: 1, sha
       {present(data.about_button_label) && <a class="primary-action" href={data.about_button_url} data-reveal>{data.about_button_label} <FigmaIcon name="arrow-right" /></a>}
     </div>
   </section>
-  <section class="home-solutions" id="solutions">{(data.solutions ?? []).map((solution, index) => <a class="home-solution" id={anchors[index]} href={solution.url} data-reveal>{imageSrc(solution.image) && <img src={imageSrc(solution.image)} alt="" />}{present(solution.title) && <h2><FoldText text={solution.title} /></h2>}<div class="solution-reveal">{present(solution.description) && <p>{solution.description}</p>}<span class="solution-arrow"><FigmaIcon name="arrow-right" /></span></div></a>)}</section>
+  <section class="home-solutions" id="solutions">{(data.solutions ?? []).map((solution, index) => <a class="home-solution" id={anchors[index]} data-node-id={nodes[index]} href={solution.url} data-reveal>{imageSrc(solution.image) && <img src={imageSrc(solution.image)} alt="" />}{present(solution.title) && <h2><FoldText text={solution.title} /></h2>}<div class="solution-reveal">{present(solution.description) && <p>{solution.description}</p>}<span class="solution-arrow"><FigmaIcon name="arrow-right" /></span></div></a>)}</section>
   <section class="home-factory section-pad">
     <div class="home-factory-photo" data-card data-reveal>
       {imageSrc(data.factory_photo) && <img data-card-image src={imageSrc(data.factory_photo)} alt={data.factory_photo?.alt ?? ''} />}

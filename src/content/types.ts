@@ -40,7 +40,19 @@ export type HomeData = Seo & {
 }
 export type Partner = { title: string; logo?: ImageValue & { width?: number; height?: number } }
 
+export type Card = { title?: string; text?: string; image?: ImageValue; icon?: ImageValue }
+export type AboutData = Seo & {
+  hero_image?: ImageValue; hero_title: string
+  intro_eyebrow?: string; intro_title?: string; intro_copy: Rows<{ text?: string }>; intro_photo_main?: ImageValue; intro_photo_side?: ImageValue; intro_closing?: string
+  purpose: Rows<Card>; values_title?: string; values: Rows<Card>
+  team_eyebrow?: string; team_title?: string; team_copy?: string; team_photos: Rows<{ image?: ImageValue }>
+  cert_eyebrow?: string; cert_title?: string; cert_text?: string; certificates: Rows<{ title?: string; image?: ImageValue }>
+  achievements_title?: string; achievements_text?: string; achievements: Rows<{ title?: string; text?: string }>
+  milestones_eyebrow?: string; milestones_title?: string; milestones: Rows<{ year?: string; text?: string; image?: ImageValue }>
+}
+
 export interface PageData {
+  about: AboutData
   home: HomeData
   site: SiteFields
   privacy_policy: LegalData
