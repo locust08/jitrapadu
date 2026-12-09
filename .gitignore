@@ -60,3 +60,18 @@ docs/research/figma-jitrapadu/audit-2026-10-22/about-figma.png
 # Separate Sites deployment repository (public static export only)
 /sites/jitrapadu-review/
 /sites/jitrapadu-sites-source/
+
+# Visual baselines are captured from the old build; too large for git.
+tests/visual/__screenshots__/
+test-results/
+playwright-report/
+
+# Astro / EmDash
+dist/
+.astro/
+seed/assets/
+seed/jitrapadu.json
+*.emdash
+.dev.vars
+.wrangler/
+emdash-env.d.ts

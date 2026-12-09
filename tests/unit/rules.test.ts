@@ -1,0 +1,27 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { imageSrc, lines, present, telHref } from '../../src/content/rules.ts'
+
+test('present() treats whitespace-only text as empty', () => {
+  assert.equal(present('  \n '), false)
+  assert.equal(present(undefined), false)
+  assert.equal(present('a'), true)
+})
+
+test('lines() splits headings on newlines', () => {
+  assert.deepEqual(lines('a\nb'), ['a', 'b'])
+  assert.deepEqual(lines('a\r\nb'), ['a', 'b'])
+})
+
+test('telHref() dials Malaysian local numbers with +60', () => {
+  assert.equal(telHref('017-7982984'), 'tel:+60177982984')
+  assert.equal(telHref('+603 3343 5663'), 'tel:+60333435663')
+  assert.equal(telHref('call us'), undefined)
+})
+
+test('imageSrc() builds a host-free media URL, and nothing for an empty field', () => {
+  assert.equal(imageSrc({ id: 'x', meta: { storageKey: 'ABC.png' } }), '/_emdash/api/media/file/ABC.png')
+  assert.equal(imageSrc({ id: 'x', src: '/_emdash/api/media/file/x' }), '/_emdash/api/media/file/x')
+  assert.equal(imageSrc(undefined), undefined)
+  assert.equal(imageSrc(null), undefined)
+})

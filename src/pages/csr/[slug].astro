@@ -1,0 +1,8 @@
+---
+import Article from '../../components/Article.astro'
+import { getPost } from '../../content/read'
+
+const post = await getPost(Astro.params.slug!)
+if (post?.kind !== 'csr') return Astro.rewrite('/404')
+---
+<Article post={post} />

@@ -1,0 +1,9 @@
+---
+import PortfolioPage from '../../components/PortfolioPage.astro'
+import { solutionLabels } from '../../content/portfolio'
+import type { SolutionSlug } from '../../content/types'
+
+const { category = '' } = Astro.params
+if (!Object.hasOwn(solutionLabels, category)) return Astro.rewrite('/404')
+---
+<PortfolioPage category={category as SolutionSlug} />

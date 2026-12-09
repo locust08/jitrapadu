@@ -1,0 +1,7 @@
+---
+import glyphs from '../content/icon-map.json'
+interface Props { name: string; class?: string; [key: string]: unknown }
+const { name, class: className = '', ...props } = Astro.props
+const glyph = (glyphs as Record<string, string>)[name] ?? ''
+---
+<span {...props} aria-hidden="true" class={'figma-icon ' + className}>{glyph}</span>

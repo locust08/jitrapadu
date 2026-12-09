@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro'
+import '../styles/legal.css'
+import { getPage } from '../content/read'
+import { present } from '../content/rules'
+import FoldText from './FoldText.astro'
+interface Props { name: 'privacy_policy' | 'terms_and_conditions' | 'disclaimer'; page: string }
+const { name, page } = Astro.props
+const data = await getPage(name)
+---
+<Base page={page} canvas="legal-page" title={`${data.title} | Jitrapadu Engineering`} seo={data.seo}>
+  <article class="legal-content">
+    <h1><FoldText text={data.title} /></h1>
+    {(data.paragraphs ?? []).filter(paragraph => present(paragraph.text)).map(paragraph => <p>{paragraph.text}</p>)}
+  </article>
+</Base>

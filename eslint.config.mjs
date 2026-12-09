@@ -1,22 +1,11 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+import js from '@eslint/js'
+import ts from 'typescript-eslint'
 
-const eslintConfig = defineConfig([
-  ...nextVitals,
-  ...nextTs,
-  // Override default ignores of eslint-config-next.
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-    ".template-bootstrap/**",
-    "temp/**",
-    "sites/**",
-    "src/components/sites/figma-jitrapadu/shared/CodeComponentId_*.ts",
-  ]),
-]);
-
-export default eslintConfig;
+export default ts.config(
+  { ignores: ['temp/**', 'dist/**', '.astro/**', '.wrangler/**', '.next/**', 'sites/**', 'src/scripts/shader-module.ts', '.superpowers/**', 'public/**', '**/*.d.ts'] },
+  js.configs.recommended,
+  ...ts.configs.recommended,
+  // Tests read seeded content, whose shape is whatever the seed says it is.
+  { files: ['tests/**'], rules: { '@typescript-eslint/no-explicit-any': 'off' } },
+  { files: ['**/*.mjs'], languageOptions: { globals: { process: 'readonly', console: 'readonly', URL: 'readonly' } } },
+)

@@ -1,0 +1,11 @@
+---
+import PortfolioPage from '../../components/PortfolioPage.astro'
+import { solutionLabels } from '../../content/portfolio'
+
+// Old review links used ?solution=<category>.
+const solution = Astro.url.searchParams.get('solution')
+if (solution !== null) {
+  return Astro.redirect(Object.hasOwn(solutionLabels, solution) ? `/portfolio/${solution}/` : '/portfolio/', 308)
+}
+---
+<PortfolioPage />

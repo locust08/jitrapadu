@@ -1,97 +1,171 @@
-# Review deployment
+# Deployment runbook
 
-Current review address: https://jitrapadu.sites.locus-t.com
+Site: https://jitrapadu.sites.locus-t.com (review host, not indexed by search engines).
 
-Migrated to the existing `jitrapadu` Worker in **Eason CF Main** on 11 November
-2026. The review URL and HTTPS are active. The old workers.dev address and preview
-URLs remain disabled; the contact form remains inactive.
+Pushing to GitHub does not deploy. The Astro + EmDash version described here **has
+not been deployed yet**: the live address still serves the previous static export
+until the first deploy below is approved and run.
 
-## Current hosting
+## Hosting facts
 
-- Account: `e7c515dde995479daacd82ad79dfc3e8` (Eason CF Main).
-- Worker: `jitrapadu`.
-- Migration version: `1b402055-dad7-43d5-9d39-0c24dce0566a`.
-- Approved application source: `901e0b907229a0f5ad48ed65d272be9ce422926b`.
-- Public static export: `temp/cloudflare-review/out/`.
-- Route: `jitrapadu.sites.locus-t.com/*` in the `digitalbee.ai` SaaS provider zone
-  (`505c3ab8007c8a0ef1c1b2b19df4a4f9`). This intentionally differs from the
-  hostname's DNS zone: `locus-t.com` is managed in another Cloudflare account.
-- DNS: DNS-only CNAME `jitrapadu.sites.locus-t.com` to `fallback.digitalbee.ai`.
-- The matching Cloudflare for SaaS custom hostname in Eason CF Main has an active
-  certificate and hostname, with minimum TLS 1.2. Ownership and certificate TXT
-  records were added to the `locus-t.com` zone. The shared fallback origin was
-  preserved; only this hostname's traffic is routed to `jitrapadu`.
-- `workers_dev: false` and `preview_urls: false` are tracked in both Wrangler
-  configurations, preventing later deployments from reactivating the old address.
+- Cloudflare account `e7c515dde995479daacd82ad79dfc3e8` (Eason CF Main), Worker `jitrapadu`.
+- Route `jitrapadu.sites.locus-t.com/*` in the `digitalbee.ai` SaaS provider zone
+  (`505c3ab8007c8a0ef1c1b2b19df4a4f9`). The DNS zone `locus-t.com` is in another account;
+  the record is a DNS-only CNAME to `fallback.digitalbee.ai`, with a Cloudflare for SaaS
+  custom hostname and certificate in Eason CF Main.
+- `workers_dev` and `preview_urls` stay `false`.
+- Data: D1 database `jitrapadu-cms`, R2 bucket `jitrapadu-media`. The Astro adapter also
+  binds a KV namespace (`SESSION`) and Cloudflare Images (`IMAGES`).
+- A cron trigger runs every minute for EmDash scheduled publishing.
+- The server bundle is about 5.4 MB compressed, so the account needs the **Workers Paid**
+  plan (the free plan stops at 3 MB).
 
-The approved 12 November release includes BugHerd #111–114: centred milestone
-years, logo-area carousel pausing, removal of hidden About banner layers, and
-nine supplied replacement certificates with the other three cards removed.
-Those tasks remain Ready for Review; #77 remains pending additional project photos.
+## Before the first deploy
 
-Verified after cutover: homepage matches the uploaded Eason export byte for byte;
-contact and RDS solution pages return HTTP 200; the contact submit button remains
-disabled; the old workers.dev address returns HTTP 404. Static-export tests pass.
+1. Note the version that is live now, for rollback:
 
-For future releases, use `npm run deploy:cloudflare`. GitHub pushes do not deploy
-automatically. Do not use the former Sites source workflow for the active URL.
+   ```bash
+   npx wrangler deployments list
+   ```
 
-## Former Sites hosting (historical rollback reference)
+2. Check the build and the tests:
 
-Sites hosted the review URL from 3–11 November 2026. Its custom-domain binding was
-removed during migration, verified by an empty custom-domain list. The saved Site
-and versions were retained; they no longer serve the active review hostname.
+   ```bash
+   npm ci
+   npm run check
+   npm test
+   ```
 
-Initial Sites publication, 3 November 2026:
+3. Generate the encryption key once and store it in the password manager. Losing it
+   means stored secrets cannot be read.
 
-- Project: `appgprj_6ae940d67ad4819190013fa9d20fb7de`
-- Deployment: `appgdep_6ae94833e54c8191909fc756bc6f2ae3`
-- Pushed deployment source: `b98bc3c5cc63b57a0a2af0454bd2a7c7b1fae3bb`
-- Source checkout: ignored `sites/jitrapadu-sites-source/`
-- Static output: that checkout's `dist/`
+   ```bash
+   npx emdash secrets generate
+   ```
 
-Run `npm run review:build`, then `node scripts/prepare-sites-review.mjs` to copy the
-review export and convert PNGs to WebP at quality 95, retaining dimensions and
-original source assets. The 3 November export contains 433 files, about 99 MB.
-Use the Sites source workflow helper to commit/push and package the output before
-deploying the exact returned source commit and archive. Source pushes have a
-64 MiB limit; split changed media into smaller pushes when necessary, and deploy
-only after the complete output is uploaded. Archives must stay below 256 MiB.
-The parent GitHub repository is separate. Commit and push approved source changes
-there before updating the Sites deployment checkout. `export-integrity.json` in
-that checkout records the parent source commit used for the publication.
+4. Build the content package (`temp/jitrapadu.emdash`, about 300 MB):
 
-The approved 6 November update includes BugHerd #94–110. Keep those tasks in Ready
-for Review. Task #77 awaits additional photos for the remaining seven projects;
-Kajang and Changkat Jong now have verified extra gallery views, shared by portfolio
-and solution pages. The contact form remains disabled for review.
+   ```bash
+   sh scripts/export-content.sh
+   ```
 
-The former CNAME target was `custom-domains.chatgpt.site`. Its original validation
-TXT records were retained for rollback; they do not route review traffic. The
-ignored Sites checkout is historical and is not the current deployment target.
+## First deploy
 
-The contact form remains disabled until explicitly activated for publishing.
-Payload, its private drafts and uploads, and admin/API routes are excluded.
+1. Create the storage:
 
-## Disabled workers.dev address
+   ```bash
+   npx wrangler d1 create jitrapadu-cms
+   npx wrangler r2 bucket create jitrapadu-media
+   ```
 
-Previous review address: https://jitrapadu.easondev.workers.dev
+   Add the printed `database_id` to the `d1_databases` entry in `wrangler.jsonc`.
 
-Initial deployment verified on 23 October 2026. Version: `dfedd74c-000b-4405-a1f6-39af1a586fcb`.
+2. Set the two secrets **before** anyone opens the setup screen:
 
-The website supports a static Next.js export. Current filters, animations and article pages run in the browser and do not require a server. The contact form remains inactive.
+   ```bash
+   npx wrangler secret put EMDASH_ENCRYPTION_KEY
+   npx wrangler secret put EMDASH_SITE_URL
+   ```
 
-## Commands
+   `EMDASH_SITE_URL` is `https://jitrapadu.sites.locus-t.com`. Passkeys are tied to it.
 
-```sh
-npm run build:cloudflare
-npm run deploy:cloudflare
+3. Deploy:
+
+   ```bash
+   npm run build
+   npx wrangler deploy
+   ```
+
+4. **Immediately** open https://jitrapadu.sites.locus-t.com/_emdash/admin and create the
+   first Admin. Until this is done, whoever opens that page first becomes the Admin.
+   Turn sample content **off** in the setup wizard: the import needs an empty site.
+
+5. Import the content. The pages fill in while the import runs.
+
+   ```bash
+   npx emdash login --url https://jitrapadu.sites.locus-t.com
+   npx emdash site import temp/jitrapadu.emdash --url https://jitrapadu.sites.locus-t.com --analyze
+   ```
+
+   Check that `blockers` is empty, then confirm with the printed `planDigest`:
+
+   ```bash
+   npx emdash site import temp/jitrapadu.emdash --url https://jitrapadu.sites.locus-t.com --plan sha256:PASTE_PLAN_DIGEST --confirm
+   ```
+
+   If it stops part-way, use `npx emdash site import status|resume <operation-id>`.
+
+6. Verify: every page returns 200, an unknown address returns 404, responses carry
+   `X-Robots-Tag: noindex, nofollow, noarchive`, BugHerd loads, and one edit publishes.
+
+## Accounts
+
+- Sign-in is by passkey. New users are added with an invite link, which an Admin can copy
+  and send by hand while no email service is configured.
+- **Account recovery needs email.** Until email is set up, create two agency Admins, each
+  with two passkeys, so one of them can always re-invite another user.
+- Give the client the **Editor** role. Editors can edit and publish content; they cannot
+  manage users or change collections.
+
+## Later releases
+
+```bash
+npm run check
+npm test
+npx wrangler deploy
 ```
 
-The build command delegates to `review:build`, which exports public frontend routes in an isolated workspace. The generated `temp/cloudflare-review/out/` directory is the only deployment upload directory. Normal development and standalone builds retain the Payload backend. Draft content, private uploads, credentials and CMS/admin/API routes are excluded from the review export. Published content is a build-time snapshot; rebuild to refresh it. BugHerd loads on every public page. The export is marked noindex.
+Content lives in D1 and R2, so a release does not touch it. Files in `scripts/seed/` only
+describe the first import; editing them afterwards changes nothing on the live site. A new
+editable field has to be added in the admin (or with `npx emdash schema`) as well as in code.
 
-Wrangler uses the account's existing local OAuth session. If multiple accounts are available, set `CLOUDFLARE_ACCOUNT_ID` to the selected account before deployment. Never commit API tokens or local OAuth files.
+## Backup
 
-The Worker is named `jitrapadu` in Eason CF Main and serves the exported files using Workers Static Assets. Its active route is the review hostname listed above; its workers.dev and preview URLs must stay disabled.
+Full backup, content and media together:
 
-Payload and the contact API remain local. The current Cloudflare build exports static pages; hosting the backend requires a separate deployment. See README-JITRAPADU.md for the CMS and review export instructions.
+```bash
+npx emdash site export --url https://jitrapadu.sites.locus-t.com --output temp/backup.emdash
+```
+
+Database only. D1 keeps a point-in-time history:
+
+```bash
+npx wrangler d1 time-travel info jitrapadu-cms
+```
+
+For a SQL copy, name the tables (a plain export fails on the search index tables). In zsh:
+
+```bash
+Q="select name from sqlite_master where type='table' and name not like 'sqlite_%' and name not like '_cf_%' and name not like '%_fts%'"
+TABLES=$(npx wrangler d1 execute jitrapadu-cms --remote --json --command "$Q" | node -e 'const r=JSON.parse(require("fs").readFileSync(0));console.log(r[0].results.map(x=>"--table "+x.name).join(" "))')
+npx wrangler d1 export jitrapadu-cms --remote --output temp/backup.sql ${=TABLES}
+```
+
+The dump holds user records. Keep it out of Git and shared folders.
+
+## Rollback
+
+```bash
+npx wrangler rollback <version-id>
+```
+
+Rolling back to the version noted before the first deploy restores the old static site.
+D1 and R2 are left as they are. To restore data, use `wrangler d1 time-travel restore`.
+
+## Moving to the production domain
+
+1. `npx emdash site export` from the review site.
+2. Deploy a second Worker with its own D1, R2, secrets and route, with
+   `EMDASH_SITE_URL` set to the new address.
+3. Create the first Admin, then `site import` into the empty site.
+4. Users register their passkeys again: passkeys do not move between domains.
+5. Remove the `noindex` header (`src/middleware.ts` and `public/_headers`).
+
+## History
+
+- Previous static release: Worker `jitrapadu`, application source
+  `901e0b907229a0f5ad48ed65d272be9ce422926b`, migrated 11 November 2026 (version
+  `1b402055-dad7-43d5-9d39-0c24dce0566a`), approved update 12 November 2026.
+- Sites hosted the review address from 3 to 11 November 2026. The project
+  (`appgprj_6ae940d67ad4819190013fa9d20fb7de`) is retained but serves nothing.
+- The workers.dev address `jitrapadu.easondev.workers.dev` is disabled.

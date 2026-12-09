@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro'
+import { getPage } from '../content/read'
+import { imageSrc, present } from '../content/rules'
+import { safeHref } from '../content/links'
+import CountUp from '../components/CountUp.astro'
+import FigmaIcon from '../components/FigmaIcon.astro'
+import FoldText from '../components/FoldText.astro'
+import ShaderFill from '../components/ShaderFill.astro'
+import TrustedPartners from '../components/TrustedPartners.astro'
+
+const data = await getPage('home')
+// Anchor ids for the three solution columns, by position.
+const anchors = ['telecom-tower', 'rapid-deployment-system', 'smart-pole']
+const nodes = ['133:1462', '133:1483', '133:1498']
+const rings = { falloff: 4, inverseFalloff: false, ringCount: 30, offset: 1, shape: 1, transform: { x: 21.67953109741211, y: 100, radius: 40.80624771118164, angle: 0 }, color: { r: .9450980424880981, g: .9450980424880981, b: .9450980424880981, a: .800000011920929 } }
+---
+<Base page="home" canvas="home-page" seo={data.seo}>
+  <section class="home-hero">
+    {imageSrc(data.hero_video) && <video class="hero-video" preload="auto" autoplay muted loop playsinline poster={imageSrc(data.hero_poster)} src={imageSrc(data.hero_video)}></video>}
+    <div class="home-hero-overlay"></div>
+    <div class="home-hero-heading" data-reveal>
+      {present(data.hero_eyebrow) && <p>{data.hero_eyebrow}</p>}
+      <h1><FoldText text={data.hero_title} /></h1>
+    </div>
+    {imageSrc(data.hero_tower) && <div class="home-tower" aria-hidden="true"><img src={imageSrc(data.hero_tower)} alt="" /></div>}
+    <div class="home-hero-copy" data-reveal>{(data.hero_copy ?? []).filter(row => present(row.text)).map(row => <p>{row.text}</p>)}</div>
+  </section>
+  <section class="home-about section-pad">
+    <ShaderFill class="absolute" params={rings} />
+    <div class="home-section-title" data-reveal>{present(data.about_eyebrow) && <p class="eyebrow">{data.about_eyebrow}</p>}{present(data.about_title) && <h2><FoldText text={data.about_title} /></h2>}</div>
+    <div class="home-about-body">
+      <div class="prose" data-reveal>{(data.about_copy ?? []).filter(row => present(row.text)).map(row => <p>{row.text}</p>)}</div>
+      <div class="home-strengths">{(data.strengths ?? []).map(item => <article class="home-strength" data-card data-reveal><div class="home-icon">{imageSrc(item.icon) && <span style={`mask-image:url("${imageSrc(item.icon)}")`}></span>}</div>{present(item.title) && <h3>{item.title}</h3>}{present(item.text) && <p>{item.text}</p>}</article>)}</div>
+      {present(data.about_button_label) && present(data.about_button_url) && <a class="primary-action" href={data.about_button_url} data-reveal>{data.about_button_label} <FigmaIcon name="arrow-right" /></a>}
+    </div>
+  </section>
+  <section class="home-solutions" id="solutions">{(data.solutions ?? []).map((solution, index) => <a class="home-solution" id={anchors[index]} data-node-id={nodes[index]} href={safeHref(solution.url)} data-reveal>{imageSrc(solution.image) && <img src={imageSrc(solution.image)} alt="" />}{present(solution.title) && <h2><FoldText text={solution.title} /></h2>}<div class="solution-reveal">{present(solution.description) && <p>{solution.description}</p>}<span class="solution-arrow"><FigmaIcon name="arrow-right" /></span></div></a>)}</section>
+  <section class="home-factory section-pad">
+    <div class="home-factory-photo" data-card data-reveal>
+      {imageSrc(data.factory_photo) && <img data-card-image src={imageSrc(data.factory_photo)} alt={data.factory_photo?.alt ?? ''} />}
+      <div class="home-stat-stack">
+        {data.stat_one_value != null && <div><strong><CountUp value={data.stat_one_value} suffix={data.stat_one_suffix ?? ''} /></strong>{present(data.stat_one_label) && <p>{data.stat_one_label}</p>}</div>}
+        {data.stat_two_from != null && <div><strong><CountUp value={data.stat_two_from} />{data.stat_two_to != null && <Fragment>–<CountUp value={data.stat_two_to} /></Fragment>}{present(data.stat_two_unit) && <small> {data.stat_two_unit}</small>}</strong>{present(data.stat_two_label) && <p>{data.stat_two_label}</p>}</div>}
+      </div>
+    </div>
+    <div class="home-factory-copy">
+      {present(data.factory_eyebrow) && <p class="eyebrow" data-reveal>{data.factory_eyebrow}</p>}
+      {present(data.factory_title) && <h2 data-reveal><FoldText text={data.factory_title} /></h2>}
+      {present(data.factory_text) && <p data-reveal>{data.factory_text}</p>}
+      {present(data.factory_button_label) && present(data.factory_button_url) && <a class="primary-action" href={data.factory_button_url} data-reveal>{data.factory_button_label} <FigmaIcon name="arrow-right" /></a>}
+    </div>
+  </section>
+  <TrustedPartners title={data.partners_title} text={data.partners_text} />
+  <section class="home-industries section-pad">
+    <div class="home-centered-heading" data-reveal>{present(data.industries_title) && <h2><FoldText text={data.industries_title} /></h2>}{present(data.industries_text) && <p>{data.industries_text}</p>}</div>
+    <div class="home-industry-grid">{(data.industries ?? []).map(item => <article class="home-industry" data-card data-reveal>{imageSrc(item.image) && <img data-card-image src={imageSrc(item.image)} alt="" />}<div>{present(item.title) && <h3>{item.title}</h3>}{present(item.text) && <p>{item.text}</p>}</div></article>)}</div>
+  </section>
+</Base>

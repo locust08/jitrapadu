@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro'
+import '../styles/resources.css'
+import { blogCategoryHref } from '../content/blog'
+import { csrArticleLabel, csrCardLabel } from '../content/csr'
+import { getPage, getPosts } from '../content/read'
+import { imageSrc, postDateLabel, present, relatedPosts } from '../content/rules'
+import type { Post } from '../content/types'
+import FoldText from './FoldText.astro'
+import Icon from './Icon.astro'
+import PostCard from './PostCard.astro'
+
+interface Props { post: Post }
+const { post } = Astro.props
+const csr = post.kind === 'csr'
+const [blog, csrData, all] = await Promise.all([csr ? null : getPage('blog'), csr ? getPage('csr') : null, getPosts(post.kind)])
+const related = relatedPosts(all, post.slug)
+const image = imageSrc(post.image)
+const dateLabel = postDateLabel(post, (csr ? csrArticleLabel(post, csrData!) : blog!.article_undated_label) ?? '')
+---
+<Base page={csr ? 'csr-post' : 'news-post'} canvas="resource-page" title={`${post.title} | Jitrapadu Engineering`} seo={post.seo}>
+  <div class="article-banner">{image && <img src={image} alt="" />}</div>
+  <article class="resource-shell article-layout">
+    <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href={csr ? '/csr' : blogCategoryHref(post.category)}>{csr ? 'CSR' : 'Blog'}</a></nav>
+    <div class="article-body">
+      {present(post.category) && <span class="post-category">{post.category}</span>}
+      {present(dateLabel) && <p class="post-date">{dateLabel}</p>}
+      <h1><FoldText text={post.title} /></h1>
+      {present(post.excerpt) && <p class="article-lead">{post.excerpt}</p>}
+      {csr && present(csrData!.article_notice) && <aside class="article-draft">{csrData!.article_notice}</aside>}
+      {image && <img class="article-inline-image" src={image} alt={post.image?.alt ?? ''} />}
+      {(post.body ?? []).map(section => <section data-reveal>{present(section.heading) && <h2><FoldText text={section.heading} /></h2>}{present(section.text) && <p>{section.text}</p>}</section>)}
+    </div>
+  </article>
+  {related.length > 0 && <section class="resource-shell related-posts">
+    <div class="related-heading"><h2><FoldText text={`Related ${csr ? 'CSR stories' : 'posts'}`} /></h2><a href={csr ? '/csr' : '/blog'}>View all {csr ? 'stories' : 'updates'}<Icon name="arrow-right" size={16} /></a></div>
+    <div class="related-grid">{related.map(item => <PostCard post={item} undated={(csr ? csrCardLabel(item, csrData!) : blog!.undated_label) ?? ''} />)}</div>
+  </section>}
+</Base>

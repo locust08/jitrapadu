@@ -1,0 +1,20 @@
+---
+// Lucide icons (ISC licence), used by the project cards, gallery and filters.
+const paths = {
+  'arrow-right': ['M5 12h14', 'm12 5 7 7-7 7'],
+  'arrow-left': ['m12 19-7-7 7-7', 'M19 12H5'],
+  'chevron-right': ['m9 18 6-6-6-6'],
+  'chevron-left': ['m15 18-6-6 6-6'],
+  x: ['M18 6 6 18', 'm6 6 12 12'],
+}
+const extra: Record<string, string> = {
+  mail: '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',
+  smartphone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+  phone: '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
+  'map-pin': '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  'external-link': '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+}
+interface Props { name: keyof typeof paths | 'mail' | 'smartphone' | 'phone' | 'map-pin' | 'external-link'; size?: number }
+const { name, size = 24 } = Astro.props
+---
+<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={`lucide lucide-${name}`} aria-hidden="true">{name in paths ? paths[name as keyof typeof paths].map(d => <path d={d} />) : <Fragment set:html={extra[name]} />}</svg>

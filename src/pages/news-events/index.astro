@@ -1,0 +1,5 @@
+---
+import { blogCategoryHref } from '../../content/blog'
+// Bookmarks to the old combined listing.
+return Astro.redirect(blogCategoryHref(Astro.url.searchParams.get('category')), 308)
+---

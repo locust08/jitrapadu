@@ -1,0 +1,8 @@
+---
+import Archive from '../../components/Archive.astro'
+import { blogCategories } from '../../content/blog'
+
+const item = blogCategories.find(item => item.slug === Astro.params.category)
+if (!item) return Astro.rewrite('/404')
+---
+<Archive kind="blog" category={item.label} />

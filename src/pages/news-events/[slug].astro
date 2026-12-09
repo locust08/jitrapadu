@@ -1,0 +1,10 @@
+---
+import Article from '../../components/Article.astro'
+import { getPost } from '../../content/read'
+
+const post = await getPost(Astro.params.slug!)
+if (!post) return Astro.rewrite('/404')
+// The admin previews every story under this address; CSR stories live under /csr.
+if (post.kind === 'csr') return Astro.redirect(`/csr/${post.slug}${Astro.url.search}`, 308)
+---
+<Article post={post} />

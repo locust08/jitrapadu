@@ -1,0 +1,29 @@
+---
+import type { SiteData } from '../content/types'
+import { present } from '../content/rules'
+import FigmaIcon from './FigmaIcon.astro'
+interface Props { site: SiteData }
+const { site } = Astro.props
+const blur = [40, 32, 24, 16, 10, 6, 3, 0].map((radius, index) => {
+  const mask = `linear-gradient(to bottom, transparent ${Math.max(0, index - 1) * 12.5}%, black ${index * 12.5}%, black ${(index + 1) * 12.5}%, transparent ${Math.min(100, (index + 2) * 12.5)}%)`
+  return `backdrop-filter:blur(${radius}px);-webkit-backdrop-filter:blur(${radius}px);mask-image:${mask};-webkit-mask-image:${mask}`
+})
+---
+<header class="site-header ">
+  <div class="header-blur" aria-hidden="true">{blur.map(style => <span style={style}></span>)}</div>
+  <a href="/" aria-label="Jitrapadu home" class="site-logo"><img src="/sites/figma-jitrapadu/shared/d777f.png" alt="Jitrapadu" /></a>
+  <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><FigmaIcon name="bars" /><FigmaIcon name="xmark" hidden /></button>
+  <nav aria-label="Main navigation" class="main-navigation ">
+    {site.header.map(item => item.children.length ? (
+      <div class="nav-dropdown">
+        <button type="button" aria-expanded="false">{item.label} <FigmaIcon name="caret-down" /></button>
+        <div class:list={['dropdown-panel', item.cssClasses]} hidden>{item.children.map(child => <a href={child.url}>{child.label}</a>)}</div>
+      </div>
+    ) : <a href={item.url}>{item.label}</a>)}
+    {present(site.mobile_contact_label) && <a class="mobile-contact-button" href="/contact-us">{site.mobile_contact_label} <FigmaIcon name="envelope" /></a>}
+  </nav>
+  {present(site.header_button_label) && <a class="enquiry-button" href="/contact-us">{site.header_button_label} <FigmaIcon name="envelope" /></a>}
+</header>
+<script>
+  import '../scripts/header'
+</script>

@@ -1,0 +1,20 @@
+---
+import { postHref } from '../content/blog'
+import { imageSrc, postDateLabel, present } from '../content/rules'
+import type { Post } from '../content/types'
+import FoldText from './FoldText.astro'
+import Icon from './Icon.astro'
+interface Props { post: Post; undated: string; featured?: boolean; hidden?: boolean }
+const { post, undated, featured = false, hidden = false } = Astro.props
+const href = postHref(post)
+---
+<article class:list={['post-card', { 'post-featured': featured }]} data-card data-year={post.year} hidden={hidden}>
+  <a class="post-image" href={href} tabindex="-1" aria-hidden="true">{imageSrc(post.image) && <img src={imageSrc(post.image)} alt="" data-card-image />}</a>
+  <div class="post-summary">
+    {present(post.category) && <span class="post-category">{post.category}</span>}
+    {present(postDateLabel(post, undated)) && <p class="post-date">{postDateLabel(post, undated)}</p>}
+    <h2><FoldText text={post.title} href={href} /></h2>
+    {present(post.excerpt) && <p>{post.excerpt}</p>}
+    <a class="post-read" href={href}>Read {post.kind === 'csr' ? 'the story' : 'more'}<Icon name="arrow-right" size={16} /></a>
+  </div>
+</article>
