@@ -1,0 +1,11 @@
+---
+import { lines } from '../content/rules'
+interface Props { text: string; href?: string }
+const { text, href } = Astro.props
+let index = 0
+// Words are rendered as text nodes, so editor input is never interpreted as HTML.
+const rows = lines(text).map(line => line.split(/(\s+)/).filter(Boolean).map(part => /^\s+$/.test(part) ? { space: part } : { word: part, index: index++ }))
+const Wrapper = href ? 'a' : Fragment
+const wrapperProps = href ? { href } : {}
+---
+<span class="fold-text"><Wrapper {...wrapperProps}>{rows.map((parts, row) => <Fragment>{row > 0 && <br />}{parts.map(part => 'space' in part ? part.space : <span class="fold-text-word"><span class="fold-text-piece" style={`--fold-index:${part.index}`}>{part.word}<span class="fold-text-shade" data-fold-text={part.word} aria-hidden="true"></span></span></span>)}</Fragment>)}</Wrapper></span>

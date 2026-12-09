@@ -1,0 +1,66 @@
+---
+import '../styles/globals.css'
+import '../styles/site.css'
+import '../styles/mobile.css'
+import '../styles/fluid.css'
+import '../styles/home-fluid.css'
+import '../styles/page-banner.css'
+import '../styles/fold-text.css'
+import { Font } from 'astro:assets'
+import { getSeoMeta } from 'emdash'
+import type { ContentSeo } from 'emdash'
+import { getSite } from '../content/read'
+import type { Cta } from '../content/types'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+
+interface Props {
+  page: string
+  title?: string
+  description?: string
+  seo?: ContentSeo
+  canvas?: string
+  cta?: Cta
+  footerClass?: string
+}
+const {
+  page,
+  title = 'Jitrapadu Engineering | Engineering Excellence, Powering Innovation',
+  description = 'Turnkey telecommunication infrastructure, steel towers, monopoles and in-house steel fabrication in Malaysia.',
+  seo,
+  canvas = '',
+  cta,
+  footerClass = 'site-footer',
+} = Astro.props
+const site = await getSite()
+const meta = getSeoMeta({ data: { seo } }, { defaultTitle: title, defaultDescription: description, siteUrl: Astro.url.origin })
+---
+<!doctype html>
+<html lang="en" class="h-full antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta property="og:title" content={meta.ogTitle} />
+    <meta property="og:description" content={meta.ogDescription} />
+    {meta.ogImage && <meta property="og:image" content={meta.ogImage} />}
+    <link rel="icon" href="/favicon.ico" />
+    <Font cssVariable="--font-inter" preload />
+  </head>
+  <body class="min-h-full flex flex-col">
+    <main class={`design-frame page-${page}`}>
+      <div class={`design-canvas fluid-page ${canvas}`}>
+        <Header site={site} />
+        <slot />
+        <Footer site={site} cta={cta} class={footerClass} />
+      </div>
+      <slot name="after" />
+    </main>
+    <script>
+      import '../scripts/reveal'
+      import '../scripts/fold-text'
+    </script>
+    <script is:inline async src="https://www.bugherd.com/sidebarv2.js?apikey=jcanhtjox8irokx9xiu0vw"></script>
+  </body>
+</html>

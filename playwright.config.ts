@@ -7,5 +7,5 @@ export default defineConfig({
   workers: 4,
   timeout: 60_000,
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled' } },
-  use: { baseURL: process.env.BASE_URL || 'http://localhost:4400' },
+  use: { baseURL: process.env.BASE_URL || 'http://localhost:4340' },
 })

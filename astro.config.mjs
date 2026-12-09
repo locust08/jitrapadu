@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config'
+import { defineConfig, fontProviders } from 'astro/config'
 import cloudflare from '@astrojs/cloudflare'
 import node from '@astrojs/node'
 import react from '@astrojs/react'
@@ -13,6 +13,7 @@ const seedTarget = process.env.SEED_TARGET === 'node'
 
 export default defineConfig({
   output: 'server',
+  fonts: [{ provider: fontProviders.google(), name: 'Inter', cssVariable: '--font-inter', weights: ['100 900'], styles: ['normal'], subsets: ['latin'] }],
   adapter: seedTarget ? node({ mode: 'standalone' }) : cloudflare(),
   integrations: [
     react(), // The EmDash admin is a React app. Public pages ship no React.

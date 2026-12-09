@@ -1,0 +1,43 @@
+import type { SeedField } from 'emdash/seed'
+import type { SeedModule } from './build-seed.ts'
+
+const label = (slug: string) => slug.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase())
+const field = (type: SeedField['type']) => (slug: string, name = label(slug)): SeedField => ({ slug, label: name, type })
+
+export const str = field('string')
+export const text = field('text')
+export const url = field('url')
+export const int = field('integer')
+export const image = field('image')
+export const file = field('file')
+export const datetime = field('datetime')
+export const select = (slug: string, options: string[], name = label(slug)): SeedField => ({ slug, label: name, type: 'select', validation: { options } })
+
+/** A list editors can grow, shrink and reorder. `count` pins lists whose layout needs an exact number. */
+export function list(slug: string, subFields: SeedField[], options: { label?: string; count?: number } = {}): SeedField {
+  const name = options.label ?? label(slug)
+  return {
+    slug,
+    label: options.count ? `${name} (exactly ${options.count})` : name,
+    type: 'repeater',
+    validation: {
+      subFields: subFields.map(({ slug, label, type, validation }) => ({ slug, label, type, ...(validation?.options ? { options: validation.options } : {}) })),
+      ...(options.count ? { minItems: options.count, maxItems: options.count } : {}),
+    },
+  }
+}
+
+/** A fixed page: a collection holding the one published entry with slug "main". */
+export function page(key: string, name: string, fields: SeedField[], data: Record<string, unknown>, options: { seo?: boolean } = {}): SeedModule {
+  return {
+    collection: {
+      slug: `page_${key}`,
+      label: name,
+      labelSingular: name,
+      group: 'Pages',
+      supports: ['drafts', 'revisions', 'preview', ...(options.seo === false ? [] : ['seo' as const])],
+      fields,
+    },
+    entries: [{ id: `page-${key}`, slug: 'main', status: 'published', data }],
+  }
+}
