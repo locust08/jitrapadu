@@ -1,5 +1,5 @@
-import { getEmDashEntry, getMenu } from 'emdash'
-import type { NavItem, PageData, PageKey, SiteData } from './types'
+import { getEmDashCollection, getEmDashEntry, getMenu } from 'emdash'
+import type { NavItem, PageData, PageKey, Partner, SiteData } from './types'
 
 export class ContentError extends Error {}
 
@@ -18,3 +18,21 @@ export async function getSite(): Promise<SiteData> {
   const [fields, header, footer] = await Promise.all([getPage('site'), getMenu('header'), getMenu('footer')])
   return { ...fields, header: (header?.items ?? []) as NavItem[], footer: (footer?.items ?? []) as NavItem[] }
 }
+
+/** Every published entry of a collection, following EmDash's pagination. */
+export async function readAll<T>(collection: string, orderBy: Record<string, 'asc' | 'desc'>): Promise<(T & { slug: string })[]> {
+  const all: (T & { slug: string })[] = []
+  let cursor: string | undefined
+  do {
+    const result = await getEmDashCollection(collection, { orderBy, limit: 100, cursor })
+    if (result.error) {
+      console.error(`Content read failed for ${collection}:`, result.error.message)
+      throw new ContentError(`Could not read ${collection}`)
+    }
+    all.push(...result.entries.map(entry => ({ ...(entry.data as unknown as T), slug: entry.id })))
+    cursor = result.nextCursor
+  } while (cursor)
+  return all
+}
+
+export const getPartners = () => readAll<Partner>('partners', { display_order: 'asc' })

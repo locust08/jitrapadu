@@ -26,7 +26,22 @@ export type SiteFields = {
 export type NavItem = { label: string; url: string; cssClasses?: string; children: NavItem[] }
 export type SiteData = SiteFields & { header: NavItem[]; footer: NavItem[] }
 
+export type Rows<T> = T[] | undefined
+export type HomeData = Seo & {
+  hero_video?: ImageValue; hero_poster?: ImageValue; hero_eyebrow?: string; hero_title: string; hero_tower?: ImageValue; hero_copy: Rows<{ text?: string }>
+  about_eyebrow?: string; about_title?: string; about_copy: Rows<{ text?: string }>
+  strengths: Rows<{ title?: string; text?: string; icon?: ImageValue }>; about_button_label?: string; about_button_url?: string
+  solutions: Rows<{ title?: string; description?: string; image?: ImageValue; url?: string }>
+  factory_photo?: ImageValue; stat_one_label?: string; stat_one_value?: number; stat_one_suffix?: string
+  stat_two_label?: string; stat_two_from?: number; stat_two_to?: number; stat_two_unit?: string
+  factory_eyebrow?: string; factory_title?: string; factory_text?: string; factory_button_label?: string; factory_button_url?: string
+  partners_title?: string; partners_text?: string
+  industries_title?: string; industries_text?: string; industries: Rows<{ title?: string; text?: string; image?: ImageValue }>
+}
+export type Partner = { title: string; logo?: ImageValue & { width?: number; height?: number } }
+
 export interface PageData {
+  home: HomeData
   site: SiteFields
   privacy_policy: LegalData
   terms_and_conditions: LegalData

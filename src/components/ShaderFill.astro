@@ -1,0 +1,12 @@
+---
+// The ring pattern is decorative and not editable. `params` are the approved Figma values.
+interface Props {
+  class?: string
+  params: { falloff: number; inverseFalloff: boolean; ringCount: number; offset: number; shape: number; transform: { x: number; y: number; radius: number; angle: number }; color: { r: number; g: number; b: number; a: number } }
+}
+const { class: className = '', params } = Astro.props
+---
+<canvas class={`${className} shader-fill`} aria-hidden="true" data-shader={JSON.stringify(params)}></canvas><canvas class={`${className} shader-fill`} aria-hidden="true"></canvas>
+<script>
+  import '../scripts/shader'
+</script>

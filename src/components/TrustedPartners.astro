@@ -1,0 +1,25 @@
+---
+import { getPartners } from '../content/read'
+import { imageSrc, present } from '../content/rules'
+import FoldText from './FoldText.astro'
+interface Props { title?: string; text?: string }
+const { title, text } = Astro.props
+const partners = (await getPartners()).filter(partner => imageSrc(partner.logo))
+const middle = Math.ceil(partners.length / 2)
+const rows = [partners.slice(0, middle), partners.slice(middle)].filter(row => row.length)
+---
+<section class="partners-section" aria-labelledby="partners-heading">
+  <div class="partners-heading" data-reveal>
+    {present(title) && <h2 id="partners-heading"><FoldText text={title} /></h2>}
+    {present(text) && <p>{text}</p>}
+  </div>
+  <div class="partner-rows" tabindex="0" role="region" aria-label="Partner logos; focus to pause scrolling">
+    {rows.map((row, index) => <div class={`partner-row partner-row-${index}`}>
+      <div class="partner-track" style={`animation-duration:${row.length * 11}s`}>
+        {[0, 1].map(copy => <div class="partner-group" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {row.map(partner => <div class="partner-cell"><img src={imageSrc(partner.logo)} alt={copy === 0 ? partner.title : ''} width={partner.logo?.width} height={partner.logo?.height} /></div>)}
+        </div>)}
+      </div>
+    </div>)}
+  </div>
+</section>

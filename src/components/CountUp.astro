@@ -1,0 +1,9 @@
+---
+interface Props { value?: number; suffix?: string }
+const { value = 0, suffix = '' } = Astro.props
+const final = value.toLocaleString('en-MY')
+---
+<span class="count-up" data-count-final={value} data-count-suffix={suffix}><span aria-hidden="true" style={`min-width:${final.length}ch`}>{final}{suffix}</span><span class="sr-only">{final}{suffix}</span></span>
+<script>
+  import '../scripts/count-up'
+</script>
