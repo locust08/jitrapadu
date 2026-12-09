@@ -2,9 +2,11 @@
 
 Site: https://jitrapadu.sites.locus-t.com (review host, not indexed by search engines).
 
-Pushing to GitHub does not deploy. The Astro + EmDash version described here **has
-not been deployed yet**: the live address still serves the previous static export
-until the first deploy below is approved and run.
+Pushing to GitHub does not deploy.
+
+The Astro + EmDash version was first deployed on 9 December 2026 (Worker version
+`60227df5-9833-459f-a737-2a8399785017`) and the content package was imported the same day.
+The previous static release was Worker version `764242a0-0a57-4a2b-9f1b-fcda14ee727c`.
 
 ## Hosting facts
 
@@ -14,7 +16,7 @@ until the first deploy below is approved and run.
   the record is a DNS-only CNAME to `fallback.digitalbee.ai`, with a Cloudflare for SaaS
   custom hostname and certificate in Eason CF Main.
 - `workers_dev` and `preview_urls` stay `false`.
-- Data: D1 database `jitrapadu-cms`, R2 bucket `jitrapadu-media`. The Astro adapter also
+- Data: D1 database `jitrapadu-cms` (id in `wrangler.jsonc`), R2 bucket `jitrapadu-media`. The Astro adapter also
   binds a KV namespace (`SESSION`) and Cloudflare Images (`IMAGES`).
 - A cron trigger runs every minute for EmDash scheduled publishing.
 - The server bundle is about 5.4 MB compressed, so the account needs the **Workers Paid**
@@ -94,6 +96,10 @@ until the first deploy below is approved and run.
    ```
 
    If it stops part-way, use `npx emdash site import status|resume <operation-id>`.
+
+   `login` prints a code to approve at `/_emdash/admin/device` in the signed-in browser.
+   Over the custom hostname the upload of the 300 MB package drops some files (`fetch failed`);
+   rerunning `--analyze` resumes where it stopped. On 9 December it took three runs.
 
 6. Verify: every page returns 200, an unknown address returns 404, responses carry
    `X-Robots-Tag: noindex, nofollow, noarchive`, BugHerd loads, and one edit publishes.
