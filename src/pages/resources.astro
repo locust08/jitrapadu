@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro'
+import '../styles/resources.css'
+import FoldText from '../components/FoldText.astro'
+import Icon from '../components/Icon.astro'
+import { getPage } from '../content/read'
+import { present } from '../content/rules'
+
+const data = await getPage('resources')
+---
+<Base page="resources" canvas="resource-page" title="Resources | Jitrapadu Engineering" seo={data.seo}>
+  <section class="resources-index-hero" data-reveal>
+    {present(data.eyebrow) && <p class="resource-eyebrow">{data.eyebrow}</p>}
+    <h1><FoldText text={data.title} /></h1>
+    {present(data.intro_title) && <h2><FoldText text={data.intro_title} /></h2>}
+    {present(data.intro_text) && <p>{data.intro_text}</p>}
+  </section>
+  <section class="resource-shell resources-index-grid">
+    {(data.cards ?? []).filter(card => present(card.title)).map(card => <article data-card data-reveal>
+      <h2><FoldText text={card.title!} /></h2>
+      {present(card.text) && <p>{card.text}</p>}
+      <a href={card.url}>Explore {card.title}<Icon name="arrow-right" size={18} /></a>
+    </article>)}
+  </section>
+</Base>

@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro'
+import '../styles/resources.css'
+import FoldText from '../components/FoldText.astro'
+import Icon from '../components/Icon.astro'
+import { getPage } from '../content/read'
+import { imageSrc, lines, present, telHref } from '../content/rules'
+
+const data = await getPage('contact')
+const choices = (rows?: { value?: string }[]) => (rows ?? []).map(row => row.value).filter(present)
+const people = (data.people ?? []).filter(person => present(person.numbers))
+// The first group is the office line; named contacts share one block, as in the design.
+const [office, ...mobiles] = people
+const numbers = (value: string) => lines(value).filter(present)
+---
+<Base page="contact" canvas="resource-page" title="Contact Us | Jitrapadu Engineering" seo={data.seo} footerClass="site-footer resource-footer">
+  <section class="resource-hero contact-hero page-banner" data-reveal>{imageSrc(data.banner) && <img src={imageSrc(data.banner)} alt="" />}<div class="resource-hero-copy"><h1><FoldText text={data.title} /></h1></div></section>
+  <section class="resource-shell contact-layout">
+    <div class="contact-introduction" data-reveal>{present(data.intro_title) && <h2><FoldText text={data.intro_title} /></h2>}{present(data.intro_text) && <p>{data.intro_text}</p>}</div>
+    <div class="contact-form-panel" data-reveal>
+      {present(data.form_title) && <h2><FoldText text={data.form_title} /></h2>}
+      {present(data.form_text) && <p>{data.form_text}</p>}
+      {/* Online sending is switched off: no action, and the only submit button is disabled. */}
+      <form aria-describedby="contact-activation-note">
+        <label>Full name <span>*</span><input name="name" autocomplete="name" required maxlength="100" /></label>
+        <label class="contact-field-half">Company <span>*</span><input name="company" required autocomplete="organization" maxlength="150" /></label>
+        <label class="contact-field-half">Job Title <span>*</span><input name="jobTitle" required autocomplete="organization-title" maxlength="150" /></label>
+        <label class="contact-field-half">Email <span>*</span><input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+        <label class="contact-field-half">Phone <span>*</span><input name="phone" type="tel" autocomplete="tel" required maxlength="40" /></label>
+        <label>Project Location <span>*</span><input name="location" required maxlength="200" /></label>
+        <label class="contact-field-half">Solution Interested In <span>*</span><select name="solution" required><option value="" disabled selected>Please select</option>{choices(data.solution_options).map(value => <option>{value}</option>)}</select></label>
+        <label class="contact-field-half">Project Stage<select name="stage"><option value="" selected>Please select (optional)</option>{choices(data.stage_options).map(value => <option>{value}</option>)}</select></label>
+        <label>Message / Project Requirements <span>*</span><textarea name="message" rows="6" required maxlength="4000"></textarea></label>
+        <label class="contact-consent"><input name="consent" type="checkbox" required /><span>{data.consent_text}</span></label>
+        {present(data.delivery_note) && <p class="form-delivery-note" id="contact-activation-note">{data.delivery_note}</p>}
+        <button class="resource-button" type="submit" disabled>{data.submit_label} <Icon name="mail" size={18} /></button>
+      </form>
+    </div>
+    <aside class="contact-details" data-reveal>
+      {present(data.details_eyebrow) && <p class="resource-eyebrow">{data.details_eyebrow}</p>}
+      {present(data.details_title) && <h2><FoldText text={data.details_title} /></h2>}
+      {present(data.email) && <div class="contact-detail"><Icon name="mail" /><div><h3>Email</h3><a href={`mailto:${data.email}`}>{data.email}</a></div></div>}
+      {office && <div class="contact-detail"><Icon name="phone" /><div><h3>{office.heading}</h3>{numbers(office.numbers!).map((number, index) => <Fragment>{index > 0 && <br />}<a href={telHref(number)}>{number}</a></Fragment>)}</div></div>}
+      {mobiles.length > 0 && <div class="contact-detail"><Icon name="smartphone" /><div>{mobiles.map(person => <Fragment><h3>{person.heading}</h3>{numbers(person.numbers!).map((number, index) => <Fragment>{index > 0 && <br />}<a href={telHref(number)}>{number}</a></Fragment>)}</Fragment>)}</div></div>}
+      {present(data.address) && <div class="contact-detail"><Icon name="map-pin" /><div><h3>{data.address_heading}</h3><address>{lines(data.address).map((line, index) => <Fragment>{index > 0 && <br />}{line}</Fragment>)}</address></div></div>}
+    </aside>
+  </section>
+  <section class="resource-shell contact-map">
+    <div>
+      <div>{present(data.map_eyebrow) && <p class="resource-eyebrow">{data.map_eyebrow}</p>}{present(data.map_title) && <h2><FoldText text={data.map_title} /></h2>}{present(data.map_text) && <p>{data.map_text}</p>}</div>
+      {present(data.directions_url) && <a href={data.directions_url} target="_blank" rel="noopener noreferrer" class="resource-outline">{data.directions_label} <Icon name="external-link" size={16} /></a>}
+    </div>
+    {data.map_embed_url?.startsWith('https://www.google.com/maps') && <iframe title="Google Maps: Jitrapadu Engineering in Klang" src={data.map_embed_url} loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>}
+  </section>
+</Base>

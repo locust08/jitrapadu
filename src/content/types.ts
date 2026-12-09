@@ -100,7 +100,19 @@ export type CsrData = Seo & {
   year_label?: string; initiative_label?: string; article_label?: string; article_notice?: string
 }
 
+export type ResourcesData = Seo & { eyebrow?: string; title: string; intro_title?: string; intro_text?: string; cards: Rows<{ title?: string; text?: string; url?: string }> }
+export type ContactData = Seo & {
+  title: string; banner?: ImageValue; intro_title?: string; intro_text?: string
+  form_title?: string; form_text?: string; solution_options: Rows<{ value?: string }>; stage_options: Rows<{ value?: string }>
+  consent_text?: string; delivery_note?: string; submit_label?: string
+  details_eyebrow?: string; details_title?: string; email?: string; people: Rows<{ heading?: string; numbers?: string }>
+  address_heading?: string; address?: string
+  map_eyebrow?: string; map_title?: string; map_text?: string; directions_url?: string; directions_label?: string; map_embed_url?: string
+}
+
 export interface PageData {
+  resources: ResourcesData
+  contact: ContactData
   blog: BlogData
   csr: CsrData
   portfolio: PortfolioData
