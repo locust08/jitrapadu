@@ -65,3 +65,13 @@ docs/research/figma-jitrapadu/audit-2026-10-22/about-figma.png
 tests/visual/__screenshots__/
 test-results/
 playwright-report/
+
+# Astro / EmDash
+dist/
+.astro/
+seed/assets/
+seed/jitrapadu.json
+*.emdash
+.dev.vars
+.wrangler/
+emdash-env.d.ts
