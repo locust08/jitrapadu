@@ -10,7 +10,7 @@
   "routes": [
     { "pattern": "jitrapadu.sites.locus-t.com/*", "zone_id": "505c3ab8007c8a0ef1c1b2b19df4a4f9" }
   ],
-  "d1_databases": [{ "binding": "DB", "database_name": "jitrapadu-cms" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "jitrapadu-cms", "database_id": "21cdd060-9250-46ae-8c22-87766305ee39" }],
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "jitrapadu-media" }],
   "triggers": { "crons": ["* * * * *"] }
 }
