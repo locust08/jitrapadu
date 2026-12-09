@@ -1,14 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { legal } from '../../scripts/seed/legal.ts'
-import { legalContent } from '../../legacy/src/components/sites/figma-jitrapadu/legal-content.ts'
 
-test('legal seed carries today\'s titles and paragraphs unchanged', () => {
-  for (const [key, source] of Object.entries(legalContent)) {
-    const module = legal.find(m => m.collection.slug === `page_${key.replace(/-/g, '_')}`)
-    assert.ok(module, key)
-    const data = module.entries[0].data as { title: string; paragraphs: { text: string }[] }
-    assert.equal(data.title, source.title)
-    assert.deepEqual(data.paragraphs.map(p => p.text), [...source.paragraphs])
-  }
+test('the three legal pages are seeded with their titles and paragraphs', () => {
+  const pages = legal.map(module => [module.collection.slug, (module.entries[0].data as any).title])
+  assert.deepEqual(pages, [['page_disclaimer', 'Disclaimer'], ['page_privacy_policy', 'Privacy Policy'], ['page_terms_and_conditions', 'Terms & Conditions']])
+  for (const module of legal) assert.ok((module.entries[0].data as any).paragraphs.every((p: { text: string }) => p.text.trim()))
 })

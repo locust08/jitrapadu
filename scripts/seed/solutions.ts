@@ -2,7 +2,12 @@ import { readFileSync } from 'node:fs'
 import { image, list, page, str, text } from './helpers.ts'
 import { media } from './media.ts'
 
-type Source = Record<string, any>
+type Item = { title: string; text?: string; image: string; icon?: string; overlay?: string }
+type Source = {
+  hero_images: string[]; intro_image: [string, string]; main_image: [string, string]; intro_copy: string[]
+  products: Item[]; steps: (Item & { icon: string })[]; applications: Item[]
+  [field: string]: unknown
+}
 const source: Record<'tower' | 'rds' | 'smart', Source> = JSON.parse(readFileSync(new URL('./data/solutions.json', import.meta.url), 'utf8'))
 const asset = (path: string, alt = '') => media(path.slice(1), alt)
 
@@ -19,13 +24,13 @@ const fields = [
 
 const data = (d: Source) => ({
   ...d,
-  hero_images: d.hero_images.map((path: string) => ({ image: asset(path) })),
-  intro_image: asset(...(d.intro_image as [string, string])),
-  main_image: asset(...(d.main_image as [string, string])),
-  intro_copy: d.intro_copy.map((value: string) => ({ text: value })),
-  products: d.products.map((p: Source) => ({ title: p.title, text: p.text, image: asset(p.image, p.title), ...(p.overlay ? { overlay: asset(p.overlay) } : {}) })),
-  steps: d.steps.map((s: Source) => ({ title: s.title, text: s.text, icon: asset(s.icon) })),
-  applications: d.applications.map((a: Source) => ({ title: a.title, image: asset(a.image) })),
+  hero_images: d.hero_images.map(path => ({ image: asset(path) })),
+  intro_image: asset(...d.intro_image),
+  main_image: asset(...d.main_image),
+  intro_copy: d.intro_copy.map(value => ({ text: value })),
+  products: d.products.map(p => ({ title: p.title, text: p.text, image: asset(p.image, p.title), ...(p.overlay ? { overlay: asset(p.overlay) } : {}) })),
+  steps: d.steps.map(s => ({ title: s.title, text: s.text, icon: asset(s.icon) })),
+  applications: d.applications.map(a => ({ title: a.title, image: asset(a.image) })),
 })
 
 export const solutions = [

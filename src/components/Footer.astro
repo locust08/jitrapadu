@@ -40,7 +40,7 @@ const [quick, solutions, legalLinks] = site.footer
               </div>
             </div>
             <div class="[word-break:break-word] font-sans font-semibold leading-[0] not-italic relative shrink-0 text-[24px] text-[color:var(--color-text-inverse,white)] tracking-[-0.3px] whitespace-nowrap" data-node-id="184:955">
-              {lines(site.tagline ?? '').map((line, index, all) => <p class={index < all.length - 1 ? 'leading-[32px] mb-0' : 'leading-[32px]'}>{line}</p>)}
+              {lines(site.tagline ?? '').filter(present).map((line, index, all) => <p class={index < all.length - 1 ? 'leading-[32px] mb-0' : 'leading-[32px]'}>{line}</p>)}
             </div>
           </div>
         </div>
@@ -71,39 +71,39 @@ const [quick, solutions, legalLinks] = site.footer
           </div>
         </div>
         <div class="content-stretch flex flex-[1_0_0] flex-col gap-[15px] items-start min-w-px relative" data-node-id="133:1143" data-name="Quick Links">
-          <p class="[word-break:break-word] font-sans font-semibold leading-[26px] not-italic relative shrink-0 text-[18px] text-[color:var(--color-text-inverse,white)] w-[200px]" data-node-id="133:1144">
+          {present(site.contacts_heading) && <p class="[word-break:break-word] font-sans font-semibold leading-[26px] not-italic relative shrink-0 text-[18px] text-[color:var(--color-text-inverse,white)] w-[200px]" data-node-id="133:1144">
             {site.contacts_heading}
-          </p>
+          </p>}
           <div class="h-0 relative shrink-0 w-full" data-node-id="133:1145">
             <div class="absolute inset-[-1px_0_0_0]">
               <img alt="" class="block max-w-none size-full" src="/sites/figma-jitrapadu/shared/c87ff.svg" />
             </div>
           </div>
           <div class="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start not-italic relative shrink-0 w-full" data-node-id="133:1146" data-name="contact-items">
-            <div class="content-stretch flex gap-[8px] items-start relative shrink-0 w-full" data-node-id="133:1147" data-name="contact-row-0">
+            {present(site.address) && <div class="content-stretch flex gap-[8px] items-start relative shrink-0 w-full" data-node-id="133:1147" data-name="contact-row-0">
               <FigmaIcon name="location-dot"  class=" leading-[1.6] relative shrink-0 text-[color:var(--color-brand-primary,#007cf8)] text-[length:var(--font-size-body,16px)] text-justify whitespace-nowrap" data-node-id="133:1148" />
               <div class="flex-[1_0_0] font-sans font-normal leading-[0] min-w-px relative text-[16px] text-[color:var(--color-text-inverse,white)] whitespace-pre-wrap" data-node-id="133:1149">
                 {lines(site.address ?? '').map(line => <p class="leading-[26px]">{line}</p>)}
               </div>
-            </div>
-            <div class="content-stretch flex gap-[8px] items-start relative shrink-0 w-full" data-node-id="133:1150" data-name="contact-row-1">
+            </div>}
+            {(site.phones ?? []).some(phone => present(phone.number)) && <div class="content-stretch flex gap-[8px] items-start relative shrink-0 w-full" data-node-id="133:1150" data-name="contact-row-1">
               <FigmaIcon name="phone"  class=" leading-[1.6] relative shrink-0 text-[color:var(--color-brand-primary,#007cf8)] text-[length:var(--font-size-body,16px)] text-justify whitespace-nowrap" data-node-id="133:1151" />
               <div class="flex-[1_0_0] font-sans font-normal leading-[0] min-w-px relative text-[16px] text-[color:var(--color-text-inverse,white)]" data-node-id="133:1152">
                 {(site.phones ?? []).filter(phone => present(phone.number)).map(phone => <a href={telHref(phone.number)} class="block leading-[26px]">{present(phone.name) ? `${phone.name}: ${phone.number}` : phone.number}</a>)}
               </div>
-            </div>
-            <div class="content-stretch flex gap-[8px] items-center relative shrink-0 w-full" data-node-id="133:1153" data-name="contact-row-2">
+            </div>}
+            {present(site.email) && <div class="content-stretch flex gap-[8px] items-center relative shrink-0 w-full" data-node-id="133:1153" data-name="contact-row-2">
               <FigmaIcon name="envelope"  class=" leading-[1.6] relative shrink-0 text-[color:var(--color-brand-primary,#007cf8)] text-[length:var(--font-size-body,16px)] text-justify whitespace-nowrap" data-node-id="133:1154" />
               <a class="flex-[1_0_0] font-sans font-normal leading-[26px] min-w-px relative text-[16px] text-[color:var(--color-text-inverse,white)]" data-node-id="133:1155" href={`mailto:${site.email}`}>
                 {site.email}
               </a>
-            </div>
-            <div class="content-stretch flex gap-[8px] items-center relative shrink-0 w-full" data-node-id="133:1156" data-name="contact-row-2">
+            </div>}
+            {present(site.fax) && <div class="content-stretch flex gap-[8px] items-center relative shrink-0 w-full" data-node-id="133:1156" data-name="contact-row-2">
               <FigmaIcon name="fax"  class=" leading-[1.6] relative shrink-0 text-[color:var(--color-brand-primary,#007cf8)] text-[length:var(--font-size-body,16px)] text-justify whitespace-nowrap" data-node-id="133:1157" />
               <p class="flex-[1_0_0] font-sans font-normal leading-[26px] min-w-px relative text-[16px] text-[color:var(--color-text-inverse,white)]" data-node-id="133:1158">
                 {site.fax}
               </p>
-            </div>
+            </div>}
           </div>
         </div>
       </div>
@@ -123,8 +123,8 @@ const [quick, solutions, legalLinks] = site.footer
         </div>
         <p class="[word-break:break-word] font-sans font-normal leading-[0] not-italic relative shrink-0 text-[16px] text-[color:var(--color-text-inverse,white)] whitespace-nowrap" data-node-id="133:1161">
           <span class="footer-copyright-company">© {site.copyright_year} {site.company_name}</span>{" "}
-          <span class="footer-copyright-registration">{site.registration}</span>{" "}
-          <span class="footer-copyright-rights">{site.rights}</span>
+          {present(site.registration) && <span class="footer-copyright-registration">{site.registration}</span>}{" "}
+          {present(site.rights) && <span class="footer-copyright-rights">{site.rights}</span>}
         </p>
       </div>
       <div class="h-[80px] relative shrink-0 w-[275px]" data-node-id="184:913" data-name="image 236">

@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
   testDir: './tests',
+  testIgnore: process.env.EDITING ? [] : ['**/editing.spec.ts'],
   testMatch: '{visual,e2e}/**/*.spec.ts',
   snapshotPathTemplate: '{testDir}/visual/__screenshots__/{arg}{ext}',
   workers: 4,

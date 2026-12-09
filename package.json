@@ -16,6 +16,7 @@
     "lint": "eslint",
     "check": "astro check && eslint && astro build",
     "test": "node --import tsx --test tests/unit/*.test.ts",
+    "test:editing": "sh scripts/test-editing.sh",
     "seed:build": "node --import tsx scripts/seed/build-seed.ts",
     "seed:local": "npm run seed:build && emdash seed seed/jitrapadu.json --database temp/seed/data.db --uploads-dir temp/seed/uploads --on-conflict skip"
   },

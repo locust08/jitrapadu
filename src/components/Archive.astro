@@ -30,7 +30,7 @@ const title = csr ? 'CSR | Jitrapadu Engineering' : category ? `${category} | Bl
       <h2><FoldText text={csr ? 'Filter by year' : 'Filter by'} /></h2>
       {csr
         ? <label class="archive-year-filter">Year<select aria-describedby="csr-year-note"><option value="All">All years</option>{years.map(year => <option value={year}>{year}</option>)}</select></label>
-        : <div class="archive-filters">{[undefined, ...blogCategories.map(item => item.label)].map(item => <button type="button" aria-pressed={String(category === item)} data-href={blogCategoryHref(item)}><span>{item ?? 'All updates'}</span></button>)}</div>}
+        : <div class="archive-filters">{[undefined, ...blogCategories.map(item => item.label)].map(item => <button type="button" aria-pressed={category === item ? 'true' : 'false'} data-href={blogCategoryHref(item)}><span>{item ?? 'All updates'}</span></button>)}</div>}
       {csr && present(csrData!.year_note) && <p id="csr-year-note" class="archive-year-note">{csrData!.year_note}</p>}
     </aside>
     <div class="archive-results" data-per-page={perPage} data-category={category} data-kind={kind}>

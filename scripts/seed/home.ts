@@ -1,8 +1,9 @@
-import { clientPartnerLogos } from '../../legacy/src/components/sites/figma-jitrapadu/partner-logos.ts'
+import { readFileSync } from 'node:fs'
 import type { SeedModule } from './build-seed.ts'
 import { file, image, int, list, page, str, text, url } from './helpers.ts'
 import { media } from './media.ts'
 
+const clientPartnerLogos: { name: string; file: string }[] = JSON.parse(readFileSync(new URL('./data/partners.json', import.meta.url), 'utf8'))
 const base = 'sites/figma-jitrapadu/shared/'
 const strengths = [
   ['Turnkey', 'End-to-end project support.', 'c371c.png'],

@@ -1,5 +1,7 @@
-import { legalContent } from '../../legacy/src/components/sites/figma-jitrapadu/legal-content.ts'
+import { readFileSync } from 'node:fs'
 import { list, page, str, text } from './helpers.ts'
+
+const legalContent: Record<string, { title: string; paragraphs: string[] }> = JSON.parse(readFileSync(new URL('./data/legal.json', import.meta.url), 'utf8'))
 
 export const legal = Object.entries(legalContent).map(([key, content]) =>
   page(key.replace(/-/g, '_'), content.title, [str('title'), list('paragraphs', [text('text')])], {
