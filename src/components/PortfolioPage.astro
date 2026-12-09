@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro'
+import '../styles/portfolio.css'
+import { solutionLabels } from '../content/portfolio'
+import { getPage, getProjects } from '../content/read'
+import { imageSrc, present } from '../content/rules'
+import type { SolutionSlug } from '../content/types'
+import FoldText from './FoldText.astro'
+import Icon from './Icon.astro'
+import ProjectCard from './ProjectCard.astro'
+import ProjectGallery from './ProjectGallery.astro'
+
+interface Props { category?: SolutionSlug }
+const { category } = Astro.props
+const [data, projects] = await Promise.all([getPage('portfolio'), getProjects(category)])
+const details = data.categories?.find(item => item.solution === category)
+const label = category && solutionLabels[category]
+const banner = imageSrc(category ? details?.banner : data.banner)
+const path = (value?: string) => value ? `/portfolio/${value}/` : '/portfolio/'
+const options = [{ id: undefined, label: 'All Projects' }, ...Object.entries(solutionLabels).map(([id, label]) => ({ id, label }))]
+---
+<Base
+  page="portfolio"
+  canvas="portfolio-page"
+  title={category ? `${label} | Portfolio | Jitrapadu Engineering` : 'Portfolio | Jitrapadu Engineering'}
+  description={category ? details?.description : "Explore Jitrapadu's telecom tower and monopole projects across Malaysia."}
+  canonical={category && path(category)}
+  seo={category ? undefined : data.seo}
+  cta={{ title: data.cta_title, text: data.cta_text, label: data.cta_label }}
+>
+  <section class="portfolio-hero page-banner" data-reveal>
+    <div class="portfolio-hero-art" aria-hidden="true">{banner && <img src={banner} alt="" />}</div>
+    <div class="portfolio-hero-copy"><h1><FoldText text={data.title} /></h1></div>
+  </section>
+  {!category && <section class="portfolio-introduction" data-reveal>{present(data.intro_title) && <h2><FoldText text={data.intro_title} /></h2>}{present(data.intro_text) && <p>{data.intro_text}</p>}</section>}
+  <section class="portfolio-layout" aria-label="Project portfolio" data-reveal>
+    <aside class="portfolio-sidebar">
+      <h2><FoldText text="Filter by solution" /></h2>
+      <div class="portfolio-filters">{options.map(item => <a href={path(item.id)} aria-current={category === item.id ? 'page' : undefined}>{item.label}<Icon name="chevron-right" size={18} /></a>)}</div>
+      <label class="portfolio-mobile-filter">Filter by solution<select>{options.map(item => <option value={item.id ?? ''} data-path={path(item.id)} selected={category === item.id}>{item.label}</option>)}</select></label>
+    </aside>
+    <div>
+      {category && <div class="portfolio-category-intro"><h2><FoldText text={label!} /></h2>{present(details?.description) && <p>{details.description}</p>}</div>}
+      <p class="portfolio-result-status" role="status">{projects.length} {projects.length === 1 ? 'project' : 'projects'}{label ? ` · ${label}` : ''}</p>
+      {projects.length === 0 && <p class="portfolio-empty" role="status">No projects are available in this category yet.</p>}
+      <div class="portfolio-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
+    </div>
+  </section>
+  <ProjectGallery slot="after" />
+</Base>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('.portfolio-mobile-filter select')
+  select?.addEventListener('change', () => location.assign(select.selectedOptions[0].dataset.path!))
+</script>

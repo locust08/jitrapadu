@@ -22,6 +22,7 @@ interface Props {
   canvas?: string
   cta?: Cta
   footerClass?: string
+  canonical?: string
 }
 const {
   page,
@@ -31,6 +32,7 @@ const {
   canvas = '',
   cta,
   footerClass = 'site-footer',
+  canonical,
 } = Astro.props
 const site = await getSite()
 const meta = getSeoMeta({ data: { seo } }, { defaultTitle: title, defaultDescription: description, siteUrl: Astro.url.origin })
@@ -45,6 +47,7 @@ const meta = getSeoMeta({ data: { seo } }, { defaultTitle: title, defaultDescrip
     <meta property="og:title" content={meta.ogTitle} />
     <meta property="og:description" content={meta.ogDescription} />
     {meta.ogImage && <meta property="og:image" content={meta.ogImage} />}
+    {(meta.canonical ?? canonical) && <link rel="canonical" href={meta.canonical ?? canonical} />}
     <link rel="icon" href="/favicon.ico" />
     <Font cssVariable="--font-inter" preload />
   </head>

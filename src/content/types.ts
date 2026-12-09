@@ -78,7 +78,14 @@ export type SolutionData = Seo & {
   cta_title?: string; cta_text?: string
 }
 
+export type PortfolioData = Seo & {
+  title: string; banner?: ImageValue; intro_title?: string; intro_text?: string
+  categories: Rows<{ solution: SolutionSlug; banner?: ImageValue; description?: string }>
+  cta_title?: string; cta_text?: string; cta_label?: string
+}
+
 export interface PageData {
+  portfolio: PortfolioData
   solution_tower: SolutionData
   solution_rds: SolutionData
   solution_smart: SolutionData
