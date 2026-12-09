@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro'
+import '../styles/resources.css'
+import { blogCategories, blogCategoryHref, type BlogCategory } from '../content/blog'
+import { csrCardLabel } from '../content/csr'
+import { getPage, getPosts } from '../content/read'
+import { imageSrc, present } from '../content/rules'
+import FoldText from './FoldText.astro'
+import Icon from './Icon.astro'
+import PostCard from './PostCard.astro'
+
+interface Props { kind: 'blog' | 'csr'; category?: BlogCategory }
+const { kind, category } = Astro.props
+const csr = kind === 'csr'
+const [blog, csrData, all] = await Promise.all([csr ? null : getPage('blog'), csr ? getPage('csr') : null, getPosts(kind)])
+const posts = category ? all.filter(post => post.category === category) : all
+const key = (category?.toLowerCase() ?? 'all') as 'all' | 'article' | 'news' | 'events'
+const heading = category ?? 'All updates'
+const banner = imageSrc(csr ? csrData!.banner : blog![`banner_${key}`])
+const description = csr ? csrData!.intro_text : blog![`description_${key}`]
+const years = [...new Set(all.flatMap(post => post.year ? [post.year] : []))].sort((a, b) => b - a)
+const perPage = csr ? 4 : 5
+const pages = Math.ceil(posts.length / perPage)
+const title = csr ? 'CSR | Jitrapadu Engineering' : category ? `${category} | Blog | Jitrapadu Engineering` : 'Blog | Jitrapadu Engineering'
+---
+<Base page={kind} canvas="resource-page" title={title} seo={csr ? csrData!.seo : category ? undefined : blog!.seo}>
+  <section data-reveal class={`resource-hero page-banner ${csr ? 'csr-hero' : 'news-hero'}`}>{banner && <img src={banner} alt="" />}<div class="resource-hero-copy"><h1><FoldText text={csr ? csrData!.title : blog!.title} /></h1></div></section>
+  <section class="resource-shell archive-layout" data-reveal>
+    <aside class="archive-sidebar" aria-label="Post filters">
+      <h2><FoldText text={csr ? 'Filter by year' : 'Filter by'} /></h2>
+      {csr
+        ? <label class="archive-year-filter">Year<select aria-describedby="csr-year-note"><option value="All">All years</option>{years.map(year => <option value={year}>{year}</option>)}</select></label>
+        : <div class="archive-filters">{[undefined, ...blogCategories.map(item => item.label)].map(item => <button type="button" aria-pressed={String(category === item)} data-href={blogCategoryHref(item)}><span>{item ?? 'All updates'}</span></button>)}</div>}
+      {csr && present(csrData!.year_note) && <p id="csr-year-note" class="archive-year-note">{csrData!.year_note}</p>}
+    </aside>
+    <div class="archive-results" data-per-page={perPage} data-category={category} data-kind={kind}>
+      <div class="archive-category-intro">
+        <h2><FoldText text={(csr ? csrData!.intro_title : heading) ?? heading} /></h2>
+        {present(description) && <p>{description}</p>}
+        {!csr && present(blog!.draft_note) && <p class="editorial-draft-note">{blog!.draft_note}</p>}
+      </div>
+      <p class="result-count" role="status">{posts.length} {posts.length === 1 ? 'story' : 'stories'}{category ? ` in ${category}` : ''}</p>
+      <p class="archive-empty" role="status" hidden={posts.length > 0}>No posts are available in this {csr ? 'year' : 'category'} yet.</p>
+      <div class="post-grid">{posts.map((post, index) => <PostCard post={post} undated={(csr ? csrCardLabel(post, csrData!) : blog!.undated_label) ?? ''} featured={!csr && !category && index === 0} hidden={index >= perPage} />)}</div>
+      <nav class="archive-pagination" aria-label="Archive pagination" hidden={pages < 2}>
+        <button type="button" disabled aria-label="Previous page" data-page="previous"><Icon name="chevron-left" size={18} /></button>
+        {Array.from({ length: Math.max(pages, 1) }, (_, index) => <button type="button" data-page={index + 1} aria-current={index === 0 ? 'page' : undefined}>{index + 1}</button>)}
+        <button type="button" aria-label="Next page" data-page="next"><Icon name="chevron-right" size={18} /></button>
+      </nav>
+    </div>
+  </section>
+</Base>
+<script>
+  import '../scripts/archive'
+</script>

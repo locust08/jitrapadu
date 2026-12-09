@@ -157,3 +157,6 @@
 
 /* BugHerd #88: match the supplied pill CTA; submission stays disabled. */
 .contact-form-panel .resource-button { border-radius:999px; }
+
+/* Filtering and pagination hide items with the hidden attribute. */
+.post-grid > [hidden], .archive-pagination[hidden], .archive-empty[hidden] { display:none !important; }

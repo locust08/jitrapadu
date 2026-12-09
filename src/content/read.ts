@@ -1,5 +1,6 @@
 import { getEmDashCollection, getEmDashEntry, getMenu } from 'emdash'
-import type { NavItem, PageData, PageKey, Partner, Project, SiteData, SolutionSlug } from './types'
+import { sortPosts } from './rules'
+import type { NavItem, PageData, PageKey, Partner, Post, PostKind, Project, SiteData, SolutionSlug } from './types'
 
 export class ContentError extends Error {}
 
@@ -40,4 +41,19 @@ export const getPartners = () => readAll<Partner>('partners', { display_order: '
 export async function getProjects(solution?: SolutionSlug): Promise<Project[]> {
   const projects = await readAll<Project>('projects', { display_order: 'asc' })
   return solution ? projects.filter(project => project.solution === solution) : projects
+}
+
+export async function getPosts(kind: PostKind): Promise<Post[]> {
+  const posts = await readAll<Post>('posts', { display_order: 'asc' })
+  return sortPosts(posts.filter(post => post.kind === kind))
+}
+
+/** One story, or null when it is missing or unpublished. Previews of drafts come through here. */
+export async function getPost(slug: string): Promise<Post | null> {
+  const { entry, error } = await getEmDashEntry('posts', slug)
+  if (error) {
+    console.error(`Content read failed for posts/${slug}:`, error.message)
+    throw new ContentError(`Could not read story ${slug}`)
+  }
+  return entry ? { ...(entry.data as unknown as Post), slug } : null
 }

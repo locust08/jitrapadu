@@ -84,7 +84,25 @@ export type PortfolioData = Seo & {
   cta_title?: string; cta_text?: string; cta_label?: string
 }
 
+export type PostKind = 'blog' | 'csr'
+export type Post = Seo & {
+  slug: string; title: string; kind: PostKind; category?: string; excerpt?: string; image?: ImageValue
+  body?: { heading?: string; text?: string }[]; publish_date?: string; year?: number; display_order?: number
+}
+export type BlogData = Seo & {
+  title: string
+  banner_all?: ImageValue; banner_article?: ImageValue; banner_news?: ImageValue; banner_events?: ImageValue
+  description_all?: string; description_article?: string; description_news?: string; description_events?: string
+  draft_note?: string; undated_label?: string; article_undated_label?: string
+}
+export type CsrData = Seo & {
+  title: string; banner?: ImageValue; intro_title?: string; intro_text?: string; year_note?: string
+  year_label?: string; initiative_label?: string; article_label?: string; article_notice?: string
+}
+
 export interface PageData {
+  blog: BlogData
+  csr: CsrData
   portfolio: PortfolioData
   solution_tower: SolutionData
   solution_rds: SolutionData

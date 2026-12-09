@@ -27,6 +27,13 @@ export function list(slug: string, subFields: SeedField[], options: { label?: st
   }
 }
 
+// Where "preview" and "view" in the admin should open each page.
+const routes: Record<string, string> = {
+  site: '/', home: '/', about: '/about-us', factory: '/our-factory', portfolio: '/portfolio', blog: '/blog', csr: '/csr',
+  resources: '/resources', contact: '/contact-us', privacy_policy: '/privacy-policy', terms_and_conditions: '/terms-and-conditions', disclaimer: '/disclaimer',
+  solution_tower: '/solutions/telecom-tower-monopole', solution_rds: '/solutions/rapid-deployment-system', solution_smart: '/solutions/smart-pole-lamp-pole',
+}
+
 /** A fixed page: a collection holding the one published entry with slug "main". */
 export function page(key: string, name: string, fields: SeedField[], data: Record<string, unknown>, options: { seo?: boolean } = {}): SeedModule {
   return {
@@ -35,6 +42,7 @@ export function page(key: string, name: string, fields: SeedField[], data: Recor
       label: name,
       labelSingular: name,
       group: 'Pages',
+      urlPattern: routes[key],
       supports: ['drafts', 'revisions', 'preview', ...(options.seo === false ? [] : ['seo' as const])],
       fields,
     },
