@@ -1,7 +1,7 @@
-import { list, page, str, text } from './helpers.ts'
+import { list, page, str, text, heading } from './helpers.ts'
 
 export const resources = page('resources', 'Resources', [
-  str('eyebrow'), str('title'), text('intro_title'), text('intro_text'),
+  str('eyebrow'), heading('title'), text('intro_title'), text('intro_text'),
   list('cards', [str('title'), text('text'), str('url', 'Link')]),
 ], {
   eyebrow: 'Resources',

@@ -1,11 +1,11 @@
-import { image, page, str, text } from './helpers.ts'
+import { image, page, str, text, heading } from './helpers.ts'
 import { media } from './media.ts'
 
 const banner = (file: string) => media(`sites/figma-jitrapadu/client-2026-10-29/${file}.webp`, '')
 
 export const archives = [
   page('blog', 'Blog', [
-    str('title'),
+    heading('title'),
     image('banner_all', 'Banner (all updates)'), image('banner_article', 'Banner (Article)'), image('banner_news', 'Banner (News)'), image('banner_events', 'Banner (Events)'),
     text('description_all'), text('description_article'), text('description_news'), text('description_events'),
     text('draft_note', 'Review notice (blank hides it)'),
@@ -22,7 +22,7 @@ export const archives = [
     article_undated_label: 'Draft editorial content · Date to be confirmed',
   }),
   page('csr', 'CSR', [
-    str('title'), image('banner'), str('intro_title'), text('intro_text'),
+    heading('title'), image('banner'), str('intro_title'), text('intro_text'),
     text('year_note', 'Note under the year filter (blank hides it)'),
     str('year_label', 'Wording before a story year'), str('initiative_label', 'Wording on story cards'), str('article_label', 'Wording on a story page'),
     text('article_notice', 'Review notice on story pages (blank hides it)'),

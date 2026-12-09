@@ -31,24 +31,24 @@ const numbers = (value: string) => lines(value).filter(present)
         <label class="contact-field-half">Solution Interested In <span>*</span><select name="solution" required><option value="" disabled selected>Please select</option>{choices(data.solution_options).map(value => <option>{value}</option>)}</select></label>
         <label class="contact-field-half">Project Stage<select name="stage"><option value="" selected>Please select (optional)</option>{choices(data.stage_options).map(value => <option>{value}</option>)}</select></label>
         <label>Message / Project Requirements <span>*</span><textarea name="message" rows="6" required maxlength="4000"></textarea></label>
-        <label class="contact-consent"><input name="consent" type="checkbox" required /><span>{data.consent_text}</span></label>
+        {present(data.consent_text) && <label class="contact-consent"><input name="consent" type="checkbox" required /><span>{data.consent_text}</span></label>}
         {present(data.delivery_note) && <p class="form-delivery-note" id="contact-activation-note">{data.delivery_note}</p>}
-        <button class="resource-button" type="submit" disabled>{data.submit_label} <Icon name="mail" size={18} /></button>
+        {present(data.submit_label) && <button class="resource-button" type="submit" disabled>{data.submit_label} <Icon name="mail" size={18} /></button>}
       </form>
     </div>
     <aside class="contact-details" data-reveal>
       {present(data.details_eyebrow) && <p class="resource-eyebrow">{data.details_eyebrow}</p>}
       {present(data.details_title) && <h2><FoldText text={data.details_title} /></h2>}
       {present(data.email) && <div class="contact-detail"><Icon name="mail" /><div><h3>Email</h3><a href={`mailto:${data.email}`}>{data.email}</a></div></div>}
-      {office && <div class="contact-detail"><Icon name="phone" /><div><h3>{office.heading}</h3>{numbers(office.numbers!).map((number, index) => <Fragment>{index > 0 && <br />}<a href={telHref(number)}>{number}</a></Fragment>)}</div></div>}
-      {mobiles.length > 0 && <div class="contact-detail"><Icon name="smartphone" /><div>{mobiles.map(person => <Fragment><h3>{person.heading}</h3>{numbers(person.numbers!).map((number, index) => <Fragment>{index > 0 && <br />}<a href={telHref(number)}>{number}</a></Fragment>)}</Fragment>)}</div></div>}
-      {present(data.address) && <div class="contact-detail"><Icon name="map-pin" /><div><h3>{data.address_heading}</h3><address>{lines(data.address).map((line, index) => <Fragment>{index > 0 && <br />}{line}</Fragment>)}</address></div></div>}
+      {office && <div class="contact-detail"><Icon name="phone" /><div>{present(office.heading) && <h3>{office.heading}</h3>}{numbers(office.numbers!).map((number, index) => <Fragment>{index > 0 && <br />}<a href={telHref(number)}>{number}</a></Fragment>)}</div></div>}
+      {mobiles.length > 0 && <div class="contact-detail"><Icon name="smartphone" /><div>{mobiles.map(person => <Fragment>{present(person.heading) && <h3>{person.heading}</h3>}{numbers(person.numbers!).map((number, index) => <Fragment>{index > 0 && <br />}<a href={telHref(number)}>{number}</a></Fragment>)}</Fragment>)}</div></div>}
+      {present(data.address) && <div class="contact-detail"><Icon name="map-pin" /><div>{present(data.address_heading) && <h3>{data.address_heading}</h3>}<address>{lines(data.address).map((line, index) => <Fragment>{index > 0 && <br />}{line}</Fragment>)}</address></div></div>}
     </aside>
   </section>
   <section class="resource-shell contact-map">
     <div>
       <div>{present(data.map_eyebrow) && <p class="resource-eyebrow">{data.map_eyebrow}</p>}{present(data.map_title) && <h2><FoldText text={data.map_title} /></h2>}{present(data.map_text) && <p>{data.map_text}</p>}</div>
-      {present(data.directions_url) && <a href={data.directions_url} target="_blank" rel="noopener noreferrer" class="resource-outline">{data.directions_label} <Icon name="external-link" size={16} /></a>}
+      {present(data.directions_url) && present(data.directions_label) && <a href={data.directions_url} target="_blank" rel="noopener noreferrer" class="resource-outline">{data.directions_label} <Icon name="external-link" size={16} /></a>}
     </div>
     {data.map_embed_url?.startsWith('https://www.google.com/maps') && <iframe title="Google Maps: Jitrapadu Engineering in Klang" src={data.map_embed_url} loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>}
   </section>

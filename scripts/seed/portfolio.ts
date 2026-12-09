@@ -1,8 +1,8 @@
-import { image, list, page, select, str, text } from './helpers.ts'
+import { image, list, page, select, str, text, heading } from './helpers.ts'
 import { media } from './media.ts'
 
 export const portfolio = page('portfolio', 'Portfolio', [
-  str('title'), image('banner', 'Banner (all projects)'), str('intro_title'), text('intro_text'),
+  heading('title'), image('banner', 'Banner (all projects)'), str('intro_title'), text('intro_text'),
   list('categories', [select('solution', ['telecom-tower-monopole', 'rapid-deployment-system', 'smart-pole-lamp-pole']), image('banner'), text('description')], { label: 'Category banners and descriptions', count: 3 }),
   str('cta_title', 'Call-to-action title'), text('cta_text', 'Call-to-action text'), str('cta_label', 'Call-to-action button'),
 ], {

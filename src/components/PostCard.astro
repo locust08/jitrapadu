@@ -12,7 +12,7 @@ const href = postHref(post)
   <a class="post-image" href={href} tabindex="-1" aria-hidden="true">{imageSrc(post.image) && <img src={imageSrc(post.image)} alt="" data-card-image />}</a>
   <div class="post-summary">
     {present(post.category) && <span class="post-category">{post.category}</span>}
-    <p class="post-date">{postDateLabel(post, undated)}</p>
+    {present(postDateLabel(post, undated)) && <p class="post-date">{postDateLabel(post, undated)}</p>}
     <h2><FoldText text={post.title} href={href} /></h2>
     {present(post.excerpt) && <p>{post.excerpt}</p>}
     <a class="post-read" href={href}>Read {post.kind === 'csr' ? 'the story' : 'more'}<Icon name="arrow-right" size={16} /></a>

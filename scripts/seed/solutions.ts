@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { image, list, page, str, text } from './helpers.ts'
+import { image, list, page, str, text, heading } from './helpers.ts'
 import { media } from './media.ts'
 
 type Item = { title: string; text?: string; image: string; icon?: string; overlay?: string }
@@ -12,7 +12,7 @@ const source: Record<'tower' | 'rds' | 'smart', Source> = JSON.parse(readFileSyn
 const asset = (path: string, alt = '') => media(path.slice(1), alt)
 
 const fields = [
-  list('hero_images', [image('image')], { label: 'Banner images' }), str('title'),
+  list('hero_images', [image('image')], { label: 'Banner images' }), heading('title'),
   str('intro_eyebrow'), text('intro_title'), image('intro_image'), list('intro_copy', [text('text')]), image('main_image'),
   str('products_title'), text('products_text'), list('products', [str('title'), text('text'), image('image'), image('overlay', 'Overlay image (optional)')]),
   str('steps_eyebrow'), text('steps_title', 'Workflow title (one line per row)'), list('steps', [str('title'), text('text'), image('icon')]),

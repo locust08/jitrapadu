@@ -49,3 +49,8 @@ test('no empty elements in the footer', async ({ page }) => {
     [...footer.querySelectorAll('p, a, h2, h3, img')].filter(element => element.tagName === 'IMG' ? !element.getAttribute('src') : !element.textContent?.trim() && !element.children.length).length)
   expect(empty).toBe(0)
 })
+
+test('the not-found page loads BugHerd like every public page', async ({ page }) => {
+  await page.goto('/no-such-page')
+  await expect(page.locator('script[src*="bugherd.com"]')).toHaveCount(1)
+})

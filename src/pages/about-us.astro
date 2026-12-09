@@ -18,7 +18,7 @@ const arrowIcon = '[word-break:break-word] leading-[1.6] not-italic relative shr
 ---
 <Base page="about-us" canvas="about-page" title="About Us | Jitrapadu Engineering" seo={data.seo}>
   <section class="about-hero page-banner" data-node-id="14:726">
-    <div class="about-hero-art" data-node-id="14:727"><div class="-scale-y-100 flex-none rotate-180"><div class="h-[650px] relative w-[1920px]"><div aria-hidden="true" class="absolute inset-0 pointer-events-none"><div class="absolute inset-0 overflow-hidden">{imageSrc(data.hero_image) && <img alt="" class="absolute h-[213.28%] left-0 max-w-none top-[-76.02%] w-full" src={imageSrc(data.hero_image)} />}</div></div></div></div></div>
+    <div class="about-hero-art" data-node-id="14:727"><div class="-scale-y-100 flex-none rotate-180"><div class="h-[650px] relative w-[1920px]"><div aria-hidden="true" class="absolute inset-0 pointer-events-none"><div class="absolute inset-0 overflow-hidden">{imageSrc(data.hero_image) && <img alt="" class="absolute h-[213.28%] left-0 max-w-none top-[-76.02%] w-full object-cover" src={imageSrc(data.hero_image)} />}</div></div></div></div></div>
     <div class="about-hero-shade"></div>
     <div class="about-hero-title" data-node-id="14:729"><p class="[word-break:break-word] font-sans font-bold leading-[76px] min-w-full not-italic relative shrink-0 text-[68px] text-[color:var(--color-text-inverse,white)] tracking-[-1.8px] w-[min-content]" data-node-id="14:731"><FoldText text={data.hero_title} /></p></div>
   </section>
@@ -74,7 +74,7 @@ const arrowIcon = '[word-break:break-word] leading-[1.6] not-italic relative shr
     </div>
     <div class="about-team-photos">
       {(data.team_photos ?? []).map((photo, index) => <div class="about-team-photo">{imageSrc(photo.image) && (index === 2
-        ? <div class="absolute inset-0 overflow-hidden pointer-events-none rounded-[var(--spacing-16,16px)]"><img alt="" class="absolute h-full left-[-38.84%] max-w-none top-0 w-[252.81%]" src={imageSrc(photo.image)} /></div>
+        ? <div class="absolute inset-0 overflow-hidden pointer-events-none rounded-[var(--spacing-16,16px)]"><img alt="" class="absolute h-full left-[-38.84%] max-w-none object-cover top-0 w-[252.81%]" src={imageSrc(photo.image)} /></div>
         : <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[var(--spacing-16,16px)] size-full" src={imageSrc(photo.image)} />)}</div>)}
     </div>
   </section>
@@ -123,7 +123,7 @@ const arrowIcon = '[word-break:break-word] leading-[1.6] not-italic relative shr
       <img alt="" class="about-milestone-line" src={asset + 'ba425.svg'} />
       <div class="about-milestone-track" aria-label="Company milestones" tabindex="0" data-node-id="184:1161">
         {(data.milestones ?? []).map(milestone => <div class="content-stretch flex flex-col gap-[var(--spacing-24,24px)] items-center relative shrink-0 w-[417.5px]" data-name="Frame" data-card data-reveal>
-          <p class="[word-break:break-word] font-sans font-semibold leading-[40px] not-italic relative shrink-0 text-[32px] text-[color:var(--color-text-primary,#102033)] tracking-[-0.6px] whitespace-nowrap">{milestone.year}</p>
+          {present(milestone.year) && <p class="[word-break:break-word] font-sans font-semibold leading-[40px] not-italic relative shrink-0 text-[32px] text-[color:var(--color-text-primary,#102033)] tracking-[-0.6px] whitespace-nowrap">{milestone.year}</p>}
           <div class="content-stretch flex flex-col items-center relative shrink-0">
             <div class="bg-[var(--color-background-blue,#007cf8)] content-stretch flex items-center justify-center relative rounded-[50px] shrink-0 size-[40px]" data-name="Frame"><FigmaIcon name="calendar" class="[word-break:break-word] leading-[1.6] not-italic relative shrink-0 text-[color:var(--color-background-primary,white)] text-[length:var(--font-size-body,16px)] text-justify whitespace-nowrap" /></div>
             <div class="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0">

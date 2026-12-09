@@ -5,6 +5,7 @@ import FoldText from '../components/FoldText.astro'
 import Icon from '../components/Icon.astro'
 import { getPage } from '../content/read'
 import { present } from '../content/rules'
+import { safeHref } from '../content/links'
 
 const data = await getPage('resources')
 ---
@@ -19,7 +20,7 @@ const data = await getPage('resources')
     {(data.cards ?? []).filter(card => present(card.title)).map(card => <article data-card data-reveal>
       <h2><FoldText text={card.title!} /></h2>
       {present(card.text) && <p>{card.text}</p>}
-      <a href={card.url}>Explore {card.title}<Icon name="arrow-right" size={18} /></a>
+      {safeHref(card.url) && <a href={safeHref(card.url)}>Explore {card.title}<Icon name="arrow-right" size={18} /></a>}
     </article>)}
   </section>
 </Base>

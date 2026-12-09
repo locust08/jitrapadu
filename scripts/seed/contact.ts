@@ -1,10 +1,10 @@
-import { image, list, page, str, text, url } from './helpers.ts'
+import { image, list, page, str, text, url, heading } from './helpers.ts'
 import { media } from './media.ts'
 
 const options = (values: string[]) => values.map(value => ({ value }))
 
 export const contact = page('contact', 'Contact Us', [
-  str('title'), image('banner'), str('intro_title'), text('intro_text'),
+  heading('title'), image('banner'), str('intro_title'), text('intro_text'),
   str('form_title'), text('form_text'), list('solution_options', [str('value', 'Option')]), list('stage_options', [str('value', 'Option')]),
   str('consent_text'), text('delivery_note', 'Notice above the (disabled) send button'), str('submit_label'),
   str('details_eyebrow'), str('details_title'), str('email'),

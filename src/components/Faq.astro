@@ -16,7 +16,7 @@ const items = (Astro.props.items ?? []).filter(item => present(item.question))
       </h3>
       <div id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`} aria-hidden={open ? 'false' : 'true'} inert={!open} class:list={['tower-faq-panel w-full', { 'is-open': open }]}>
         <div class="tower-faq-panel-inner">
-          <p class="tower-faq-answer w-full text-[16px] leading-[26px] font-normal md:text-[18px] md:leading-[30px]">{item.answer}</p>
+          {present(item.answer) && <p class="tower-faq-answer w-full text-[16px] leading-[26px] font-normal md:text-[18px] md:leading-[30px]">{item.answer}</p>}
         </div>
       </div>
     </div>

@@ -6,6 +6,8 @@ const field = (type: SeedField['type']) => (slug: string, name = label(slug)): S
 
 export const str = field('string')
 export const text = field('text')
+/** A page heading: the layout has no version without it. */
+export const heading = (slug: string, name = label(slug)): SeedField => ({ slug, label: name, type: 'string', required: true, validation: { minLength: 1 } })
 export const url = field('url')
 export const int = field('integer')
 export const image = field('image')

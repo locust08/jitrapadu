@@ -149,3 +149,6 @@
  .fluid-page .main-navigation .mobile-contact-button:is(:hover,:focus-visible) { background: #0068d8; }
 }
 .fluid-page .main-navigation .mobile-contact-button .figma-icon { color: inherit; }
+
+/* Cards stack their text in start-aligned columns, where break-word alone cannot shrink a long word. */
+.fluid-page :is(.project-card, .post-summary) :is(h2, h3, p, span, li) { overflow-wrap:anywhere; max-width:100%; }

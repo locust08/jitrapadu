@@ -24,7 +24,7 @@ const dateLabel = postDateLabel(post, (csr ? csrArticleLabel(post, csrData!) : b
     <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href={csr ? '/csr' : blogCategoryHref(post.category)}>{csr ? 'CSR' : 'Blog'}</a></nav>
     <div class="article-body">
       {present(post.category) && <span class="post-category">{post.category}</span>}
-      <p class="post-date">{dateLabel}</p>
+      {present(dateLabel) && <p class="post-date">{dateLabel}</p>}
       <h1><FoldText text={post.title} /></h1>
       {present(post.excerpt) && <p class="article-lead">{post.excerpt}</p>}
       {csr && present(csrData!.article_notice) && <aside class="article-draft">{csrData!.article_notice}</aside>}

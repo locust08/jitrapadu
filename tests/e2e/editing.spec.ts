@@ -3,7 +3,7 @@
 import { deflateSync, crc32 } from 'node:zlib'
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test'
 
-test.describe.configure({ mode: 'serial' })
+test.describe.configure({ mode: 'default' })
 
 let admin: APIRequestContext
 const headers = { 'X-EmDash-Request': '1' }
@@ -182,4 +182,94 @@ test('an invited Editor can publish but cannot manage users or the schema', asyn
   expect((await page.request.post('/_emdash/api/auth/invite', { headers, data: { email: 'other@example.test', role: 40 } })).status()).toBe(403)
   expect((await page.request.post('/_emdash/api/schema/collections', { headers, data: { slug: 'sneaky', label: 'Sneaky' } })).status()).toBe(403)
   expect((await page.request.delete('/_emdash/api/schema/collections/partners', { headers })).status()).toBe(403)
+})
+
+test('a page heading cannot be saved empty', async () => {
+  for (const [collection, field] of [['page_home', 'hero_title'], ['page_contact', 'title'], ['page_solution_tower', 'title']]) {
+    const item = await get(collection, 'main')
+    const response = await admin.put(`/_emdash/api/content/${collection}/${item.id}`, { headers, data: { data: { [field]: '' } } })
+    expect(response.status(), collection).toBe(400)
+  }
+})
+
+test('every banner and photo slot crops a differently shaped image', async ({ page }) => {
+  const upload = await ok(await admin.post('/_emdash/api/media', { headers, multipart: { file: { name: 'tall.png', mimeType: 'image/png', buffer: png(300, 3000) } } }))
+  const image = { provider: 'local', id: upload.item.id, width: 300, height: 3000, mimeType: 'image/png', filename: 'tall.png', meta: { storageKey: upload.item.storageKey } }
+  const about = await get('page_about', 'main')
+  const photos = about.data.team_photos as Record<string, unknown>[]
+  photos[2].image = image
+  await edit('page_about', 'main', { hero_image: image, team_photos: photos })
+  await page.goto('/about-us')
+  const slots = page.locator(`img[src*="${upload.item.storageKey}"]`)
+  await expect(slots).toHaveCount(2)
+  for (const slot of await slots.all()) await expect(slot).toHaveCSS('object-fit', 'cover')
+})
+
+test('more cleared wording leaves no empty heading, paragraph or dead link', async ({ page }) => {
+  const contact = await get('page_contact', 'main')
+  const about = await get('page_about', 'main')
+  const resources = await get('page_resources', 'main')
+  const rds = await get('page_solution_rds', 'main')
+  const rows = (value: unknown, change: Record<string, unknown>) => (value as Record<string, unknown>[]).map(row => ({ ...row, ...change }))
+  await edit('page_contact', 'main', { consent_text: '', submit_label: '', address_heading: '', directions_label: '', people: rows(contact.data.people, { heading: '' }) })
+  await edit('page_home', 'main', { stat_one_label: '', stat_two_label: '', about_button_url: null, factory_button_url: null })
+  await edit('page_about', 'main', { milestones: rows(about.data.milestones, { year: '' }) })
+  await edit('page_resources', 'main', { cards: rows(resources.data.cards, { url: '' }) })
+  await edit('page_solution_rds', 'main', { faqs: rows(rds.data.faqs, { answer: '' }) })
+  await edit('page_blog', 'main', { undated_label: '', article_undated_label: '' })
+  await edit('page_csr', 'main', { intro_title: '' })
+  const story = (await list('posts')).find(item => item.data.kind === 'blog' && item.data.category !== undefined && !item.data.publish_date && item.slug !== 'inside-steel-fabrication' && item.slug !== 'secret-draft')!
+  for (const path of ['/contact-us', '/', '/about-us', '/resources', '/solutions/rapid-deployment-system', '/blog', `/news-events/${story.slug}`, '/csr']) {
+    await page.goto(path)
+    const bad = await page.locator('main').evaluate(main => [...main.querySelectorAll('h1,h2,h3,h4,p,a:not(.home-solution),button,label > span')]
+      .filter(element => !element.closest('dialog') && (!element.closest('[aria-hidden="true"]') || element.matches('.tower-faq-answer')))
+      .filter(element => (element.tagName === 'A' && !element.hasAttribute('href'))
+        || (!element.textContent?.trim() && !element.children.length && !element.getAttribute('aria-label'))
+        || (element.matches('button, a') && !element.textContent?.trim() && !element.getAttribute('aria-label') && !element.querySelector('img[alt]:not([alt=""])') && element.getAttribute('aria-hidden') !== 'true' && element.getAttribute('tabindex') !== '-1'))
+      .map(element => element.outerHTML.slice(0, 120)))
+    expect(bad, path).toEqual([])
+  }
+})
+
+test('a script address typed into a link field is never rendered as a link', async ({ page }) => {
+  const home = await get('page_home', 'main')
+  const resources = await get('page_resources', 'main')
+  const bad = (value: unknown) => (value as Record<string, unknown>[]).map(row => ({ ...row, url: ' JavaScript:alert(1)' }))
+  await edit('page_home', 'main', { solutions: bad(home.data.solutions) })
+  await edit('page_resources', 'main', { cards: bad(resources.data.cards) })
+  for (const path of ['/', '/resources']) {
+    await page.goto(path)
+    await expect(page.locator('a[href*="alert(1)" i]'), path).toHaveCount(0)
+  }
+})
+
+test('a long unbroken word inside a card is not clipped on a phone', async ({ page }) => {
+  const word = 'b'.repeat(80)
+  await page.setViewportSize({ width: 390, height: 844 })
+  const project = (await list('projects')).find(item => item.data.solution === 'telecom-tower-monopole')!
+  await edit('projects', project.id, { title: word })
+  const story = (await list('posts')).find(item => item.data.kind === 'blog' && item.slug !== 'inside-steel-fabrication' && item.slug !== 'secret-draft')!
+  await edit('posts', story.id, { excerpt: word })
+  for (const path of ['/portfolio', '/blog']) {
+    await page.goto(path)
+    expect(await overflows(page), path).toBe(0)
+    const clipped = await page.getByText(word).first().evaluate(element => element.getBoundingClientRect().right > 391 || element.scrollWidth > element.clientWidth + 1)
+    expect(clipped, path).toBe(false)
+  }
+})
+
+test('a page whose content cannot be read is a 500 error page, not a blank 200', async ({ request }) => {
+  const entry = await get('page_disclaimer', 'main')
+  await unpublish('page_disclaimer', entry.id)
+  const broken = await request.get('/disclaimer')
+  expect(broken.status()).toBe(500)
+  expect(await broken.text()).toContain('Something went wrong')
+  await publish('page_disclaimer', entry.id)
+  const site = await get('page_site', 'main')
+  await unpublish('page_site', site.id)
+  const everywhere = await request.get('/')
+  expect(everywhere.status()).toBe(500)
+  expect(await everywhere.text()).toContain('Something went wrong')
+  await publish('page_site', site.id)
+  expect((await request.get('/')).status()).toBe(200)
 })

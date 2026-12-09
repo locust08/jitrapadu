@@ -1,10 +1,10 @@
-import { image, list, page, str, text } from './helpers.ts'
+import { image, list, page, str, text, heading } from './helpers.ts'
 import { media } from './media.ts'
 
 const shared = (name: string) => media('sites/figma-jitrapadu/shared/' + name, '')
 
 export const about = page('about', 'About Us', [
-  image('hero_image'), str('hero_title'),
+  image('hero_image'), heading('hero_title'),
   str('intro_eyebrow'), str('intro_title'), list('intro_copy', [text('text')]), image('intro_photo_main'), image('intro_photo_side'), text('intro_closing'),
   list('purpose', [str('title'), text('text'), image('image'), image('icon')], { label: 'Vision and mission', count: 2 }),
   str('values_title'), list('values', [text('title'), text('text'), image('icon')], { count: 4 }),

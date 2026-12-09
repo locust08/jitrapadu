@@ -1,10 +1,10 @@
-import { image, int, list, page, str, text } from './helpers.ts'
+import { image, int, list, page, str, text, heading } from './helpers.ts'
 import { media } from './media.ts'
 
 const shared = (name: string, alt = '') => media('sites/figma-jitrapadu/shared/' + name, alt)
 
 export const factory = page('factory', 'Our Factory', [
-  image('hero_image_one'), image('hero_image_two'), str('hero_title'),
+  image('hero_image_one'), image('hero_image_two'), heading('hero_title'),
   str('intro_eyebrow'), str('intro_title'), list('intro_copy', [text('text')]),
   list('intro_cards', [str('title'), text('text', 'Text (wrap words in ** to make them bold)'), image('image')], { count: 2 }),
   image('production_image'), str('production_title'), text('production_text', 'Production text (one paragraph per line)'),

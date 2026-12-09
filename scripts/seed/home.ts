@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import type { SeedModule } from './build-seed.ts'
-import { file, image, int, list, page, str, text, url } from './helpers.ts'
+import { file, image, int, list, page, str, text, url, heading } from './helpers.ts'
 import { media } from './media.ts'
 
 const clientPartnerLogos: { name: string; file: string }[] = JSON.parse(readFileSync(new URL('./data/partners.json', import.meta.url), 'utf8'))
@@ -28,7 +28,7 @@ const solutions = [
 ]
 
 export const home = page('home', 'Home', [
-  file('hero_video'), image('hero_poster'), str('hero_eyebrow'), str('hero_title'), image('hero_tower', 'Hero tower cut-out'), list('hero_copy', [text('text')]),
+  file('hero_video'), image('hero_poster'), str('hero_eyebrow'), heading('hero_title'), image('hero_tower', 'Hero tower cut-out'), list('hero_copy', [text('text')]),
   str('about_eyebrow'), str('about_title'), list('about_copy', [text('text')]),
   list('strengths', [str('title'), text('text'), image('icon')]), str('about_button_label'), url('about_button_url'),
   list('solutions', [str('title'), text('description'), image('image'), str('url', 'Link')], { count: 3 }),

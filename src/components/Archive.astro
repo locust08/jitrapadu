@@ -35,7 +35,7 @@ const title = csr ? 'CSR | Jitrapadu Engineering' : category ? `${category} | Bl
     </aside>
     <div class="archive-results" data-per-page={perPage} data-category={category} data-kind={kind}>
       <div class="archive-category-intro">
-        <h2><FoldText text={(csr ? csrData!.intro_title : heading) ?? heading} /></h2>
+        {present(csr ? csrData!.intro_title : heading) && <h2><FoldText text={(csr ? csrData!.intro_title : heading)!} /></h2>}
         {present(description) && <p>{description}</p>}
         {!csr && present(blog!.draft_note) && <p class="editorial-draft-note">{blog!.draft_note}</p>}
       </div>
