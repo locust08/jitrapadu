@@ -1,4 +1,5 @@
 ---
+import { summary } from '../content/seo'
 import Base from '../layouts/Base.astro'
 import '../styles/resources.css'
 import FoldText from '../components/FoldText.astro'
@@ -9,7 +10,7 @@ import { safeHref } from '../content/links'
 
 const data = await getPage('resources')
 ---
-<Base page="resources" canvas="resource-page" title="Resources | Jitrapadu Engineering" seo={data.seo}>
+<Base page="resources" canvas="resource-page" title="Resources | Jitrapadu Engineering" seo={data.seo} description={summary(...[data.intro_text])} crumbs={[{ name: data.title, path: '/resources' }]}>
   <section class="resources-index-hero" data-reveal>
     {present(data.eyebrow) && <p class="resource-eyebrow">{data.eyebrow}</p>}
     <h1><FoldText text={data.title} /></h1>

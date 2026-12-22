@@ -1,4 +1,8 @@
 ---
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+import { resized } from '../content/images'
+import { absolute, breadcrumbList, jsonLd, normalizedPath, siteName, type Crumb } from '../content/seo'
+import { present } from '../content/rules'
 import '../styles/globals.css'
 import '../styles/site.css'
 import '../styles/mobile.css'
@@ -23,6 +27,12 @@ interface Props {
   cta?: Cta
   footerClass?: string
   canonical?: string
+  /** Trail below Home. Rendered visibly and as BreadcrumbList. */
+  crumbs?: Crumb[]
+  /** Pages that draw their own breadcrumb turn this off. */
+  showCrumbs?: boolean
+  /** Extra JSON-LD entities for this page. */
+  schema?: Record<string, unknown>[]
 }
 const {
   page,
@@ -33,9 +43,33 @@ const {
   cta,
   footerClass = 'site-footer',
   canonical,
+  crumbs = [],
+  showCrumbs = true,
+  schema = [],
 } = Astro.props
 const site = await getSite()
-const meta = getSeoMeta({ data: { seo } }, { defaultTitle: title, defaultDescription: description, siteUrl: Astro.url.origin })
+// The configured origin, not the request's Host header, names the public pages.
+const origin = new URL(process.env.EMDASH_SITE_URL || Astro.url.origin).origin
+const path = canonical ?? normalizedPath(Astro.url.pathname)
+const meta = getSeoMeta({ data: { seo } }, { defaultTitle: title, defaultDescription: description, siteUrl: origin, path })
+const url = meta.canonical ?? absolute(origin, path)
+const logo = absolute(origin, '/sites/figma-jitrapadu/shared/d777f.png')
+const image = meta.ogImage ?? absolute(origin, resized('/sites/figma-jitrapadu/shared/d777f.png', 1200))
+const trail = crumbs.length ? [{ name: 'Home', path: '/' }, ...crumbs] : []
+const id = (name: string) => absolute(origin, `/#${name}`)
+const telephone = (site.phones ?? []).map(phone => phone.number).find(present)
+const graph = [
+  {
+    '@type': 'Organization', '@id': id('organization'), name: present(site.company_name) ? site.company_name : siteName, url: absolute(origin, '/'), logo,
+    ...(present(site.address) && { address: site.address }),
+    ...(present(site.email) && { email: site.email }),
+    ...(telephone && { telephone }),
+  },
+  { '@type': 'WebSite', '@id': id('website'), url: absolute(origin, '/'), name: siteName, publisher: { '@id': id('organization') } },
+  { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: meta.title, description: meta.description, isPartOf: { '@id': id('website') } },
+  ...(trail.length ? [breadcrumbList(origin, trail)] : []),
+  ...schema,
+]
 ---
 <!doctype html>
 <html lang="en" class="h-full antialiased">
@@ -46,8 +80,14 @@ const meta = getSeoMeta({ data: { seo } }, { defaultTitle: title, defaultDescrip
     <meta name="description" content={meta.description} />
     <meta property="og:title" content={meta.ogTitle} />
     <meta property="og:description" content={meta.ogDescription} />
-    {meta.ogImage && <meta property="og:image" content={meta.ogImage} />}
-    {(meta.canonical ?? canonical) && <link rel="canonical" href={meta.canonical ?? canonical} />}
+    <meta property="og:image" content={image} />
+    <link rel="canonical" href={url} />
+    {meta.robots && <meta name="robots" content={meta.robots} />}
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={jsonLd({ '@context': 'https://schema.org', '@graph': graph })} />
     <link rel="icon" href="/favicon.ico" />
     <Font cssVariable="--font-inter" preload />
   </head>
@@ -56,6 +96,7 @@ const meta = getSeoMeta({ data: { seo } }, { defaultTitle: title, defaultDescrip
       <div class={`design-canvas fluid-page ${canvas}`}>
         <Header site={site} />
         <slot />
+        {showCrumbs && <Breadcrumbs crumbs={trail} />}
         <Footer site={site} cta={cta} class={footerClass} />
       </div>
       <slot name="after" />

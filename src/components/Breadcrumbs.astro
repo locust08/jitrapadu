@@ -1,0 +1,14 @@
+---
+import type { Crumb } from '../content/seo'
+interface Props { crumbs: Crumb[] }
+const { crumbs } = Astro.props
+---
+{crumbs.length > 0 && <nav class="page-breadcrumb" aria-label="Breadcrumb"><ol>
+  {crumbs.map((crumb, index) => <li>{index === crumbs.length - 1 ? <span aria-current="page">{crumb.name}</span> : <a href={crumb.path}>{crumb.name}</a>}</li>)}
+</ol></nav>}
+<style>
+  .page-breadcrumb { padding:16px 24px; font-size:14px; line-height:20px; color:#5b6472; }
+  ol { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0; padding:0; list-style:none; }
+  li + li::before { content:'/'; margin-right:8px; }
+  a { color:#007cf8; }
+</style>

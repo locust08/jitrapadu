@@ -1,4 +1,5 @@
 ---
+import Img from './Img.astro'
 import type { Cta, SiteData } from '../content/types'
 import { imageSrc, lines, present, telHref } from '../content/rules'
 import FigmaIcon from './FigmaIcon.astro'
@@ -13,10 +14,10 @@ const [quick, solutions, legalLinks] = site.footer
   <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
     <div class="absolute bg-white inset-0" />
     <div class="absolute inset-0 overflow-hidden">
-      <img alt="" class="absolute h-[112.49%] left-0 max-w-none top-[-12.5%] w-[116.32%]" src="/sites/figma-jitrapadu/shared/e7d8f.png" />
+      <Img alt="" class="absolute h-[112.49%] left-0 max-w-none top-[-12.5%] w-[116.32%]" src="/sites/figma-jitrapadu/shared/e7d8f.png" sizes="100vw" max={1920} />
     </div>
     <div class="absolute inset-0 overflow-hidden">
-      <img alt="" class="absolute h-[111.86%] left-0 max-w-none top-[-3.36%] w-[111.87%]" src="/sites/figma-jitrapadu/shared/90da0.png" />
+      <Img alt="" class="absolute h-[111.86%] left-0 max-w-none top-[-3.36%] w-[111.87%]" src="/sites/figma-jitrapadu/shared/90da0.png" sizes="100vw" max={1920} />
     </div>
   </div>
   <div class="[word-break:break-word] content-stretch flex flex-col gap-[var(--spacing-40,40px)] h-[402px] items-start not-italic p-[var(--spacing-40,40px)] relative rounded-[var(--spacing-24,24px)] shrink-0 text-[color:var(--color-text-inverse,white)] w-[990px]" data-node-id="133:1099" data-name="Frame">
@@ -36,7 +37,7 @@ const [quick, solutions, legalLinks] = site.footer
           <div class="content-stretch flex flex-col gap-[20px] items-start relative shrink-0" data-node-id="184:953">
             <div class="h-[60px] relative shrink-0 w-[277px]" data-node-id="184:954" data-name="Jitrapadu Second logo-04 1">
               <div class="absolute inset-0 overflow-hidden pointer-events-none">
-                <img alt="" class="absolute h-[195.12%] left-[-14.32%] max-w-none top-[-47.56%] w-[126%]" src="/sites/figma-jitrapadu/shared/d777f.png" />
+                <Img alt="" class="absolute h-[195.12%] left-[-14.32%] max-w-none top-[-47.56%] w-[126%]" src="/sites/figma-jitrapadu/shared/d777f.png" max={480} eager />
               </div>
             </div>
             <div class="[word-break:break-word] font-sans font-semibold leading-[0] not-italic relative shrink-0 text-[24px] text-[color:var(--color-text-inverse,white)] tracking-[-0.3px] whitespace-nowrap" data-node-id="184:955">
@@ -128,7 +129,7 @@ const [quick, solutions, legalLinks] = site.footer
         </p>
       </div>
       <div class="h-[80px] relative shrink-0 w-[275px]" data-node-id="184:913" data-name="image 236">
-        {imageSrc(site.affiliate_logo) && <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imageSrc(site.affiliate_logo)} />}
+        {imageSrc(site.affiliate_logo) && <Img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" image={site.affiliate_logo} max={480} />}
       </div>
     </div>
   </div>

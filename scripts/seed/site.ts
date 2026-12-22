@@ -50,9 +50,9 @@ export const site = {
         group('Our Solution', '/solutions/telecom-tower-monopole', solutions),
         link('Our Factory', '/our-factory'),
         group('Portfolio', '/portfolio', [
-          link('Telecom Tower & Monopole', '/portfolio/telecom-tower-monopole/'),
-          link('Rapid Deployment System', '/portfolio/rapid-deployment-system/'),
-          link('Smart Pole & Lamp Pole', '/portfolio/smart-pole-lamp-pole/'),
+          link('Telecom Tower & Monopole', '/portfolio/telecom-tower-monopole'),
+          link('Rapid Deployment System', '/portfolio/rapid-deployment-system'),
+          link('Smart Pole & Lamp Pole', '/portfolio/smart-pole-lamp-pole'),
         ]),
         group('Resources', '/resources', [
           link('Article', '/blog/articles'), link('News', '/blog/news'), link('Events', '/blog/events'), link('CSR', '/csr'),

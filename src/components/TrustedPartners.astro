@@ -1,4 +1,5 @@
 ---
+import Img from './Img.astro'
 import { getPartners } from '../content/read'
 import { imageSrc, present } from '../content/rules'
 import FoldText from './FoldText.astro'
@@ -17,7 +18,7 @@ const rows = [partners.slice(0, middle), partners.slice(middle)].filter(row => r
     {rows.map((row, index) => <div class={`partner-row partner-row-${index}`}>
       <div class="partner-track" style={`animation-duration:${row.length * 11}s`}>
         {[0, 1].map(copy => <div class="partner-group" aria-hidden={copy === 1 ? 'true' : undefined}>
-          {row.map(partner => <div class="partner-cell"><img src={imageSrc(partner.logo)} alt={copy === 0 ? partner.title : ''} width={partner.logo?.width} height={partner.logo?.height} /></div>)}
+          {row.map(partner => <div class="partner-cell"><Img image={partner.logo} alt={copy === 0 ? partner.title : ''} max={480} /></div>)}
         </div>)}
       </div>
     </div>)}

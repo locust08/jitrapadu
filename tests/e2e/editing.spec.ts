@@ -109,7 +109,7 @@ test('empty and doubled lists break nothing', async ({ page }) => {
   const partners = await list('partners')
   const projects = (await list('projects')).filter(item => item.data.solution === 'rapid-deployment-system')
   const check = async () => {
-    for (const path of ['/', '/solutions/rapid-deployment-system', '/portfolio/rapid-deployment-system/']) {
+    for (const path of ['/', '/solutions/rapid-deployment-system', '/portfolio/rapid-deployment-system']) {
       await page.goto(path)
       expect(await overflows(page), path).toBe(0)
     }

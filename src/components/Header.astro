@@ -1,4 +1,5 @@
 ---
+import Img from './Img.astro'
 import type { SiteData } from '../content/types'
 import { present } from '../content/rules'
 import FigmaIcon from './FigmaIcon.astro'
@@ -11,7 +12,7 @@ const blur = [40, 32, 24, 16, 10, 6, 3, 0].map((radius, index) => {
 ---
 <header class="site-header ">
   <div class="header-blur" aria-hidden="true">{blur.map(style => <span style={style}></span>)}</div>
-  <a href="/" aria-label="Jitrapadu home" class="site-logo"><img src="/sites/figma-jitrapadu/shared/d777f.png" alt="Jitrapadu" /></a>
+  <a href="/" aria-label="Jitrapadu home" class="site-logo"><Img src="/sites/figma-jitrapadu/shared/d777f.png" alt="Jitrapadu"width="4096" height="1376" max={480} eager /></a>
   <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><FigmaIcon name="bars" /><FigmaIcon name="xmark" hidden /></button>
   <nav aria-label="Main navigation" class="main-navigation ">
     {site.header.map(item => item.children.length ? (

@@ -1,4 +1,5 @@
 ---
+import { summary } from '../content/seo'
 import Base from '../layouts/Base.astro'
 import '../styles/legal.css'
 import { getPage } from '../content/read'
@@ -8,7 +9,7 @@ interface Props { name: 'privacy_policy' | 'terms_and_conditions' | 'disclaimer'
 const { name, page } = Astro.props
 const data = await getPage(name)
 ---
-<Base page={page} canvas="legal-page" title={`${data.title} | Jitrapadu Engineering`} seo={data.seo}>
+<Base page={page} canvas="legal-page" title={`${data.title} | Jitrapadu Engineering`} seo={data.seo} description={summary(...(data.paragraphs ?? []).map(row => row.text))} crumbs={[{ name: data.title, path: Astro.url.pathname }]}>
   <article class="legal-content">
     <h1><FoldText text={data.title} /></h1>
     {(data.paragraphs ?? []).filter(paragraph => present(paragraph.text)).map(paragraph => <p>{paragraph.text}</p>)}

@@ -1,0 +1,24 @@
+---
+import { resized, srcSet } from '../content/images'
+import { imageSrc, type ImageValue } from '../content/rules'
+
+interface Props {
+  image?: ImageValue
+  src?: string
+  alt: string
+  /** Widest file ever requested, about twice the widest the image is shown. */
+  max?: number
+  /** Omit for icons and logos, which get a single file. */
+  sizes?: string
+  eager?: boolean
+  [attribute: string]: unknown
+}
+const { image, src = imageSrc(image), alt, max = 1280, sizes, eager = false, ...attributes } = Astro.props
+const size = image as { width?: number; height?: number } | undefined
+---
+{src && <img
+  width={size?.width || undefined} height={size?.height || undefined}
+  {...attributes}
+  src={resized(src, max)} srcset={sizes ? srcSet(src, max) : undefined} sizes={sizes} alt={alt}
+  loading={eager ? undefined : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined}
+/>}

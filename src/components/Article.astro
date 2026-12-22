@@ -1,4 +1,7 @@
 ---
+import { siteName, summary } from '../content/seo'
+import { postHref } from '../content/blog'
+import Img from './Img.astro'
 import Base from '../layouts/Base.astro'
 import '../styles/resources.css'
 import { blogCategoryHref } from '../content/blog'
@@ -14,21 +17,30 @@ interface Props { post: Post }
 const { post } = Astro.props
 const csr = post.kind === 'csr'
 const [blog, csrData, all] = await Promise.all([csr ? null : getPage('blog'), csr ? getPage('csr') : null, getPosts(post.kind)])
+const parent = { name: csr ? 'CSR' : 'Blog', path: csr ? '/csr' : blogCategoryHref(post.category) }
+const description = summary(post.excerpt, ...(post.body ?? []).map(section => section.text))
+const origin = new URL(process.env.EMDASH_SITE_URL || Astro.url.origin).origin
 const related = relatedPosts(all, post.slug)
 const image = imageSrc(post.image)
 const dateLabel = postDateLabel(post, (csr ? csrArticleLabel(post, csrData!) : blog!.article_undated_label) ?? '')
 ---
-<Base page={csr ? 'csr-post' : 'news-post'} canvas="resource-page" title={`${post.title} | Jitrapadu Engineering`} seo={post.seo}>
-  <div class="article-banner">{image && <img src={image} alt="" />}</div>
+<Base page={csr ? 'csr-post' : 'news-post'} canvas="resource-page" title={`${post.title} | Jitrapadu Engineering`} seo={post.seo} description={description} crumbs={[parent, { name: post.title, path: postHref(post) }]} showCrumbs={false} schema={[{
+  '@type': 'BlogPosting', headline: post.title, ...(description && { description }),
+  ...(image && { image: new URL(image, origin).href }),
+  ...(post.publish_date && { datePublished: post.publish_date }),
+  author: { '@type': 'Organization', name: siteName }, publisher: { '@id': new URL('/#organization', origin).href },
+  mainEntityOfPage: new URL(postHref(post), origin).href,
+}]}>
+  <div class="article-banner">{image && <Img src={image} alt="" sizes="100vw" max={1920} eager />}</div>
   <article class="resource-shell article-layout">
-    <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href={csr ? '/csr' : blogCategoryHref(post.category)}>{csr ? 'CSR' : 'Blog'}</a></nav>
+    <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href={parent.path}>{parent.name}</a><span>/</span><span aria-current="page">{post.title}</span></nav>
     <div class="article-body">
       {present(post.category) && <span class="post-category">{post.category}</span>}
       {present(dateLabel) && <p class="post-date">{dateLabel}</p>}
       <h1><FoldText text={post.title} /></h1>
       {present(post.excerpt) && <p class="article-lead">{post.excerpt}</p>}
       {csr && present(csrData!.article_notice) && <aside class="article-draft">{csrData!.article_notice}</aside>}
-      {image && <img class="article-inline-image" src={image} alt={post.image?.alt ?? ''} />}
+      {image && <Img class="article-inline-image" src={image} alt={post.image?.alt ?? ''} sizes="(max-width: 768px) 100vw, 50vw" />}
       {(post.body ?? []).map(section => <section data-reveal>{present(section.heading) && <h2><FoldText text={section.heading} /></h2>}{present(section.text) && <p>{section.text}</p>}</section>)}
     </div>
   </article>

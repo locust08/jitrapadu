@@ -165,7 +165,10 @@ D1 and R2 are left as they are. To restore data, use `wrangler d1 time-travel re
    `EMDASH_SITE_URL` set to the new address.
 3. Create the first Admin, then `site import` into the empty site.
 4. Users register their passkeys again: passkeys do not move between domains.
-5. Remove the `noindex` header (`src/middleware.ts` and `public/_headers`).
+5. Indexing turns on by itself: only `*.sites.locus-t.com` and local hosts send `noindex`
+   (`isReviewHost` in `src/content/seo.ts`, host rule in `public/_headers`). Before launch,
+   confirm or unpublish the event and CSR stories, decide the AI-training crawler policy
+   (admin, Settings, SEO), and submit `/sitemap.xml` to Search Console and Bing.
 
 ## History
 
@@ -175,3 +178,11 @@ D1 and R2 are left as they are. To restore data, use `wrangler d1 time-travel re
 - Sites hosted the review address from 3 to 11 November 2026. The project
   (`appgprj_6ae940d67ad4819190013fa9d20fb7de`) is retained but serves nothing.
 - The workers.dev address `jitrapadu.easondev.workers.dev` is disabled.
+
+## Search and images
+
+- Pages resize images through `/_image` (Cloudflare Images binding `IMAGES`, added by the Astro
+  adapter). Past the monthly transformation quota, CMS images are served at original size.
+- `/robots.txt` and `/sitemap.xml` come from `src/pages/`. Robots text saved in the CMS
+  replaces the default rules.
+- Public addresses have no trailing slash. Canonical URLs use `EMDASH_SITE_URL`.
