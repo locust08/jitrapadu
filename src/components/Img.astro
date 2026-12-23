@@ -5,7 +5,10 @@ import { imageSrc, type ImageValue } from '../content/rules'
 interface Props {
   image?: ImageValue
   src?: string
+  /** Where the page has nothing to say, the alt text of the media field is used. */
   alt: string
+  /** Repeated copies that must stay silent. */
+  decorative?: boolean
   /** Widest file ever requested, about twice the widest the image is shown. */
   max?: number
   /** Omit for icons and logos, which get a single file. */
@@ -13,12 +16,12 @@ interface Props {
   eager?: boolean
   [attribute: string]: unknown
 }
-const { image, src = imageSrc(image), alt, max = 1280, sizes, eager = false, ...attributes } = Astro.props
-const size = image as { width?: number; height?: number } | undefined
+const { image, src = imageSrc(image), alt, max = 1280, sizes, eager = false, decorative = false, ...attributes } = Astro.props
+const media = image as { width?: number; height?: number; alt?: string } | undefined
 ---
 {src && <img
-  width={size?.width || undefined} height={size?.height || undefined}
+  width={media?.width || undefined} height={media?.height || undefined}
   {...attributes}
-  src={resized(src, max)} srcset={sizes ? srcSet(src, max) : undefined} sizes={sizes} alt={alt}
+  src={resized(src, max)} srcset={sizes ? srcSet(src, max) : undefined} sizes={sizes} alt={decorative ? '' : alt || media?.alt || ''}
   loading={eager ? undefined : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined}
 />}

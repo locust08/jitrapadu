@@ -18,6 +18,7 @@ import ShaderFill from './ShaderFill.astro'
 interface Props { solution: SolutionSlug; name: 'solution_tower' | 'solution_rds' | 'solution_smart'; page: string; title?: string; description?: string }
 const { solution, name, page, title, description } = Astro.props
 const [data, projects] = await Promise.all([getPage(name), getProjects(solution)])
+const questions = (data.faqs ?? []).filter(faq => present(faq.question) && present(faq.answer))
 // The tower page is its own Figma composition; the other two share one.
 const tower = solution === 'telecom-tower-monopole'
 const rds = solution === 'rapid-deployment-system'
@@ -25,7 +26,7 @@ const color = { r: .9450980424880981, g: .9450980424880981, b: .9450980424880981
 const workflowRings = { falloff: 2.299999952316284, inverseFalloff: false, ringCount: 30, offset: 1, shape: 1, transform: { x: .8832286596298218, y: 64.27672576904297, radius: 28.776113510131836, angle: 0 }, color }
 const faqRings = { falloff: 2.299999952316284, inverseFalloff: false, ringCount: 30, offset: 1, shape: 1, transform: { x: 50, y: 100, radius: 22.97724151611328, angle: -90 }, color }
 ---
-<Base page={page} canvas={tower ? 'tower-page' : 'tower-page additional-solution'} title={title ?? `${data.title} | ${siteName}`} description={description ?? summary(...(data.intro_copy ?? []).map(row => row.text))} seo={data.seo} crumbs={[{ name: data.title, path: `/solutions/${solution}` }]} schema={[{ '@type': 'Service', name: data.title, description: description ?? summary(...(data.intro_copy ?? []).map(row => row.text)), areaServed: 'Malaysia', provider: { '@type': 'Organization', name: siteName } }]} cta={{ title: data.cta_title, text: data.cta_text }}>
+<Base page={page} canvas={tower ? 'tower-page' : 'tower-page additional-solution'} title={title ?? `${data.title} | ${siteName}`} description={description ?? summary(...(data.intro_copy ?? []).map(row => row.text))} seo={data.seo} crumbs={[{ name: data.title, path: `/solutions/${solution}` }]} schema={[{ '@type': 'Service', name: data.title, description: description ?? summary(...(data.intro_copy ?? []).map(row => row.text)), areaServed: 'Malaysia', provider: { '@type': 'Organization', name: siteName } }, ...(questions.length ? [{ '@type': 'FAQPage', mainEntity: questions.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) }] : [])]} cta={{ title: data.cta_title, text: data.cta_text }}>
   <section class="tower-hero page-banner">
     <div class="tower-hero-images" aria-hidden="true">{(data.hero_images ?? []).map(row => imageSrc(row.image) && <Img image={row.image} alt="" sizes="100vw" max={1920} eager />)}</div>
     <div class="tower-shell"><h1 data-reveal><FoldText text={data.title} /></h1></div>

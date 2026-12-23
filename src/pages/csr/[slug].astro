@@ -1,8 +1,11 @@
 ---
 import Article from '../../components/Article.astro'
-import { getPost } from '../../content/read'
+import { getPost, renamedPost } from '../../content/read'
 
 const post = await getPost(Astro.params.slug!)
-if (post?.kind !== 'csr') return Astro.rewrite('/404')
+if (post?.kind !== 'csr') {
+  const renamed = post ? null : await renamedPost(Astro.params.slug!)
+  return renamed?.kind === 'csr' ? Astro.redirect(`/csr/${renamed.slug}`, 301) : Astro.rewrite('/404')
+}
 ---
 <Article post={post} />

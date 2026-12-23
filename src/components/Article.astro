@@ -20,6 +20,7 @@ const [blog, csrData, all] = await Promise.all([csr ? null : getPage('blog'), cs
 const parent = { name: csr ? 'CSR' : 'Blog', path: csr ? '/csr' : blogCategoryHref(post.category) }
 const description = summary(post.excerpt, ...(post.body ?? []).map(section => section.text))
 const origin = new URL(process.env.EMDASH_SITE_URL || Astro.url.origin).origin
+const authors = (post.bylines ?? []).map(credit => credit.byline.displayName)
 const related = relatedPosts(all, post.slug)
 const image = imageSrc(post.image)
 const dateLabel = postDateLabel(post, (csr ? csrArticleLabel(post, csrData!) : blog!.article_undated_label) ?? '')
@@ -28,7 +29,8 @@ const dateLabel = postDateLabel(post, (csr ? csrArticleLabel(post, csrData!) : b
   '@type': 'BlogPosting', headline: post.title, ...(description && { description }),
   ...(image && { image: new URL(image, origin).href }),
   ...(post.publish_date && { datePublished: post.publish_date }),
-  author: { '@type': 'Organization', name: siteName }, publisher: { '@id': new URL('/#organization', origin).href },
+  ...(post.updatedAt && { dateModified: new Date(post.updatedAt).toISOString() }),
+  author: authors.length ? authors.map(name => ({ '@type': 'Person', name })) : { '@type': 'Organization', name: siteName }, publisher: { '@id': new URL('/#organization', origin).href },
   mainEntityOfPage: new URL(postHref(post), origin).href,
 }]}>
   <div class="article-banner">{image && <Img src={image} alt="" sizes="100vw" max={1920} eager />}</div>
@@ -37,6 +39,7 @@ const dateLabel = postDateLabel(post, (csr ? csrArticleLabel(post, csrData!) : b
     <div class="article-body">
       {present(post.category) && <span class="post-category">{post.category}</span>}
       {present(dateLabel) && <p class="post-date">{dateLabel}</p>}
+      {authors.length > 0 && <p class="post-date">By {authors.join(', ')}</p>}
       <h1><FoldText text={post.title} /></h1>
       {present(post.excerpt) && <p class="article-lead">{post.excerpt}</p>}
       {csr && present(csrData!.article_notice) && <aside class="article-draft">{csrData!.article_notice}</aside>}

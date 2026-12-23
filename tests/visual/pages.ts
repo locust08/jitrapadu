@@ -52,6 +52,8 @@ export async function open(page: Page, path: string, width: number) {
     for (const image of document.images) image.loading = 'eager'
     await document.fonts.ready
     await Promise.all([...document.images].map(i => i.complete ? null : new Promise(r => { i.onload = i.onerror = r })))
+    // Loaded is not yet painted: large images decode off the main thread.
+    await Promise.all([...document.images].map(i => i.decode().catch(() => {})))
   })
   // Video frames and shader output differ run to run. Hide them rather than mask, so text above stays compared.
   await page.addStyleTag({ content: 'video, canvas { visibility: hidden !important } .page-breadcrumb, .article-breadcrumb span:nth-last-child(-n+2) { display: none !important }' })

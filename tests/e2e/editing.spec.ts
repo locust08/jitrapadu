@@ -258,6 +258,54 @@ test('a long unbroken word inside a card is not clipped on a phone', async ({ pa
   }
 })
 
+test('renaming a published story redirects its old address', async ({ request }) => {
+  for (const [slug, base] of [['tower-design-considerations', '/news-events'], ['young-minds-engineering', '/csr']]) {
+    const story = await get('posts', slug)
+    for (const next of [`${slug}-renamed`, `${slug}-final`]) {
+      await save('posts', story.id, { slug: next })
+      await publish('posts', story.id)
+    }
+    for (const old of [slug, `${slug}-renamed`]) {
+      expect([301, 308]).toContain((await request.get(`${base}/${old}`, { maxRedirects: 0 })).status())
+      const response = await request.get(`${base}/${old}`)
+      expect(response.status(), old).toBe(200)
+      expect(new URL(response.url()).pathname).toBe(`${base}/${slug}-final`)
+    }
+  }
+  expect((await request.get('/csr/never-existed', { maxRedirects: 0 })).status()).toBe(404)
+})
+
+test('a redirect rule made in the admin is followed, and can mark a page as gone', async ({ request }) => {
+  await ok(await admin.post('/_emdash/api/redirects', { headers, data: { source: '/old-factory', destination: '/our-factory', type: 301 } }))
+  await ok(await admin.post('/_emdash/api/redirects', { headers, data: { source: '/retired-page', destination: '/', type: 410 } }))
+  for (const path of ['/old-factory', '/old-factory/']) {
+    const response = await request.get(path, { maxRedirects: 0 })
+    expect(response.status()).toBeGreaterThanOrEqual(301)
+    expect(response.headers().location).toMatch(/^\/our-factory$|^\/old-factory$/)
+  }
+  expect((await request.get('/old-factory')).url()).toContain('/our-factory')
+  expect((await request.get('/retired-page', { maxRedirects: 0 })).status()).toBe(410)
+})
+
+test('alt text written in the media field is used', async ({ page }) => {
+  const home = await get('page_home', 'main')
+  const industries = home.data.industries as { image: Record<string, unknown> }[]
+  await edit('page_home', 'main', { industries: industries.map((item, index) => index ? item : { ...item, image: { ...item.image, alt: 'Crew lifting a steel section' } }) })
+  await page.goto('/')
+  await expect(page.getByAltText('Crew lifting a steel section')).toHaveCount(1)
+})
+
+test('a story credited to an author names them', async ({ page }) => {
+  const byline = await ok(await admin.post('/_emdash/api/admin/bylines', { headers, data: { slug: 'site-engineer', displayName: 'Site Engineer' } }))
+  const story = await get('posts', 'site-planning-workshop')
+  await save('posts', story.id, { bylines: [{ bylineId: byline.id }] })
+  await publish('posts', story.id)
+  await page.goto('/news-events/site-planning-workshop')
+  await expect(page.getByText('By Site Engineer')).toBeVisible()
+  const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)
+  expect(data['@graph'].find((item: { '@type': string }) => item['@type'] === 'BlogPosting').author).toEqual([{ '@type': 'Person', name: 'Site Engineer' }])
+})
+
 test('a page whose content cannot be read is a 500 error page, not a blank 200', async ({ request }) => {
   const entry = await get('page_disclaimer', 'main')
   await unpublish('page_disclaimer', entry.id)

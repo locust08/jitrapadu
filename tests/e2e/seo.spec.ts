@@ -43,3 +43,20 @@ test('robots.txt allows media, and the sitemap lists real addresses once', async
   for (const path of urls) expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(200)
   expect((await request.get('/sitemap-posts.xml')).status()).toBe(404)
 })
+
+test('schema covers visible FAQs and story dates, and landmarks are real elements', async ({ page }) => {
+  const graph = async () => JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)['@graph'] as Record<string, any>[]
+  await page.goto('/solutions/rapid-deployment-system')
+  const faq = (await graph()).find(item => item['@type'] === 'FAQPage')!
+  expect(faq.mainEntity.length).toBe(await page.locator('.tower-faq button').count())
+  await expect(page.locator('footer')).toHaveCount(1)
+  await page.goto('/news-events/inside-steel-fabrication')
+  expect((await graph()).find(item => item['@type'] === 'BlogPosting')!.dateModified).toMatch(/^\d{4}-\d\d-\d\dT/)
+})
+
+test('category pages have their own H1', async ({ page }) => {
+  for (const [path, name] of [['/blog/news', /^Blog ?: News$/], ['/blog/events', /^Blog ?: Events$/], ['/portfolio/rapid-deployment-system', /^Portfolio ?: Rapid Deployment System$/]] as const) {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1, name })).toHaveCount(1)
+  }
+})

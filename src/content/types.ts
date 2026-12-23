@@ -88,6 +88,8 @@ export type PostKind = 'blog' | 'csr'
 export type Post = Seo & {
   slug: string; title: string; kind: PostKind; category?: string; excerpt?: string; image?: ImageValue
   body?: { heading?: string; text?: string }[]; publish_date?: string; year?: number; display_order?: number
+  /** Set by EmDash: authors credited in the admin, and the last save. */
+  bylines?: { byline: { displayName: string } }[]; updatedAt?: Date | string
 }
 export type BlogData = Seo & {
   title: string
