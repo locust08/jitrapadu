@@ -18,7 +18,7 @@ const anchors = ['telecom-tower', 'rapid-deployment-system', 'smart-pole']
 const nodes = ['133:1462', '133:1483', '133:1498']
 const rings = { falloff: 4, inverseFalloff: false, ringCount: 30, offset: 1, shape: 1, transform: { x: 21.67953109741211, y: 100, radius: 40.80624771118164, angle: 0 }, color: { r: .9450980424880981, g: .9450980424880981, b: .9450980424880981, a: .800000011920929 } }
 ---
-<Base page="home" canvas="home-page" seo={data.seo} description={summary(...(data.about_copy ?? []).map(row => row.text))}>
+<Base page="home" canvas="home-page" seo={data.seo} social={data} description={summary(...(data.about_copy ?? []).map(row => row.text))}>
   <section class="home-hero">
     {imageSrc(data.hero_video) && <video class="hero-video" preload="auto" autoplay muted loop playsinline poster={data.hero_poster && resized(imageSrc(data.hero_poster)!, 1920)} src={imageSrc(data.hero_video)}></video>}
     <div class="home-hero-overlay"></div>

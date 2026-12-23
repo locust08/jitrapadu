@@ -21,7 +21,7 @@ const rings = [
 // Words wrapped in ** are shown bold. Everything stays plain text.
 const bold = (value: string) => value.split('**').map((text, index) => ({ text, strong: index % 2 === 1 }))
 ---
-<Base page="our-factory" canvas="factory-page" title="Our Factory | Jitrapadu Engineering" seo={data.seo} description={summary(...(data.intro_copy ?? []).map(row => row.text))} crumbs={[{ name: data.hero_title, path: '/our-factory' }]}>
+<Base page="our-factory" canvas="factory-page" title="Our Factory | Jitrapadu Engineering" seo={data.seo} social={data} description={summary(...(data.intro_copy ?? []).map(row => row.text))} crumbs={[{ name: data.hero_title, path: '/our-factory' }]}>
   <section class="factory-hero page-banner">
     <div class="factory-hero-image" aria-hidden="true">{[data.hero_image_one, data.hero_image_two].map(image => imageSrc(image) && <Img image={image} alt="" sizes="100vw" max={1920} eager />)}</div>
     <h1 data-reveal><FoldText text={data.hero_title} /></h1>

@@ -1,4 +1,5 @@
 ---
+import { safeHref } from '../content/links'
 import { siteName, summary } from '../content/seo'
 import { postHref } from '../content/blog'
 import Img from './Img.astro'
@@ -21,15 +22,20 @@ const parent = { name: csr ? 'CSR' : 'Blog', path: csr ? '/csr' : blogCategoryHr
 const description = summary(post.excerpt, ...(post.body ?? []).map(section => section.text))
 const origin = new URL(process.env.EMDASH_SITE_URL || Astro.url.origin).origin
 const authors = (post.bylines ?? []).map(credit => credit.byline.displayName)
+const sources = (post.sources ?? []).flatMap(source => {
+  const href = safeHref(source.url)
+  return href ? [{ href, title: present(source.title) ? source.title : href }] : []
+})
 const related = relatedPosts(all, post.slug)
 const image = imageSrc(post.image)
 const dateLabel = postDateLabel(post, (csr ? csrArticleLabel(post, csrData!) : blog!.article_undated_label) ?? '')
 ---
-<Base page={csr ? 'csr-post' : 'news-post'} canvas="resource-page" title={`${post.title} | Jitrapadu Engineering`} seo={post.seo} description={description} crumbs={[parent, { name: post.title, path: postHref(post) }]} showCrumbs={false} schema={[{
+<Base page={csr ? 'csr-post' : 'news-post'} canvas="resource-page" title={`${post.title} | Jitrapadu Engineering`} seo={post.seo} social={post} description={description} crumbs={[parent, { name: post.title, path: postHref(post) }]} showCrumbs={false} schema={[{
   '@type': 'BlogPosting', headline: post.title, ...(description && { description }),
   ...(image && { image: new URL(image, origin).href }),
   ...(post.publish_date && { datePublished: post.publish_date }),
   ...(post.updatedAt && { dateModified: new Date(post.updatedAt).toISOString() }),
+  ...(sources.length && { citation: sources.map(source => new URL(source.href, origin).href) }),
   author: authors.length ? authors.map(name => ({ '@type': 'Person', name })) : { '@type': 'Organization', name: siteName }, publisher: { '@id': new URL('/#organization', origin).href },
   mainEntityOfPage: new URL(postHref(post), origin).href,
 }]}>
@@ -45,6 +51,7 @@ const dateLabel = postDateLabel(post, (csr ? csrArticleLabel(post, csrData!) : b
       {csr && present(csrData!.article_notice) && <aside class="article-draft">{csrData!.article_notice}</aside>}
       {image && <Img class="article-inline-image" src={image} alt={post.image?.alt ?? ''} sizes="(max-width: 768px) 100vw, 50vw" />}
       {(post.body ?? []).map(section => <section data-reveal>{present(section.heading) && <h2><FoldText text={section.heading} /></h2>}{present(section.text) && <p>{section.text}</p>}</section>)}
+      {sources.length > 0 && <section class="article-sources"><h2>Sources</h2><ul>{sources.map(source => <li><a href={source.href} rel="noopener">{source.title}</a></li>)}</ul></section>}
     </div>
   </article>
   {related.length > 0 && <section class="resource-shell related-posts">

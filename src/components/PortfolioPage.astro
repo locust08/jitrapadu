@@ -24,11 +24,12 @@ const options = [{ id: undefined, label: 'All Projects' }, ...Object.entries(sol
 <Base
   page="portfolio"
   canvas="portfolio-page"
-  title={category ? `${label} | Portfolio | Jitrapadu Engineering` : 'Portfolio | Jitrapadu Engineering'}
-  description={summary(category ? details?.description : data.intro_text)}
+  title={category ? (present(details?.meta_title) ? details.meta_title : `${label} | Portfolio | Jitrapadu Engineering`) : 'Portfolio | Jitrapadu Engineering'}
+  description={category ? summary(details?.meta_description, details?.description) : summary(data.intro_text)}
   canonical={category && path(category)}
   crumbs={[{ name: data.title, path: path() }, ...(category ? [{ name: label!, path: path(category) }] : [])]}
   seo={category ? undefined : data.seo}
+  social={category ? undefined : data}
   cta={{ title: data.cta_title, text: data.cta_text, label: data.cta_label }}
 >
   <section class="portfolio-hero page-banner" data-reveal>

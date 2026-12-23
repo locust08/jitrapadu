@@ -2,6 +2,7 @@
 // Run with `npm run test:editing`: it needs a disposable database and the dev-only sign-in.
 import { deflateSync, crc32 } from 'node:zlib'
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test'
+import { syncFields } from '../../scripts/sync-fields'
 
 test.describe.configure({ mode: 'default' })
 
@@ -304,6 +305,47 @@ test('a story credited to an author names them', async ({ page }) => {
   await expect(page.getByText('By Site Engineer')).toBeVisible()
   const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)
   expect(data['@graph'].find((item: { '@type': string }) => item['@type'] === 'BlogPosting').author).toEqual([{ '@type': 'Person', name: 'Site Engineer' }])
+})
+
+test('social wording, sources, opening hours and category search wording can be edited', async ({ page }) => {
+  const graph = async () => JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)['@graph'] as Record<string, any>[]
+  await edit('page_about', 'main', { social_title: 'Shared about title', social_description: 'Shared about description' })
+  await page.goto('/about-us')
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Shared about title')
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', 'Shared about description')
+  await expect(page).toHaveTitle('About Us | Jitrapadu Engineering')
+
+  await edit('page_site', 'main', { opening_hours: 'Monday to Friday, 9am to 6pm' })
+  await page.goto('/contact-us')
+  await expect(page.locator('footer')).toContainText('Monday to Friday, 9am to 6pm')
+
+  const story = await get('posts', 'inside-steel-fabrication')
+  await save('posts', story.id, { data: { sources: [{ title: 'Standards body', url: 'https://example.org/standard' }] } })
+  await publish('posts', story.id)
+  await page.goto('/news-events/inside-steel-fabrication')
+  await expect(page.getByRole('link', { name: 'Standards body' })).toHaveAttribute('href', 'https://example.org/standard')
+  expect((await graph()).find(item => item['@type'] === 'BlogPosting')!.citation).toEqual(['https://example.org/standard'])
+
+  await edit('page_blog', 'main', { meta_title_news: 'Company news from Klang', meta_description_news: 'News wording for search.' })
+  await page.goto('/blog/news')
+  await expect(page).toHaveTitle('Company news from Klang')
+  await expect(page.locator('meta[name=description]')).toHaveAttribute('content', 'News wording for search.')
+
+  const portfolio = await get('page_portfolio', 'main')
+  const categories = portfolio.data.categories as { solution: string }[]
+  await edit('page_portfolio', 'main', { categories: categories.map(item => item.solution === 'rapid-deployment-system' ? { ...item, meta_title: 'RDS projects', meta_description: 'RDS wording for search.' } : item) })
+  await page.goto('/portfolio/rapid-deployment-system')
+  await expect(page).toHaveTitle('RDS projects')
+  await expect(page.locator('meta[name=description]')).toHaveAttribute('content', 'RDS wording for search.')
+})
+
+test('the field sync adds a field missing from a live database', async () => {
+  await ok(await admin.delete('/_emdash/api/schema/collections/page_resources/fields/social_title', { headers }))
+  const request = async (method: string, path: string, body?: unknown) => ok(await admin.fetch(`/_emdash/api${path}`, { method, headers, data: body }))
+  const { modules } = await import('../../scripts/seed/modules')
+  const collections = modules.map(module => module.collection)
+  expect(await syncFields(request, collections, true)).toEqual(['page_resources.social_title'])
+  expect(await syncFields(request, collections, false)).toEqual([])
 })
 
 test('a page whose content cannot be read is a 500 error page, not a blank 200', async ({ request }) => {

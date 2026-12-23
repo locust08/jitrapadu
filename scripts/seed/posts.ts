@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import type { SeedModule } from './build-seed.ts'
-import { datetime, image, int, list, select, str, text } from './helpers.ts'
+import { datetime, image, int, list, select, socialFields, str, text, url } from './helpers.ts'
 import { media } from './media.ts'
 
 type Source = { slug: string; completedYear?: number; category: string; title: string; excerpt: string; image: string; body: { heading: string; text: string }[] }
@@ -20,6 +20,8 @@ export const posts: SeedModule = {
       text('excerpt'),
       image('image'),
       list('body', [str('heading'), text('text')], { label: 'Sections' }),
+      list('sources', [str('title'), url('url', 'Web address')]),
+      ...socialFields,
       datetime('publish_date', 'Date shown on the story (optional)'),
       int('year', 'CSR year (optional)'),
       { slug: 'display_order', label: 'Display order (undated stories)', type: 'integer', indexed: true },

@@ -3,7 +3,7 @@ import { media } from './media.ts'
 
 export const portfolio = page('portfolio', 'Portfolio', [
   heading('title'), image('banner', 'Banner (all projects)'), str('intro_title'), text('intro_text'),
-  list('categories', [select('solution', ['telecom-tower-monopole', 'rapid-deployment-system', 'smart-pole-lamp-pole']), image('banner'), text('description')], { label: 'Category banners and descriptions', count: 3 }),
+  list('categories', [select('solution', ['telecom-tower-monopole', 'rapid-deployment-system', 'smart-pole-lamp-pole']), image('banner'), text('description'), str('meta_title', 'Search title'), text('meta_description', 'Search description')], { label: 'Category banners and descriptions', count: 3 }),
   str('cta_title', 'Call-to-action title'), text('cta_text', 'Call-to-action text'), str('cta_label', 'Call-to-action button'),
 ], {
   title: 'Portfolio',

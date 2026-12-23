@@ -8,6 +8,8 @@ export const archives = [
     heading('title'),
     image('banner_all', 'Banner (all updates)'), image('banner_article', 'Banner (Article)'), image('banner_news', 'Banner (News)'), image('banner_events', 'Banner (Events)'),
     text('description_all'), text('description_article'), text('description_news'), text('description_events'),
+    str('meta_title_article', 'Search title (Article)'), str('meta_title_news', 'Search title (News)'), str('meta_title_events', 'Search title (Events)'),
+    text('meta_description_article', 'Search description (Article)'), text('meta_description_news', 'Search description (News)'), text('meta_description_events', 'Search description (Events)'),
     text('draft_note', 'Review notice (blank hides it)'),
     str('undated_label', 'Wording when a story has no date'), str('article_undated_label', 'Wording on an undated story page'),
   ], {

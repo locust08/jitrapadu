@@ -105,6 +105,7 @@ const [quick, solutions, legalLinks] = site.footer
                 {site.fax}
               </p>
             </div>}
+            {present(site.opening_hours) && <p class="font-sans font-normal leading-[26px] relative w-full whitespace-pre-line text-[16px] text-[color:var(--color-text-inverse,white)]">{site.opening_hours}</p>}
           </div>
         </div>
       </div>

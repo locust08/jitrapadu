@@ -15,7 +15,7 @@ const people = (data.people ?? []).filter(person => present(person.numbers))
 const [office, ...mobiles] = people
 const numbers = (value: string) => lines(value).filter(present)
 ---
-<Base page="contact" canvas="resource-page" title="Contact Us | Jitrapadu Engineering" seo={data.seo} description={summary(...[data.intro_text, data.form_text])} crumbs={[{ name: data.title, path: '/contact-us' }]} footerClass="site-footer resource-footer">
+<Base page="contact" canvas="resource-page" title="Contact Us | Jitrapadu Engineering" seo={data.seo} social={data} description={summary(...[data.intro_text, data.form_text])} crumbs={[{ name: data.title, path: '/contact-us' }]} footerClass="site-footer resource-footer">
   <section class="resource-hero contact-hero page-banner" data-reveal>{imageSrc(data.banner) && <Img image={data.banner} alt="" sizes="100vw" max={1920} eager />}<div class="resource-hero-copy"><h1><FoldText text={data.title} /></h1></div></section>
   <section class="resource-shell contact-layout">
     <div class="contact-introduction" data-reveal>{present(data.intro_title) && <h2><FoldText text={data.intro_title} /></h2>}{present(data.intro_text) && <p>{data.intro_text}</p>}</div>

@@ -1,7 +1,8 @@
 import type { ContentSeo } from 'emdash'
 import type { ImageValue } from './rules'
 
-export type Seo = { seo?: ContentSeo }
+export type Social = { social_title?: string; social_description?: string }
+export type Seo = Social & { seo?: ContentSeo }
 export type LegalData = Seo & { title: string; paragraphs?: { text: string }[] }
 
 export type SiteFields = {
@@ -21,6 +22,7 @@ export type SiteFields = {
   cta_label?: string
   header_button_label?: string
   mobile_contact_label?: string
+  opening_hours?: string
 }
 
 export type NavItem = { label: string; url: string; cssClasses?: string; children: NavItem[] }
@@ -80,7 +82,7 @@ export type SolutionData = Seo & {
 
 export type PortfolioData = Seo & {
   title: string; banner?: ImageValue; intro_title?: string; intro_text?: string
-  categories: Rows<{ solution: SolutionSlug; banner?: ImageValue; description?: string }>
+  categories: Rows<{ solution: SolutionSlug; banner?: ImageValue; description?: string; meta_title?: string; meta_description?: string }>
   cta_title?: string; cta_text?: string; cta_label?: string
 }
 
@@ -88,6 +90,7 @@ export type PostKind = 'blog' | 'csr'
 export type Post = Seo & {
   slug: string; title: string; kind: PostKind; category?: string; excerpt?: string; image?: ImageValue
   body?: { heading?: string; text?: string }[]; publish_date?: string; year?: number; display_order?: number
+  sources?: { title?: string; url?: string }[]
   /** Set by EmDash: authors credited in the admin, and the last save. */
   bylines?: { byline: { displayName: string } }[]; updatedAt?: Date | string
 }
@@ -95,6 +98,8 @@ export type BlogData = Seo & {
   title: string
   banner_all?: ImageValue; banner_article?: ImageValue; banner_news?: ImageValue; banner_events?: ImageValue
   description_all?: string; description_article?: string; description_news?: string; description_events?: string
+  meta_title_article?: string; meta_title_news?: string; meta_title_events?: string
+  meta_description_article?: string; meta_description_news?: string; meta_description_events?: string
   draft_note?: string; undated_label?: string; article_undated_label?: string
 }
 export type CsrData = Seo & {

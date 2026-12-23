@@ -3,6 +3,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro'
 import { resized } from '../content/images'
 import { absolute, breadcrumbList, jsonLd, normalizedPath, siteName, type Crumb } from '../content/seo'
 import { present } from '../content/rules'
+import type { Social } from '../content/types'
 import '../styles/globals.css'
 import '../styles/site.css'
 import '../styles/mobile.css'
@@ -27,6 +28,8 @@ interface Props {
   cta?: Cta
   footerClass?: string
   canonical?: string
+  /** The entry whose social wording, if any, replaces the title and description in link previews. */
+  social?: Social
   /** Trail below Home. Rendered visibly and as BreadcrumbList. */
   crumbs?: Crumb[]
   /** Pages that draw their own breadcrumb turn this off. */
@@ -43,6 +46,7 @@ const {
   cta,
   footerClass = 'site-footer',
   canonical,
+  social,
   crumbs = [],
   showCrumbs = true,
   schema = [],
@@ -78,8 +82,8 @@ const graph = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
-    <meta property="og:title" content={meta.ogTitle} />
-    <meta property="og:description" content={meta.ogDescription} />
+    <meta property="og:title" content={present(social?.social_title) ? social.social_title : meta.ogTitle} />
+    <meta property="og:description" content={present(social?.social_description) ? social.social_description : meta.ogDescription} />
     <meta property="og:image" content={image} />
     <link rel="canonical" href={url} />
     {meta.robots && <meta name="robots" content={meta.robots} />}

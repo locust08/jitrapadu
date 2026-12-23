@@ -23,9 +23,11 @@ const description = csr ? csrData!.intro_text : blog![`description_${key}`]
 const years = [...new Set(all.flatMap(post => post.year ? [post.year] : []))].sort((a, b) => b - a)
 const perPage = csr ? 4 : 5
 const pages = Math.ceil(posts.length / perPage)
-const title = csr ? 'CSR | Jitrapadu Engineering' : category ? `${category} | Blog | Jitrapadu Engineering` : 'Blog | Jitrapadu Engineering'
+const metaKey = category && (key as 'article' | 'news' | 'events')
+const metaTitle = metaKey ? blog![`meta_title_${metaKey}`] : undefined
+const title = present(metaTitle) ? metaTitle : csr ? 'CSR | Jitrapadu Engineering' : category ? `${category} | Blog | Jitrapadu Engineering` : 'Blog | Jitrapadu Engineering'
 ---
-<Base page={kind} canvas="resource-page" title={title} description={summary(description)} crumbs={[{ name: csr ? csrData!.title : blog!.title, path: `/${kind}` }, ...(category ? [{ name: category, path: blogCategoryHref(category) }] : [])]} seo={csr ? csrData!.seo : category ? undefined : blog!.seo}>
+<Base page={kind} canvas="resource-page" title={title} description={summary(metaKey ? blog![`meta_description_${metaKey}`] : undefined, description)} crumbs={[{ name: csr ? csrData!.title : blog!.title, path: `/${kind}` }, ...(category ? [{ name: category, path: blogCategoryHref(category) }] : [])]} seo={csr ? csrData!.seo : category ? undefined : blog!.seo} social={csr ? csrData! : category ? undefined : blog!}>
   <section data-reveal class={`resource-hero page-banner ${csr ? 'csr-hero' : 'news-hero'}`}>{banner && <Img src={banner} alt="" sizes="100vw" max={1920} eager />}<div class="resource-hero-copy"><h1><FoldText text={csr ? csrData!.title : blog!.title} />{category && <span class="sr-only">: {category}</span>}</h1></div></section>
   <section class="resource-shell archive-layout" data-reveal>
     <aside class="archive-sidebar" aria-label="Post filters">

@@ -186,3 +186,16 @@ D1 and R2 are left as they are. To restore data, use `wrangler d1 time-travel re
 - `/robots.txt` and `/sitemap.xml` come from `src/pages/`. Robots text saved in the CMS
   replaces the default rules.
 - Public addresses have no trailing slash. Canonical URLs use `EMDASH_SITE_URL`.
+
+## Adding new CMS fields to a live site
+
+The seed only fills an empty database. After deploying code that defines new fields:
+
+```bash
+npx emdash login --url https://jitrapadu.sites.locus-t.com
+node --import tsx scripts/sync-fields.ts --url https://jitrapadu.sites.locus-t.com
+node --import tsx scripts/sync-fields.ts --url https://jitrapadu.sites.locus-t.com --apply
+```
+
+The first run lists what is missing. `--apply` only adds; it never changes or removes a field.
+Pages work before the fields exist.

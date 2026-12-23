@@ -17,7 +17,7 @@ export const site = {
     list('phones', [str('name', 'Contact person (optional)'), str('number')]),
     str('email'), str('fax'), str('contacts_heading'), str('copyright_year'), str('registration', 'Company registration'), str('rights', 'Rights statement'),
     image('affiliate_logo'), str('cta_title', 'Call-to-action title'), text('cta_text', 'Call-to-action text'), str('cta_label', 'Call-to-action button'),
-    str('header_button_label'), str('mobile_contact_label'),
+    str('header_button_label'), str('mobile_contact_label'), text('opening_hours', 'Opening hours (blank hides them)'),
   ], {
     company_name: 'Jitrapadu Engineering Sdn. Bhd.',
     tagline: 'Engineering Excellence,\nPowering Innovation',

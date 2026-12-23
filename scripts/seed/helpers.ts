@@ -36,6 +36,9 @@ const routes: Record<string, string> = {
   solution_tower: '/solutions/telecom-tower-monopole', solution_rds: '/solutions/rapid-deployment-system', solution_smart: '/solutions/smart-pole-lamp-pole',
 }
 
+/** Wording for link previews, apart from the search title and description. */
+export const socialFields = [str('social_title', 'Social sharing title (blank uses the page title)'), text('social_description', 'Social sharing description (blank uses the page description)')]
+
 /** A fixed page: a collection holding the one published entry with slug "main". */
 export function page(key: string, name: string, fields: SeedField[], data: Record<string, unknown>, options: { seo?: boolean } = {}): SeedModule {
   return {
@@ -46,7 +49,7 @@ export function page(key: string, name: string, fields: SeedField[], data: Recor
       group: 'Pages',
       urlPattern: routes[key],
       supports: ['drafts', 'revisions', 'preview', ...(options.seo === false ? [] : ['seo' as const])],
-      fields,
+      fields: options.seo === false ? fields : [...fields, ...socialFields],
     },
     entries: [{ id: `page-${key}`, slug: 'main', status: 'published', data }],
   }
