@@ -1,5 +1,5 @@
 import { defineMiddleware } from 'astro:middleware'
-import { isReviewHost, normalizedPath } from './content/seo'
+import { isReviewHost, normalizedPath, withHeader } from './content/seo'
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname, search, hostname } = context.url
@@ -24,7 +24,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
   // The review host, the admin and previews stay out of search engines. Static files: public/_headers.
   if (system || isReviewHost(hostname) || context.url.searchParams.has('_preview')) {
-    response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive')
+    response = withHeader(response, 'X-Robots-Tag', 'noindex, nofollow, noarchive')
   }
   return response
 })

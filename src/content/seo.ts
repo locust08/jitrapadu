@@ -47,3 +47,10 @@ export function summary(...texts: (string | undefined)[]): string | undefined {
   if (!text || text.length <= 160) return text
   return `${text.slice(0, 160).replace(/\s+\S*$/, '')}…`
 }
+
+/** A copy carrying the header: responses from fetch or the cache have locked headers. */
+export function withHeader(response: Response, name: string, value: string): Response {
+  const copy = new Response(response.body, response)
+  copy.headers.set(name, value)
+  return copy
+}
