@@ -1,4 +1,5 @@
 ---
+import Img from './Img.astro'
 import '../styles/project-card.css'
 import { solutionLabels } from '../content/portfolio'
 import { imageSrc, present } from '../content/rules'
@@ -14,7 +15,7 @@ const images = [
 const detail = { title: project.title, location: project.location, structure: project.description, category: solutionLabels[project.solution], images }
 ---
 <article class="project-card" data-card data-reveal>
-  <div class="project-card-image">{imageSrc(project.image) && <img data-card-image src={imageSrc(project.image)} alt={alt} />}</div>
+  <div class="project-card-image">{imageSrc(project.image) && <Img data-card-image image={project.image} alt={alt} sizes="(max-width: 768px) 100vw, 640px" />}</div>
   {present(project.description) && <p class="project-card-tag">{project.description}</p>}
   <h3 class="project-card-heading">{project.title}</h3>
   <span class="project-card-cta" aria-hidden="true">View Project <Icon name="arrow-right" size={18} /></span><button class="project-card-open" type="button" data-project={JSON.stringify(detail)} aria-label={`View project: ${project.title}`}></button>

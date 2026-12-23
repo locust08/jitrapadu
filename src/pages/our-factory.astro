@@ -1,4 +1,7 @@
 ---
+import { summary } from '../content/seo'
+import { resized } from '../content/images'
+import Img from '../components/Img.astro'
 import Base from '../layouts/Base.astro'
 import '../styles/factory-fluid.css'
 import { getPage } from '../content/read'
@@ -18,9 +21,9 @@ const rings = [
 // Words wrapped in ** are shown bold. Everything stays plain text.
 const bold = (value: string) => value.split('**').map((text, index) => ({ text, strong: index % 2 === 1 }))
 ---
-<Base page="our-factory" canvas="factory-page" title="Our Factory | Jitrapadu Engineering" seo={data.seo}>
+<Base page="our-factory" canvas="factory-page" title="Our Factory | Jitrapadu Engineering" seo={data.seo} social={data} description={summary(...(data.intro_copy ?? []).map(row => row.text))} crumbs={[{ name: data.hero_title, path: '/our-factory' }]}>
   <section class="factory-hero page-banner">
-    <div class="factory-hero-image" aria-hidden="true">{[data.hero_image_one, data.hero_image_two].map(image => imageSrc(image) && <img src={imageSrc(image)} alt="" />)}</div>
+    <div class="factory-hero-image" aria-hidden="true">{[data.hero_image_one, data.hero_image_two].map(image => imageSrc(image) && <Img image={image} alt="" sizes="100vw" max={1920} eager />)}</div>
     <h1 data-reveal><FoldText text={data.hero_title} /></h1>
   </section>
   <section class="factory-intro factory-section">
@@ -30,19 +33,19 @@ const bold = (value: string) => value.split('**').map((text, index) => ({ text, 
       {(data.intro_copy ?? []).filter(row => present(row.text)).map(row => <p>{row.text}</p>)}
     </div>
     {(data.intro_cards ?? []).map((card, index) => {
-      const photo = <div class="factory-intro-photo">{imageSrc(card.image) && <img data-card-image src={imageSrc(card.image)} alt={card.image?.alt ?? ''} />}</div>
-      const copy = <div class="factory-card-copy">{present(card.title) && <h4>{card.title}</h4>}{present(card.text) && <p>{bold(card.text).map(part => part.strong ? <strong>{part.text}</strong> : part.text)}</p>}</div>
+      const photo = <div class="factory-intro-photo">{imageSrc(card.image) && <Img data-card-image image={card.image} alt={card.image?.alt ?? ''} sizes="(max-width: 768px) 100vw, 640px" />}</div>
+      const copy = <div class="factory-card-copy">{present(card.title) && <h3 class="factory-h4">{card.title}</h3>}{present(card.text) && <p>{bold(card.text).map(part => part.strong ? <strong>{part.text}</strong> : part.text)}</p>}</div>
       return <article class:list={['factory-intro-card', { 'factory-intro-card-reverse': index % 2 === 1 }]} data-card data-reveal>{index % 2 === 1 ? [copy, photo] : [photo, copy]}</article>
     })}
   </section>
   <section class="factory-production factory-section">
-    {imageSrc(data.production_image) && <img class="factory-production-image" src={imageSrc(data.production_image)} alt={data.production_image?.alt ?? ''} />}
+    {imageSrc(data.production_image) && <Img class="factory-production-image" image={data.production_image} alt={data.production_image?.alt ?? ''} sizes="(max-width: 768px) 100vw, 50vw" />}
     <div class="factory-production-content">
       <div data-reveal>{present(data.production_title) && <h2><FoldText text={data.production_title} /></h2>}{lines(data.production_text ?? '').filter(present).map(line => <p>{line}</p>)}</div>
       <div class="factory-stats">
         {(data.stats ?? []).map(stat => <article data-card data-reveal>
           {stat.from != null && <strong><CountUp value={stat.from} suffix={stat.suffix ?? ''} />{stat.to != null && <Fragment>–<CountUp value={stat.to} /></Fragment>}{present(stat.unit) && <Fragment> <small>{stat.unit}</small></Fragment>}</strong>}
-          {present(stat.label) && <h5>{stat.label}</h5>}
+          {present(stat.label) && <h3 class="factory-h5">{stat.label}</h3>}
         </article>)}
       </div>
     </div>
@@ -50,27 +53,27 @@ const bold = (value: string) => value.split('**').map((text, index) => ({ text, 
   <section class="factory-manufacturing factory-section">
     <div class="factory-section-heading" data-reveal>{present(data.manufacturing_title) && <h2><FoldText text={data.manufacturing_title} /></h2>}{lines(data.manufacturing_text ?? '').filter(present).map(line => <p>{line}</p>)}</div>
     <div class="factory-capability-grid">{(data.capabilities ?? []).map(item => <article class="factory-capability-card" data-card data-reveal>
-      {imageSrc(item.image) && <img data-card-image src={imageSrc(item.image)} alt={item.title ?? ''} />}
-      <div class="factory-capability-copy">{present(item.title) && <h4>{item.title}</h4>}{present(item.text) && <p>{item.text}</p>}</div>
+      {imageSrc(item.image) && <Img data-card-image image={item.image} alt={item.title ?? ''} sizes="(max-width: 768px) 100vw, 640px" />}
+      <div class="factory-capability-copy">{present(item.title) && <h3 class="factory-h4">{item.title}</h3>}{present(item.text) && <p>{item.text}</p>}</div>
     </article>)}</div>
   </section>
   <section class="factory-workflow factory-section">
     <ShaderFill class="factory-shader" params={rings[0]} />
     <div class="factory-workflow-heading" data-reveal>{present(data.workflow_eyebrow) && <p class="factory-eyebrow">{data.workflow_eyebrow}</p>}{present(data.workflow_title) && <h2><FoldText text={data.workflow_title} /></h2>}</div>
     <ol class="factory-steps">{(data.workflow ?? []).map((step, index) => <li data-reveal>
-      <span class="factory-icon" aria-hidden="true">{imageSrc(step.icon) && <span style={`mask-image:url("${imageSrc(step.icon)}")`}></span>}</span>
-      <div><p class="factory-step-number">Step {index + 1}:</p>{present(step.title) && <h4>{step.title}</h4>}{present(step.text) && <p>{step.text}</p>}</div>
+      <span class="factory-icon" aria-hidden="true">{imageSrc(step.icon) && <span style={`mask-image:url("${resized(imageSrc(step.icon)!, 160)}")`}></span>}</span>
+      <div><p class="factory-step-number">Step {index + 1}:</p>{present(step.title) && <h3 class="factory-h4">{step.title}</h3>}{present(step.text) && <p>{step.text}</p>}</div>
     </li>)}</ol>
   </section>
   <section class="factory-quality factory-section">
-    {imageSrc(data.quality_image) && <img src={imageSrc(data.quality_image)} alt={data.quality_image?.alt ?? ''} />}
+    {imageSrc(data.quality_image) && <Img image={data.quality_image} alt={data.quality_image?.alt ?? ''} sizes="(max-width: 768px) 100vw, 50vw" />}
     <div data-reveal>{present(data.quality_title) && <h2><FoldText text={data.quality_title} /></h2>}{lines(data.quality_text ?? '').filter(present).map(line => <p>{line}</p>)}</div>
   </section>
   <section class="factory-benefits factory-section">
     {present(data.benefits_title) && <h3 data-reveal>{data.benefits_title}</h3>}
     <div class="factory-benefit-grid">{(data.benefits ?? []).map((benefit, index) => <article data-card data-reveal>
       <ShaderFill class="factory-shader" params={rings[(index % 4) + 1]} />
-      <span class="factory-icon" aria-hidden="true">{imageSrc(benefit.icon) && <span style={`mask-image:url("${imageSrc(benefit.icon)}")`}></span>}</span>
+      <span class="factory-icon" aria-hidden="true">{imageSrc(benefit.icon) && <span style={`mask-image:url("${resized(imageSrc(benefit.icon)!, 160)}")`}></span>}</span>
       {present(benefit.title) && <h4>{benefit.title}</h4>}{present(benefit.text) && <p>{benefit.text}</p>}
     </article>)}</div>
   </section>

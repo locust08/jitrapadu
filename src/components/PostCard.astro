@@ -1,4 +1,5 @@
 ---
+import Img from './Img.astro'
 import { postHref } from '../content/blog'
 import { imageSrc, postDateLabel, present } from '../content/rules'
 import type { Post } from '../content/types'
@@ -9,7 +10,7 @@ const { post, undated, featured = false, hidden = false } = Astro.props
 const href = postHref(post)
 ---
 <article class:list={['post-card', { 'post-featured': featured }]} data-card data-year={post.year} hidden={hidden}>
-  <a class="post-image" href={href} tabindex="-1" aria-hidden="true">{imageSrc(post.image) && <img src={imageSrc(post.image)} alt="" data-card-image />}</a>
+  <a class="post-image" href={href} tabindex="-1" aria-hidden="true">{imageSrc(post.image) && <Img image={post.image} alt="" data-card-image sizes="(max-width: 768px) 100vw, 640px" />}</a>
   <div class="post-summary">
     {present(post.category) && <span class="post-category">{post.category}</span>}
     {present(postDateLabel(post, undated)) && <p class="post-date">{postDateLabel(post, undated)}</p>}

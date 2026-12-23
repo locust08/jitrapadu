@@ -2,6 +2,7 @@
 // Run with `npm run test:editing`: it needs a disposable database and the dev-only sign-in.
 import { deflateSync, crc32 } from 'node:zlib'
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test'
+import { syncFields } from '../../scripts/sync-fields'
 
 test.describe.configure({ mode: 'default' })
 
@@ -109,7 +110,7 @@ test('empty and doubled lists break nothing', async ({ page }) => {
   const partners = await list('partners')
   const projects = (await list('projects')).filter(item => item.data.solution === 'rapid-deployment-system')
   const check = async () => {
-    for (const path of ['/', '/solutions/rapid-deployment-system', '/portfolio/rapid-deployment-system/']) {
+    for (const path of ['/', '/solutions/rapid-deployment-system', '/portfolio/rapid-deployment-system']) {
       await page.goto(path)
       expect(await overflows(page), path).toBe(0)
     }
@@ -256,6 +257,95 @@ test('a long unbroken word inside a card is not clipped on a phone', async ({ pa
     const clipped = await page.getByText(word).first().evaluate(element => element.getBoundingClientRect().right > 391 || element.scrollWidth > element.clientWidth + 1)
     expect(clipped, path).toBe(false)
   }
+})
+
+test('renaming a published story redirects its old address', async ({ request }) => {
+  for (const [slug, base] of [['tower-design-considerations', '/news-events'], ['young-minds-engineering', '/csr']]) {
+    const story = await get('posts', slug)
+    for (const next of [`${slug}-renamed`, `${slug}-final`]) {
+      await save('posts', story.id, { slug: next })
+      await publish('posts', story.id)
+    }
+    for (const old of [slug, `${slug}-renamed`]) {
+      expect([301, 308]).toContain((await request.get(`${base}/${old}`, { maxRedirects: 0 })).status())
+      const response = await request.get(`${base}/${old}`)
+      expect(response.status(), old).toBe(200)
+      expect(new URL(response.url()).pathname).toBe(`${base}/${slug}-final`)
+    }
+  }
+  expect((await request.get('/csr/never-existed', { maxRedirects: 0 })).status()).toBe(404)
+})
+
+test('a redirect rule made in the admin is followed, and can mark a page as gone', async ({ request }) => {
+  await ok(await admin.post('/_emdash/api/redirects', { headers, data: { source: '/old-factory', destination: '/our-factory', type: 301 } }))
+  await ok(await admin.post('/_emdash/api/redirects', { headers, data: { source: '/retired-page', destination: '/', type: 410 } }))
+  for (const path of ['/old-factory', '/old-factory/']) {
+    const response = await request.get(path, { maxRedirects: 0 })
+    expect(response.status()).toBeGreaterThanOrEqual(301)
+    expect(response.headers().location).toMatch(/^\/our-factory$|^\/old-factory$/)
+  }
+  expect((await request.get('/old-factory')).url()).toContain('/our-factory')
+  expect((await request.get('/retired-page', { maxRedirects: 0 })).status()).toBe(410)
+})
+
+test('alt text written in the media field is used', async ({ page }) => {
+  const home = await get('page_home', 'main')
+  const industries = home.data.industries as { image: Record<string, unknown> }[]
+  await edit('page_home', 'main', { industries: industries.map((item, index) => index ? item : { ...item, image: { ...item.image, alt: 'Crew lifting a steel section' } }) })
+  await page.goto('/')
+  await expect(page.getByAltText('Crew lifting a steel section')).toHaveCount(1)
+})
+
+test('a story credited to an author names them', async ({ page }) => {
+  const byline = await ok(await admin.post('/_emdash/api/admin/bylines', { headers, data: { slug: 'site-engineer', displayName: 'Site Engineer' } }))
+  const story = await get('posts', 'site-planning-workshop')
+  await save('posts', story.id, { bylines: [{ bylineId: byline.id }] })
+  await publish('posts', story.id)
+  await page.goto('/news-events/site-planning-workshop')
+  await expect(page.getByText('By Site Engineer')).toBeVisible()
+  const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)
+  expect(data['@graph'].find((item: { '@type': string }) => item['@type'] === 'BlogPosting').author).toEqual([{ '@type': 'Person', name: 'Site Engineer' }])
+})
+
+test('social wording, sources, opening hours and category search wording can be edited', async ({ page }) => {
+  const graph = async () => JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)['@graph'] as Record<string, any>[]
+  await edit('page_about', 'main', { social_title: 'Shared about title', social_description: 'Shared about description' })
+  await page.goto('/about-us')
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Shared about title')
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', 'Shared about description')
+  await expect(page).toHaveTitle('About Us | Jitrapadu Engineering')
+
+  await edit('page_site', 'main', { opening_hours: 'Monday to Friday, 9am to 6pm' })
+  await page.goto('/contact-us')
+  await expect(page.locator('footer')).toContainText('Monday to Friday, 9am to 6pm')
+
+  const story = await get('posts', 'inside-steel-fabrication')
+  await save('posts', story.id, { data: { sources: [{ title: 'Standards body', url: 'https://example.org/standard' }] } })
+  await publish('posts', story.id)
+  await page.goto('/news-events/inside-steel-fabrication')
+  await expect(page.getByRole('link', { name: 'Standards body' })).toHaveAttribute('href', 'https://example.org/standard')
+  expect((await graph()).find(item => item['@type'] === 'BlogPosting')!.citation).toEqual(['https://example.org/standard'])
+
+  await edit('page_blog', 'main', { meta_title_news: 'Company news from Klang', meta_description_news: 'News wording for search.' })
+  await page.goto('/blog/news')
+  await expect(page).toHaveTitle('Company news from Klang')
+  await expect(page.locator('meta[name=description]')).toHaveAttribute('content', 'News wording for search.')
+
+  const portfolio = await get('page_portfolio', 'main')
+  const categories = portfolio.data.categories as { solution: string }[]
+  await edit('page_portfolio', 'main', { categories: categories.map(item => item.solution === 'rapid-deployment-system' ? { ...item, meta_title: 'RDS projects', meta_description: 'RDS wording for search.' } : item) })
+  await page.goto('/portfolio/rapid-deployment-system')
+  await expect(page).toHaveTitle('RDS projects')
+  await expect(page.locator('meta[name=description]')).toHaveAttribute('content', 'RDS wording for search.')
+})
+
+test('the field sync adds a field missing from a live database', async () => {
+  await ok(await admin.delete('/_emdash/api/schema/collections/page_resources/fields/social_title', { headers }))
+  const request = async (method: string, path: string, body?: unknown) => ok(await admin.fetch(`/_emdash/api${path}`, { method, headers, data: body }))
+  const { modules } = await import('../../scripts/seed/modules')
+  const collections = modules.map(module => module.collection)
+  expect(await syncFields(request, collections, true)).toEqual(['page_resources.social_title'])
+  expect(await syncFields(request, collections, false)).toEqual([])
 })
 
 test('a page whose content cannot be read is a 500 error page, not a blank 200', async ({ request }) => {

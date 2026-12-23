@@ -1,4 +1,6 @@
 ---
+import { summary } from '../content/seo'
+import Img from '../components/Img.astro'
 import Base from '../layouts/Base.astro'
 import '../styles/about-fluid.css'
 import { getPage } from '../content/read'
@@ -16,11 +18,11 @@ const two = (number: number) => String(number).padStart(2, '0')
 const arrow = 'bg-[var(--color-background-primary,white)] border border-[var(--color-brand-primary,#007cf8)] border-solid content-stretch flex items-center justify-center relative rounded-[50px] shrink-0 size-[70px]'
 const arrowIcon = '[word-break:break-word] leading-[1.6] not-italic relative shrink-0 text-[24px] text-[color:var(--color-background-blue,#007cf8)] text-justify whitespace-nowrap'
 ---
-<Base page="about-us" canvas="about-page" title="About Us | Jitrapadu Engineering" seo={data.seo}>
+<Base page="about-us" canvas="about-page" title="About Us | Jitrapadu Engineering" seo={data.seo} social={data} description={summary(...(data.intro_copy ?? []).map(row => row.text))} crumbs={[{ name: data.hero_title, path: '/about-us' }]}>
   <section class="about-hero page-banner" data-node-id="14:726">
-    <div class="about-hero-art" data-node-id="14:727"><div class="-scale-y-100 flex-none rotate-180"><div class="h-[650px] relative w-[1920px]"><div aria-hidden="true" class="absolute inset-0 pointer-events-none"><div class="absolute inset-0 overflow-hidden">{imageSrc(data.hero_image) && <img alt="" class="absolute h-[213.28%] left-0 max-w-none top-[-76.02%] w-full object-cover" src={imageSrc(data.hero_image)} />}</div></div></div></div></div>
+    <div class="about-hero-art" data-node-id="14:727"><div class="-scale-y-100 flex-none rotate-180"><div class="h-[650px] relative w-[1920px]"><div aria-hidden="true" class="absolute inset-0 pointer-events-none"><div class="absolute inset-0 overflow-hidden">{imageSrc(data.hero_image) && <Img alt="" class="absolute h-[213.28%] left-0 max-w-none top-[-76.02%] w-full object-cover" image={data.hero_image} sizes="100vw" max={1920} eager />}</div></div></div></div></div>
     <div class="about-hero-shade"></div>
-    <div class="about-hero-title" data-node-id="14:729"><p class="[word-break:break-word] font-sans font-bold leading-[76px] min-w-full not-italic relative shrink-0 text-[68px] text-[color:var(--color-text-inverse,white)] tracking-[-1.8px] w-[min-content]" data-node-id="14:731"><FoldText text={data.hero_title} /></p></div>
+    <div class="about-hero-title" data-node-id="14:729"><h1 class="[word-break:break-word] font-sans font-bold leading-[76px] min-w-full not-italic relative shrink-0 text-[68px] text-[color:var(--color-text-inverse,white)] tracking-[-1.8px] w-[min-content]" data-node-id="14:731"><FoldText text={data.hero_title} /></h1></div>
   </section>
   <section class="about-section about-intro" data-node-id="214:839">
     <div class="about-heading" data-reveal data-node-id="14:734" data-name="Frame">
@@ -30,9 +32,9 @@ const arrowIcon = '[word-break:break-word] leading-[1.6] not-italic relative shr
     <div class="about-intro-content">
       <div class="about-body" data-reveal data-node-id="94:490">{(data.intro_copy ?? []).filter(row => present(row.text)).map((row, index, all) => <p class={index < all.length - 1 ? 'leading-[30px] mb-0' : 'leading-[30px]'}>{row.text}</p>)}</div>
       <div class="about-intro-photos">
-        <div class="about-intro-main-photo" data-node-id="94:489">{imageSrc(data.intro_photo_main) && <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[var(--spacing-12,12px)] size-full" src={imageSrc(data.intro_photo_main)} />}</div>
+        <div class="about-intro-main-photo" data-node-id="94:489">{imageSrc(data.intro_photo_main) && <Img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[var(--spacing-12,12px)] size-full" image={data.intro_photo_main} sizes="(max-width: 768px) 100vw, 640px" />}</div>
         <div class="about-intro-side">
-          <div class="about-intro-small-photo" data-node-id="94:491">{imageSrc(data.intro_photo_side) && <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[var(--spacing-12,12px)] size-full" src={imageSrc(data.intro_photo_side)} />}</div>
+          <div class="about-intro-small-photo" data-node-id="94:491">{imageSrc(data.intro_photo_side) && <Img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[var(--spacing-12,12px)] size-full" image={data.intro_photo_side} sizes="(max-width: 768px) 100vw, 640px" />}</div>
           {present(data.intro_closing) && <p class="about-body" data-reveal data-node-id="14:737">{data.intro_closing}</p>}
         </div>
       </div>
@@ -40,7 +42,7 @@ const arrowIcon = '[word-break:break-word] leading-[1.6] not-italic relative shr
   </section>
   <section class="about-purpose" data-node-id="149:676">
     {(data.purpose ?? []).map((card, index) => <div class="about-purpose-panel purpose-card" data-node-id={index === 0 ? '337:1505' : '337:1506'} role="button" tabindex="0" aria-label={card.title} aria-expanded="false" data-expanded="false">
-      <div class="absolute flex inset-0 items-center justify-center" style="container-type:size"><div class="-scale-x-100 flex-none h-[100cqh] w-[100cqw]"><div class="relative size-full">{imageSrc(card.image) && <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imageSrc(card.image)} />}</div></div></div>
+      <div class="absolute flex inset-0 items-center justify-center" style="container-type:size"><div class="-scale-x-100 flex-none h-[100cqh] w-[100cqw]"><div class="relative size-full">{imageSrc(card.image) && <Img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" image={card.image} sizes="(max-width: 768px) 100vw, 640px" />}</div></div></div>
       <div class="absolute bg-[rgba(0,0,0,0.2)] border border-[rgba(255,255,255,0.1)] border-solid content-stretch flex flex-col gap-[24px] inset-0 items-center justify-center p-[100px]" data-purpose-overlay data-node-id={index === 0 ? '336:1463' : '336:1479'} data-name="Frame">
         <div class="bg-[var(--color-background-secondary,#f7f9fc)] content-stretch flex items-center justify-center relative rounded-[50px] shrink-0 size-[100px]" data-purpose-icon data-name="Frame"><div class="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-name="Mask group">{imageSrc(card.icon) && <div class="bg-[#1456a3] col-1 mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-size-[45px_45px] ml-0 mt-0 relative row-1 size-[45px]" style={`mask-image:url("${imageSrc(card.icon)}")`}></div>}</div></div>
         {present(card.title) && <p class="[word-break:break-word] font-sans font-bold leading-[58px] min-w-full not-italic relative shrink-0 text-[48px] text-[color:var(--color-text-inverse,white)] text-center tracking-[-1.2px] w-[min-content]"><FoldText text={card.title} /></p>}
@@ -74,8 +76,8 @@ const arrowIcon = '[word-break:break-word] leading-[1.6] not-italic relative shr
     </div>
     <div class="about-team-photos">
       {(data.team_photos ?? []).map((photo, index) => <div class="about-team-photo">{imageSrc(photo.image) && (index === 2
-        ? <div class="absolute inset-0 overflow-hidden pointer-events-none rounded-[var(--spacing-16,16px)]"><img alt="" class="absolute h-full left-[-38.84%] max-w-none object-cover top-0 w-[252.81%]" src={imageSrc(photo.image)} /></div>
-        : <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[var(--spacing-16,16px)] size-full" src={imageSrc(photo.image)} />)}</div>)}
+        ? <div class="absolute inset-0 overflow-hidden pointer-events-none rounded-[var(--spacing-16,16px)]"><Img alt="" class="absolute h-full left-[-38.84%] max-w-none object-cover top-0 w-[252.81%]" image={photo.image} sizes="(max-width: 768px) 100vw, 50vw" /></div>
+        : <Img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[var(--spacing-16,16px)] size-full" image={photo.image} sizes="(max-width: 768px) 100vw, 50vw" />)}</div>)}
     </div>
   </section>
   <section class="about-section about-certificates" data-node-id="184:719">
@@ -87,7 +89,7 @@ const arrowIcon = '[word-break:break-word] leading-[1.6] not-italic relative shr
     </div>
     <div class="about-certificate-grid" data-node-id="68:923">
       {(data.certificates ?? []).map(certificate => <div class="about-certificate-card" data-reveal>
-        {imageSrc(certificate.image) && <img src={imageSrc(certificate.image)} alt={certificate.title ?? ''} width="600" height="870" />}
+        {imageSrc(certificate.image) && <Img image={certificate.image} alt={certificate.title ?? ''} width="600" height="870" sizes="(max-width: 768px) 100vw, 640px" />}
         {present(certificate.title) && <p>{certificate.title}</p>}
       </div>)}
     </div>
@@ -128,7 +130,7 @@ const arrowIcon = '[word-break:break-word] leading-[1.6] not-italic relative shr
             <div class="bg-[var(--color-background-blue,#007cf8)] content-stretch flex items-center justify-center relative rounded-[50px] shrink-0 size-[40px]" data-name="Frame"><FigmaIcon name="calendar" class="[word-break:break-word] leading-[1.6] not-italic relative shrink-0 text-[color:var(--color-background-primary,white)] text-[length:var(--font-size-body,16px)] text-justify whitespace-nowrap" /></div>
             <div class="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0">
               <div class="col-1 h-[28px] ml-[203.5px] mt-0 relative row-1 w-[10px]"><img alt="" class="absolute block inset-0 max-w-none size-full" src={asset + 'fe9be.svg'} /></div>
-              <div data-milestone-photo class="col-1 h-[376px] ml-0 mt-[26px] relative rounded-[var(--spacing-12,12px)] row-1 w-[418px]">{imageSrc(milestone.image) && <img alt={milestone.image?.alt ?? ''} class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[var(--spacing-12,12px)] size-full" src={imageSrc(milestone.image)} />}</div>
+              <div data-milestone-photo class="col-1 h-[376px] ml-0 mt-[26px] relative rounded-[var(--spacing-12,12px)] row-1 w-[418px]">{imageSrc(milestone.image) && <Img alt={milestone.image?.alt ?? ''} class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[var(--spacing-12,12px)] size-full" image={milestone.image} sizes="(max-width: 768px) 100vw, 640px" />}</div>
             </div>
           </div>
           {present(milestone.text) && <p class="[word-break:break-word] font-sans font-normal leading-[30px] min-w-full not-italic relative shrink-0 text-[18px] text-[color:var(--color-text-secondary,#495667)] w-[min-content]">{milestone.text}</p>}

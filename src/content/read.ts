@@ -1,4 +1,5 @@
 import { getEmDashCollection, getEmDashEntry, getMenu } from 'emdash'
+import { getDb } from 'emdash/runtime'
 import { sortPosts } from './rules'
 import type { NavItem, PageData, PageKey, Partner, Post, PostKind, Project, SiteData, SolutionSlug } from './types'
 
@@ -56,4 +57,16 @@ export async function getPost(slug: string): Promise<Post | null> {
     throw new ContentError(`Could not read story ${slug}`)
   }
   return entry ? { ...(entry.data as unknown as Post), slug } : null
+}
+
+/**
+ * The story a renamed one became. EmDash records a slug change under the collection's
+ * /news-events/ address, so CSR stories need this lookup to keep their /csr/ address working.
+ */
+export async function renamedPost(slug: string): Promise<Post | null> {
+  const db = await getDb()
+  const rule = await db.selectFrom('_emdash_redirects').select('destination')
+    .where('source', '=', `/news-events/${slug}`).where('enabled', '=', 1).executeTakeFirst()
+  const next = rule?.destination.match(/^\/news-events\/([^/]+)$/)?.[1]
+  return next ? getPost(next) : null
 }

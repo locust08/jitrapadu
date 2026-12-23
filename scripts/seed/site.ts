@@ -17,7 +17,7 @@ export const site = {
     list('phones', [str('name', 'Contact person (optional)'), str('number')]),
     str('email'), str('fax'), str('contacts_heading'), str('copyright_year'), str('registration', 'Company registration'), str('rights', 'Rights statement'),
     image('affiliate_logo'), str('cta_title', 'Call-to-action title'), text('cta_text', 'Call-to-action text'), str('cta_label', 'Call-to-action button'),
-    str('header_button_label'), str('mobile_contact_label'),
+    str('header_button_label'), str('mobile_contact_label'), text('opening_hours', 'Opening hours (blank hides them)'),
   ], {
     company_name: 'Jitrapadu Engineering Sdn. Bhd.',
     tagline: 'Engineering Excellence,\nPowering Innovation',
@@ -50,9 +50,9 @@ export const site = {
         group('Our Solution', '/solutions/telecom-tower-monopole', solutions),
         link('Our Factory', '/our-factory'),
         group('Portfolio', '/portfolio', [
-          link('Telecom Tower & Monopole', '/portfolio/telecom-tower-monopole/'),
-          link('Rapid Deployment System', '/portfolio/rapid-deployment-system/'),
-          link('Smart Pole & Lamp Pole', '/portfolio/smart-pole-lamp-pole/'),
+          link('Telecom Tower & Monopole', '/portfolio/telecom-tower-monopole'),
+          link('Rapid Deployment System', '/portfolio/rapid-deployment-system'),
+          link('Smart Pole & Lamp Pole', '/portfolio/smart-pole-lamp-pole'),
         ]),
         group('Resources', '/resources', [
           link('Article', '/blog/articles'), link('News', '/blog/news'), link('Events', '/blog/events'), link('CSR', '/csr'),
