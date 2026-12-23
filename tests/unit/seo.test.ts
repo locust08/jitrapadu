@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { resized, srcSet } from '../../src/content/images'
-import { breadcrumbList, canonicalUrl, isReviewHost, jsonLd, normalizedPath, robotsTxt, sitemapXml, summary } from '../../src/content/seo'
+import { breadcrumbList, canonicalUrl, isReviewHost, jsonLd, normalizedPath, robotsTxt, sitemapXml, summary, withHeader } from '../../src/content/seo'
 
 const origin = 'https://example.com'
 
@@ -79,4 +79,12 @@ test('the CMS switch blocks AI training crawlers without blocking search', () =>
   assert.match(text, /User-agent: Google-Extended\nDisallow: \//)
   assert.doesNotMatch(text, /User-agent: (Googlebot|OAI-SearchBot|Bingbot)/)
   assert.doesNotMatch(robotsTxt(origin), /GPTBot/)
+})
+
+test('a header can be added to a response whose headers are locked', () => {
+  const locked = Response.redirect('https://example.com/a', 301)
+  const result = withHeader(locked, 'X-Robots-Tag', 'noindex')
+  assert.equal(result.headers.get('x-robots-tag'), 'noindex')
+  assert.equal(result.status, 301)
+  assert.equal(result.headers.get('location'), 'https://example.com/a')
 })
