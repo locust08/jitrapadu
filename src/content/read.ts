@@ -5,12 +5,20 @@ import type { NavItem, PageData, PageKey, Partner, Post, PostKind, Project, Site
 
 export class ContentError extends Error {}
 
+/** A fixed page's entry: "main", or the oldest one if an editor changed that slug. */
+export async function pageEntry(collection: string) {
+  const main = await getEmDashEntry(collection, 'main')
+  if (main.entry || main.error) return main
+  const { entries, error } = await getEmDashCollection(collection, { orderBy: { created_at: 'asc' }, limit: 1 })
+  return error || !entries.length ? { ...main, error } : getEmDashEntry(collection, entries[0].id)
+}
+
 /** The single published entry of a fixed page. There is deliberately no fallback copy. */
 export async function getPage<K extends PageKey>(key: K): Promise<PageData[K]> {
   const collection = `page_${key}`
-  const { entry, error } = await getEmDashEntry(collection, 'main')
+  const { entry, error } = await pageEntry(collection)
   if (error || !entry) {
-    console.error(`Content read failed for ${collection}:`, error?.message ?? 'entry "main" is not published')
+    console.error(`Content read failed for ${collection}:`, error?.message ?? 'no published entry')
     throw new ContentError(`Missing content: ${collection}`)
   }
   return entry.data as unknown as PageData[K]

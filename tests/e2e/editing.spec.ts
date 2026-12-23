@@ -363,6 +363,18 @@ test('categories can be renamed, and a new story carries no sample wording', asy
   await unpublish('posts', created.item.id)
 })
 
+test('a fixed page whose slug was changed still shows its content', async ({ page }) => {
+  const entry = await get('page_terms_and_conditions', 'main')
+  await save('page_terms_and_conditions', entry.id, { slug: 'our-terms', data: { title: 'Renamed slug terms' } })
+  await publish('page_terms_and_conditions', entry.id)
+  const response = await page.goto('/terms-and-conditions')
+  expect(response!.status()).toBe(200)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Renamed slug terms')
+  expect(await (await page.request.get('/sitemap.xml')).text()).toContain('/terms-and-conditions</loc>')
+  await save('page_terms_and_conditions', entry.id, { slug: 'main' })
+  await publish('page_terms_and_conditions', entry.id)
+})
+
 test('the field sync adds a field missing from a live database', async () => {
   await ok(await admin.delete('/_emdash/api/schema/collections/page_resources/fields/social_title', { headers }))
   const request = async (method: string, path: string, body?: unknown) => ok(await admin.fetch(`/_emdash/api${path}`, { method, headers, data: body }))
