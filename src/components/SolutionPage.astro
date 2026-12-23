@@ -5,6 +5,7 @@ import Img from './Img.astro'
 import Base from '../layouts/Base.astro'
 import '../styles/tower-fluid.css'
 import '../styles/solution-fluid.css'
+import { solutionName } from '../content/portfolio'
 import { getPage, getProjects } from '../content/read'
 import { imageSrc, lines, present } from '../content/rules'
 import type { SolutionSlug } from '../content/types'
@@ -17,7 +18,7 @@ import ShaderFill from './ShaderFill.astro'
 
 interface Props { solution: SolutionSlug; name: 'solution_tower' | 'solution_rds' | 'solution_smart'; page: string; title?: string; description?: string }
 const { solution, name, page, title, description } = Astro.props
-const [data, projects] = await Promise.all([getPage(name), getProjects(solution)])
+const [data, projects, portfolio] = await Promise.all([getPage(name), getProjects(solution), getPage('portfolio')])
 const questions = (data.faqs ?? []).filter(faq => present(faq.question) && present(faq.answer))
 // The tower page is its own Figma composition; the other two share one.
 const tower = solution === 'telecom-tower-monopole'
@@ -77,7 +78,7 @@ const faqRings = { falloff: 2.299999952316284, inverseFalloff: false, ringCount:
       <div data-reveal>{present(data.featured_title) && <h2><FoldText text={data.featured_title} /></h2>}{present(data.featured_text) && <p>{data.featured_text}</p>}</div>
       {present(data.featured_link_label) && <a class="tower-project-label" href={`/portfolio/${solution}`}>{data.featured_link_label} <FigmaIcon name="arrow-right" /></a>}
     </div>
-    <div class="tower-projects">{projects.map(project => <ProjectCard project={project} />)}</div>
+    <div class="tower-projects">{projects.map(project => <ProjectCard project={project} category={solutionName(project.solution, portfolio.categories)} />)}</div>
   </section>}
   <section class="tower-section tower-faq">
     <div class="tower-pattern" aria-hidden="true"><ShaderFill class="absolute" params={faqRings} /></div>

@@ -82,7 +82,7 @@ export type SolutionData = Seo & {
 
 export type PortfolioData = Seo & {
   title: string; banner?: ImageValue; intro_title?: string; intro_text?: string
-  categories: Rows<{ solution: SolutionSlug; banner?: ImageValue; description?: string; meta_title?: string; meta_description?: string }>
+  categories: Rows<{ solution: SolutionSlug; banner?: ImageValue; name?: string; description?: string; meta_title?: string; meta_description?: string }>
   cta_title?: string; cta_text?: string; cta_label?: string
 }
 
@@ -90,6 +90,8 @@ export type PostKind = 'blog' | 'csr'
 export type Post = Seo & {
   slug: string; title: string; kind: PostKind; category?: string; excerpt?: string; image?: ImageValue
   body?: { heading?: string; text?: string }[]; publish_date?: string; year?: number; display_order?: number
+  csr_category?: string
+  sample_content?: boolean
   sources?: { title?: string; url?: string }[]
   /** Set by EmDash: authors credited in the admin, and the last save. */
   bylines?: { byline: { displayName: string } }[]; updatedAt?: Date | string
@@ -100,10 +102,12 @@ export type BlogData = Seo & {
   description_all?: string; description_article?: string; description_news?: string; description_events?: string
   meta_title_article?: string; meta_title_news?: string; meta_title_events?: string
   meta_description_article?: string; meta_description_news?: string; meta_description_events?: string
+  name_article?: string; name_news?: string; name_events?: string
   draft_note?: string; undated_label?: string; article_undated_label?: string
 }
 export type CsrData = Seo & {
   title: string; banner?: ImageValue; intro_title?: string; intro_text?: string; year_note?: string
+  name_education?: string; name_community?: string; name_environment?: string
   year_label?: string; initiative_label?: string; article_label?: string; article_notice?: string
 }
 

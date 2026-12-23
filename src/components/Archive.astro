@@ -3,7 +3,7 @@ import { summary } from '../content/seo'
 import Img from './Img.astro'
 import Base from '../layouts/Base.astro'
 import '../styles/resources.css'
-import { blogCategories, blogCategoryHref, type BlogCategory } from '../content/blog'
+import { blogCategories, blogCategoryHref, categoryName, type BlogCategory } from '../content/blog'
 import { csrCardLabel } from '../content/csr'
 import { getPage, getPosts } from '../content/read'
 import { imageSrc, present } from '../content/rules'
@@ -17,7 +17,10 @@ const csr = kind === 'csr'
 const [blog, csrData, all] = await Promise.all([csr ? null : getPage('blog'), csr ? getPage('csr') : null, getPosts(kind)])
 const posts = category ? all.filter(post => post.category === category) : all
 const key = (category?.toLowerCase() ?? 'all') as 'all' | 'article' | 'news' | 'events'
-const heading = category ?? 'All updates'
+const names = csr ? csrData! : blog!
+const nameOf = (value: string) => categoryName({ kind: 'blog', category: value }, names)!
+const name = category && nameOf(category)
+const heading = name ?? 'All updates'
 const banner = imageSrc(csr ? csrData!.banner : blog![`banner_${key}`])
 const description = csr ? csrData!.intro_text : blog![`description_${key}`]
 const years = [...new Set(all.flatMap(post => post.year ? [post.year] : []))].sort((a, b) => b - a)
@@ -25,27 +28,27 @@ const perPage = csr ? 4 : 5
 const pages = Math.ceil(posts.length / perPage)
 const metaKey = category && (key as 'article' | 'news' | 'events')
 const metaTitle = metaKey ? blog![`meta_title_${metaKey}`] : undefined
-const title = present(metaTitle) ? metaTitle : csr ? 'CSR | Jitrapadu Engineering' : category ? `${category} | Blog | Jitrapadu Engineering` : 'Blog | Jitrapadu Engineering'
+const title = present(metaTitle) ? metaTitle : csr ? 'CSR | Jitrapadu Engineering' : category ? `${name} | Blog | Jitrapadu Engineering` : 'Blog | Jitrapadu Engineering'
 ---
-<Base page={kind} canvas="resource-page" title={title} description={summary(metaKey ? blog![`meta_description_${metaKey}`] : undefined, description)} crumbs={[{ name: csr ? csrData!.title : blog!.title, path: `/${kind}` }, ...(category ? [{ name: category, path: blogCategoryHref(category) }] : [])]} seo={csr ? csrData!.seo : category ? undefined : blog!.seo} social={csr ? csrData! : category ? undefined : blog!}>
-  <section data-reveal class={`resource-hero page-banner ${csr ? 'csr-hero' : 'news-hero'}`}>{banner && <Img src={banner} alt="" sizes="100vw" max={1920} eager />}<div class="resource-hero-copy"><h1><FoldText text={csr ? csrData!.title : blog!.title} />{category && <span class="sr-only">: {category}</span>}</h1></div></section>
+<Base page={kind} canvas="resource-page" title={title} description={summary(metaKey ? blog![`meta_description_${metaKey}`] : undefined, description)} crumbs={[{ name: csr ? csrData!.title : blog!.title, path: `/${kind}` }, ...(category ? [{ name: name!, path: blogCategoryHref(category) }] : [])]} seo={csr ? csrData!.seo : category ? undefined : blog!.seo} social={csr ? csrData! : category ? undefined : blog!}>
+  <section data-reveal class={`resource-hero page-banner ${csr ? 'csr-hero' : 'news-hero'}`}>{banner && <Img src={banner} alt="" sizes="100vw" max={1920} eager />}<div class="resource-hero-copy"><h1><FoldText text={csr ? csrData!.title : blog!.title} />{category && <span class="sr-only">: {name}</span>}</h1></div></section>
   <section class="resource-shell archive-layout" data-reveal>
     <aside class="archive-sidebar" aria-label="Post filters">
       <h2><FoldText text={csr ? 'Filter by year' : 'Filter by'} /></h2>
       {csr
         ? <label class="archive-year-filter">Year<select aria-describedby="csr-year-note"><option value="All">All years</option>{years.map(year => <option value={year}>{year}</option>)}</select></label>
-        : <div class="archive-filters">{[undefined, ...blogCategories.map(item => item.label)].map(item => <button type="button" aria-pressed={category === item ? 'true' : 'false'} data-href={blogCategoryHref(item)}><span>{item ?? 'All updates'}</span></button>)}</div>}
-      {csr && present(csrData!.year_note) && <p id="csr-year-note" class="archive-year-note">{csrData!.year_note}</p>}
+        : <div class="archive-filters">{[undefined, ...blogCategories.map(item => item.label)].map(item => <button type="button" aria-pressed={category === item ? 'true' : 'false'} data-href={blogCategoryHref(item)}><span>{item ? nameOf(item) : 'All updates'}</span></button>)}</div>}
+      {csr && all.some(post => post.sample_content) && present(csrData!.year_note) && <p id="csr-year-note" class="archive-year-note">{csrData!.year_note}</p>}
     </aside>
-    <div class="archive-results" data-per-page={perPage} data-category={category} data-kind={kind}>
+    <div class="archive-results" data-per-page={perPage} data-category={name} data-kind={kind}>
       <div class="archive-category-intro">
         {present(csr ? csrData!.intro_title : heading) && <h2><FoldText text={(csr ? csrData!.intro_title : heading)!} /></h2>}
         {present(description) && <p>{description}</p>}
-        {!csr && present(blog!.draft_note) && <p class="editorial-draft-note">{blog!.draft_note}</p>}
+        {!csr && all.some(post => post.sample_content) && present(blog!.draft_note) && <p class="editorial-draft-note">{blog!.draft_note}</p>}
       </div>
-      <p class="result-count" role="status">{posts.length} {posts.length === 1 ? 'story' : 'stories'}{category ? ` in ${category}` : ''}</p>
+      <p class="result-count" role="status">{posts.length} {posts.length === 1 ? 'story' : 'stories'}{name ? ` in ${name}` : ''}</p>
       <p class="archive-empty" role="status" hidden={posts.length > 0}>No posts are available in this {csr ? 'year' : 'category'} yet.</p>
-      <div class="post-grid">{posts.map((post, index) => <PostCard post={post} undated={(csr ? csrCardLabel(post, csrData!) : blog!.undated_label) ?? ''} featured={!csr && !category && index === 0} hidden={index >= perPage} />)}</div>
+      <div class="post-grid">{posts.map((post, index) => <PostCard post={post} category={categoryName(post, names)} undated={(csr ? csrCardLabel(post, csrData!) : blog!.undated_label) ?? ''} featured={!csr && !category && index === 0} hidden={index >= perPage} />)}</div>
       <nav class="archive-pagination" aria-label="Archive pagination" hidden={pages < 2}>
         <button type="button" disabled aria-label="Previous page" data-page="previous"><Icon name="chevron-left" size={18} /></button>
         {Array.from({ length: Math.max(pages, 1) }, (_, index) => <button type="button" data-page={index + 1} aria-current={index === 0 ? 'page' : undefined}>{index + 1}</button>)}

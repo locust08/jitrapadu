@@ -7,6 +7,7 @@ export const archives = [
   page('blog', 'Blog', [
     heading('title'),
     image('banner_all', 'Banner (all updates)'), image('banner_article', 'Banner (Article)'), image('banner_news', 'Banner (News)'), image('banner_events', 'Banner (Events)'),
+    str('name_article', 'Category name (blank keeps "Article")'), str('name_news', 'Category name (blank keeps "News")'), str('name_events', 'Category name (blank keeps "Events")'),
     text('description_all'), text('description_article'), text('description_news'), text('description_events'),
     str('meta_title_article', 'Search title (Article)'), str('meta_title_news', 'Search title (News)'), str('meta_title_events', 'Search title (Events)'),
     text('meta_description_article', 'Search description (Article)'), text('meta_description_news', 'Search description (News)'), text('meta_description_events', 'Search description (Events)'),
@@ -25,6 +26,7 @@ export const archives = [
   }),
   page('csr', 'CSR', [
     heading('title'), image('banner'), str('intro_title'), text('intro_text'),
+    str('name_education', 'Category name (blank keeps "Education")'), str('name_community', 'Category name (blank keeps "Community")'), str('name_environment', 'Category name (blank keeps "Environment")'),
     text('year_note', 'Note under the year filter (blank hides it)'),
     str('year_label', 'Wording before a story year'), str('initiative_label', 'Wording on story cards'), str('article_label', 'Wording on a story page'),
     text('article_notice', 'Review notice on story pages (blank hides it)'),

@@ -5,7 +5,7 @@ import { postHref } from '../content/blog'
 import Img from './Img.astro'
 import Base from '../layouts/Base.astro'
 import '../styles/resources.css'
-import { blogCategoryHref } from '../content/blog'
+import { blogCategoryHref, categoryName } from '../content/blog'
 import { csrArticleLabel, csrCardLabel } from '../content/csr'
 import { getPage, getPosts } from '../content/read'
 import { imageSrc, postDateLabel, present, relatedPosts } from '../content/rules'
@@ -28,7 +28,9 @@ const sources = (post.sources ?? []).flatMap(source => {
 })
 const related = relatedPosts(all, post.slug)
 const image = imageSrc(post.image)
-const dateLabel = postDateLabel(post, (csr ? csrArticleLabel(post, csrData!) : blog!.article_undated_label) ?? '')
+const names = csr ? csrData! : blog!
+const category = categoryName(post, names)
+const dateLabel = postDateLabel(post, (csr ? csrArticleLabel(post, csrData!) : post.sample_content ? blog!.article_undated_label : blog!.undated_label) ?? '')
 ---
 <Base page={csr ? 'csr-post' : 'news-post'} canvas="resource-page" title={`${post.title} | Jitrapadu Engineering`} seo={post.seo} social={post} description={description} crumbs={[parent, { name: post.title, path: postHref(post) }]} showCrumbs={false} schema={[{
   '@type': 'BlogPosting', headline: post.title, ...(description && { description }),
@@ -43,12 +45,12 @@ const dateLabel = postDateLabel(post, (csr ? csrArticleLabel(post, csrData!) : b
   <article class="resource-shell article-layout">
     <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href={parent.path}>{parent.name}</a><span>/</span><span aria-current="page">{post.title}</span></nav>
     <div class="article-body">
-      {present(post.category) && <span class="post-category">{post.category}</span>}
+      {present(category) && <span class="post-category">{category}</span>}
       {present(dateLabel) && <p class="post-date">{dateLabel}</p>}
       {authors.length > 0 && <p class="post-date">By {authors.join(', ')}</p>}
       <h1><FoldText text={post.title} /></h1>
       {present(post.excerpt) && <p class="article-lead">{post.excerpt}</p>}
-      {csr && present(csrData!.article_notice) && <aside class="article-draft">{csrData!.article_notice}</aside>}
+      {csr && post.sample_content && present(csrData!.article_notice) && <aside class="article-draft">{csrData!.article_notice}</aside>}
       {image && <Img class="article-inline-image" src={image} alt={post.image?.alt ?? ''} sizes="(max-width: 768px) 100vw, 50vw" />}
       {(post.body ?? []).map(section => <section data-reveal>{present(section.heading) && <h2><FoldText text={section.heading} /></h2>}{present(section.text) && <p>{section.text}</p>}</section>)}
       {sources.length > 0 && <section class="article-sources"><h2>Sources</h2><ul>{sources.map(source => <li><a href={source.href} rel="noopener">{source.title}</a></li>)}</ul></section>}
@@ -56,6 +58,6 @@ const dateLabel = postDateLabel(post, (csr ? csrArticleLabel(post, csrData!) : b
   </article>
   {related.length > 0 && <section class="resource-shell related-posts">
     <div class="related-heading"><h2><FoldText text={`Related ${csr ? 'CSR stories' : 'posts'}`} /></h2><a href={csr ? '/csr' : '/blog'}>View all {csr ? 'stories' : 'updates'}<Icon name="arrow-right" size={16} /></a></div>
-    <div class="related-grid">{related.map(item => <PostCard post={item} undated={(csr ? csrCardLabel(item, csrData!) : blog!.undated_label) ?? ''} />)}</div>
+    <div class="related-grid">{related.map(item => <PostCard post={item} category={categoryName(item, names)} undated={(csr ? csrCardLabel(item, csrData!) : blog!.undated_label) ?? ''} />)}</div>
   </section>}
 </Base>

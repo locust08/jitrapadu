@@ -339,6 +339,30 @@ test('social wording, sources, opening hours and category search wording can be 
   await expect(page.locator('meta[name=description]')).toHaveAttribute('content', 'RDS wording for search.')
 })
 
+test('categories can be renamed, and a new story carries no sample wording', async ({ page }) => {
+  await edit('page_blog', 'main', { name_news: 'Company news' })
+  await page.goto('/blog/news')
+  await expect(page).toHaveTitle('Company news from Klang')
+  await expect(page.getByRole('button', { name: 'Company news' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.archive-category-intro h2')).toHaveText('Company news')
+
+  const portfolio = await get('page_portfolio', 'main')
+  const categories = portfolio.data.categories as { solution: string }[]
+  await edit('page_portfolio', 'main', { categories: categories.map(item => item.solution === 'rapid-deployment-system' ? { ...item, name: 'Rapid masts' } : item) })
+  await page.goto('/portfolio/rapid-deployment-system')
+  await expect(page.locator('.portfolio-category-intro h2')).toHaveText('Rapid masts')
+  await expect(page.locator('.portfolio-filters')).toContainText('Rapid masts')
+
+  const created = await ok(await admin.post('/_emdash/api/content/posts', { headers, data: { slug: 'a-real-story', data: { title: 'A real story', kind: 'csr', csr_category: 'Community', year: 2026 } } }))
+  await publish('posts', created.item.id)
+  await edit('page_csr', 'main', { name_community: 'Local people' })
+  await page.goto('/csr/a-real-story')
+  await expect(page.locator('.article-body .post-category')).toHaveText('Local people')
+  await expect(page.locator('.article-body .post-date')).toHaveText('2026')
+  await expect(page.locator('.article-draft')).toHaveCount(0)
+  await unpublish('posts', created.item.id)
+})
+
 test('the field sync adds a field missing from a live database', async () => {
   await ok(await admin.delete('/_emdash/api/schema/collections/page_resources/fields/social_title', { headers }))
   const request = async (method: string, path: string, body?: unknown) => ok(await admin.fetch(`/_emdash/api${path}`, { method, headers, data: body }))

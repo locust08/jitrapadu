@@ -16,7 +16,9 @@ export const posts: SeedModule = {
     fields: [
       { slug: 'title', label: 'Title', type: 'string', required: true },
       { ...select('kind', ['blog', 'csr'], 'Section'), required: true },
-      select('category', ['Article', 'News', 'Events', 'Education', 'Community', 'Environment'], 'Category (blog: Article, News or Events)'),
+      select('category', ['Article', 'News', 'Events'], 'Blog category (blog stories only)'),
+      select('csr_category', ['Education', 'Community', 'Environment'], 'CSR category (CSR stories only)'),
+      { slug: 'sample_content', label: 'Sample story (shows the draft and review wording)', type: 'boolean' },
       text('excerpt'),
       image('image'),
       list('body', [str('heading'), text('text')], { label: 'Sections' }),
@@ -34,7 +36,8 @@ export const posts: SeedModule = {
     data: {
       title: post.title,
       kind,
-      category: post.category,
+      ...(kind === 'csr' ? { csr_category: post.category } : { category: post.category }),
+      sample_content: true,
       excerpt: post.excerpt,
       image: media(post.image.slice(1), 'Illustration accompanying this draft story'),
       body: post.body,

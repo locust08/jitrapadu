@@ -199,3 +199,9 @@ node --import tsx scripts/sync-fields.ts --url https://jitrapadu.sites.locus-t.c
 
 The first run lists what is missing. `--apply` only adds; it never changes or removes a field.
 Pages work before the fields exist.
+
+For the category and "Pages" fixes, after the fields are added, run once (same dry run, then `--apply`):
+
+```bash
+node --import tsx scripts/fix-editor-feedback.ts --url https://jitrapadu.sites.locus-t.com
+```
