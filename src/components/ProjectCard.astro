@@ -1,18 +1,17 @@
 ---
 import Img from './Img.astro'
 import '../styles/project-card.css'
-import { solutionLabels } from '../content/portfolio'
 import { imageSrc, present } from '../content/rules'
 import type { Project } from '../content/types'
 import Icon from './Icon.astro'
-interface Props { project: Project }
-const { project } = Astro.props
+interface Props { project: Project; category: string }
+const { project, category } = Astro.props
 const alt = `${project.description ?? ''} at ${project.title}`
 const images = [
   { src: imageSrc(project.image), alt },
   ...(project.gallery ?? []).map(item => ({ src: imageSrc(item.image), alt: item.alt || item.image?.alt || alt })),
 ].filter(item => item.src)
-const detail = { title: project.title, location: project.location, structure: project.description, category: solutionLabels[project.solution], images }
+const detail = { title: project.title, location: project.location, structure: project.description, category, images }
 ---
 <article class="project-card" data-card data-reveal>
   <div class="project-card-image">{imageSrc(project.image) && <Img data-card-image image={project.image} alt={alt} sizes="(max-width: 768px) 100vw, 640px" />}</div>

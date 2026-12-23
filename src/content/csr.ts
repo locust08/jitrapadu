@@ -1,11 +1,15 @@
-import { present } from './rules'
+import { present } from './rules.ts'
 import type { CsrData, Post } from './types'
 
-/** "Illustrative year: 2026 · Proposed initiative", built from the editable wording. */
+const year = (post: Post, data: CsrData) => post.year && present(data.year_label)
+  ? (post.sample_content ? `${data.year_label}: ${post.year}` : String(post.year))
+  : ''
+
+/** "Illustrative year: 2026 · Proposed initiative" on a sample story, "2026" on a real one. */
 export function csrCardLabel(post: Post, data: CsrData): string {
-  return [post.year && present(data.year_label) ? `${data.year_label}: ${post.year}` : '', data.initiative_label ?? ''].filter(Boolean).join(' · ')
+  return [year(post, data), post.sample_content ? data.initiative_label ?? '' : ''].filter(Boolean).join(' · ')
 }
 
 export function csrArticleLabel(post: Post, data: CsrData): string {
-  return [data.article_label ?? '', post.year && present(data.year_label) ? `${data.year_label}: ${post.year}` : ''].filter(Boolean).join(' · ')
+  return [post.sample_content ? data.article_label ?? '' : '', year(post, data)].filter(Boolean).join(' · ')
 }

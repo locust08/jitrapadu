@@ -3,7 +3,7 @@ import { summary } from '../content/seo'
 import Img from './Img.astro'
 import Base from '../layouts/Base.astro'
 import '../styles/portfolio.css'
-import { solutionLabels } from '../content/portfolio'
+import { solutionLabels, solutionName } from '../content/portfolio'
 import { getPage, getProjects } from '../content/read'
 import { imageSrc, present } from '../content/rules'
 import type { SolutionSlug } from '../content/types'
@@ -16,10 +16,10 @@ interface Props { category?: SolutionSlug }
 const { category } = Astro.props
 const [data, projects] = await Promise.all([getPage('portfolio'), getProjects(category)])
 const details = data.categories?.find(item => item.solution === category)
-const label = category && solutionLabels[category]
+const label = category && solutionName(category, data.categories)
 const banner = imageSrc(category ? details?.banner : data.banner)
 const path = (value?: string) => value ? `/portfolio/${value}` : '/portfolio'
-const options = [{ id: undefined, label: 'All Projects' }, ...Object.entries(solutionLabels).map(([id, label]) => ({ id, label }))]
+const options = [{ id: undefined, label: 'All Projects' }, ...(Object.keys(solutionLabels) as SolutionSlug[]).map(id => ({ id, label: solutionName(id, data.categories) }))]
 ---
 <Base
   page="portfolio"
@@ -47,7 +47,7 @@ const options = [{ id: undefined, label: 'All Projects' }, ...Object.entries(sol
       {category && <div class="portfolio-category-intro"><h2><FoldText text={label!} /></h2>{present(details?.description) && <p>{details.description}</p>}</div>}
       <p class="portfolio-result-status" role="status">{projects.length} {projects.length === 1 ? 'project' : 'projects'}{label ? ` · ${label}` : ''}</p>
       {projects.length === 0 && <p class="portfolio-empty" role="status">No projects are available in this category yet.</p>}
-      <div class="portfolio-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
+      <div class="portfolio-grid">{projects.map(project => <ProjectCard project={project} category={solutionName(project.solution, data.categories)} />)}</div>
     </div>
   </section>
   <ProjectGallery slot="after" />
