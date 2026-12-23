@@ -1,8 +1,7 @@
 import type { APIRoute } from 'astro'
-import { getEmDashEntry } from 'emdash'
 import { blogCategories, postHref } from '../content/blog'
 import { solutionLabels } from '../content/portfolio'
-import { getPosts, getProjects, ContentError } from '../content/read'
+import { getPosts, getProjects, ContentError, pageEntry } from '../content/read'
 import { sitemapXml } from '../content/seo'
 
 const pages = {
@@ -20,7 +19,7 @@ const listed = (path: string, data: Indexed) => data.seo?.noIndex || data.seo?.c
 
 export const GET: APIRoute = async ({ url }) => {
   const fixed = await Promise.all(Object.entries(pages).map(async ([key, path]) => {
-    const { entry, error } = await getEmDashEntry(`page_${key}`, 'main')
+    const { entry, error } = await pageEntry(`page_${key}`)
     if (error) throw new ContentError(`Could not read page_${key}`)
     return entry ? listed(path, entry.data as Indexed) : []
   }))
