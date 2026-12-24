@@ -7,7 +7,7 @@ import '../styles/tower-fluid.css'
 import '../styles/solution-fluid.css'
 import { solutionName } from '../content/portfolio'
 import { getPage, getProjects } from '../content/read'
-import { imageSrc, lines, present } from '../content/rules'
+import { imageSrc, latest, lines, present } from '../content/rules'
 import type { SolutionSlug } from '../content/types'
 import Faq from './Faq.astro'
 import FigmaIcon from './FigmaIcon.astro'
@@ -78,7 +78,7 @@ const faqRings = { falloff: 2.299999952316284, inverseFalloff: false, ringCount:
       <div data-reveal>{present(data.featured_title) && <h2><FoldText text={data.featured_title} /></h2>}{present(data.featured_text) && <p>{data.featured_text}</p>}</div>
       {present(data.featured_link_label) && <a class="tower-project-label" href={`/portfolio/${solution}`}>{data.featured_link_label} <FigmaIcon name="arrow-right" /></a>}
     </div>
-    <div class="tower-projects">{projects.map(project => <ProjectCard project={project} category={solutionName(project.solution, portfolio.categories)} />)}</div>
+    <div class="tower-projects">{latest(projects, 3).map(project => <ProjectCard project={project} category={solutionName(project.solution, portfolio.categories)} />)}</div>
   </section>}
   <section class="tower-section tower-faq">
     <div class="tower-pattern" aria-hidden="true"><ShaderFill class="absolute" params={faqRings} /></div>

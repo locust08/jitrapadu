@@ -19,6 +19,12 @@ export function imageSrc(value: ImageValue): string | undefined {
   return key ? `/_emdash/api/media/file/${key}` : undefined
 }
 
+type Added = { createdAt: Date; display_order?: number }
+
+/** The most recently added entries, newest first. Entries added together go by display order, last first. */
+export const latest = <T extends Added>(items: T[], count: number): T[] =>
+  [...items].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || (b.display_order ?? 0) - (a.display_order ?? 0)).slice(0, count)
+
 type Sortable = { slug: string; publish_date?: string; display_order?: number }
 
 /** Dated stories first, newest first; undated ones after, in their display order. */

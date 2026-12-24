@@ -41,7 +41,7 @@ Sign in at `/_emdash/admin`.
 | Text, images and lists of each page | Pages → the page → entry `main` |
 | Company details, footer, call-to-action defaults | Pages → Site settings |
 | Header and footer links | Menus |
-| Projects, partners | their own collections, ordered by "Display order" |
+| Projects, partners | their own collections, ordered by "Display order"; solution pages show the 3 most recently added projects |
 | Blog and CSR stories | Blog and CSR stories |
 | Search title and description | the SEO panel of an entry |
 

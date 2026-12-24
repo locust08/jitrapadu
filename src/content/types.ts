@@ -66,7 +66,7 @@ export type FactoryData = Seo & {
 
 export type SolutionSlug = 'telecom-tower-monopole' | 'rapid-deployment-system' | 'smart-pole-lamp-pole'
 export type Project = {
-  slug: string; title: string; location?: string; solution: SolutionSlug; description?: string
+  slug: string; createdAt: Date; display_order?: number; title: string; location?: string; solution: SolutionSlug; description?: string
   image?: ImageValue; gallery?: { image?: ImageValue; alt?: string }[]
 }
 export type SolutionData = Seo & {
