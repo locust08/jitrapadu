@@ -158,44 +158,32 @@ npx wrangler rollback <version-id>
 Rolling back to the version noted before the first deploy restores the old static site.
 D1 and R2 are left as they are. To restore data, use `wrangler d1 time-travel restore`.
 
-## Production Worker
-
-Created 30 December 2026 (first version `0710be19-9594-4289-af1c-ef1571503e0e`). It is the
-`production` environment in `wrangler.jsonc`:
-
-- Worker `jitrapadu-production`, D1 `jitrapadu-cms-production`, R2 `jitrapadu-media-production`,
-  KV `jitrapadu-production-session`.
-- Routes `jitrapadu.com/*` and `www.jitrapadu.com/*` in the `digitalbee.ai` SaaS zone. They
-  carry traffic only after both names exist as Cloudflare for SaaS custom hostnames and the
-  client points DNS at `fallback.digitalbee.ai`.
-- Until then the site is at https://jitrapadu-production.easondev.workers.dev, which sends
-  `noindex` (`isReviewHost`). `EMDASH_SITE_URL` is set to that address, so passkeys made now
-  belong to it.
-
-Build and deploy:
-
-```bash
-CLOUDFLARE_ENV=production npm run build
-CLOUDFLARE_ENV=production npx wrangler deploy
-```
-
-A build without `CLOUDFLARE_ENV` targets the review Worker. Secrets are per Worker: add
-`--name jitrapadu-production` to `wrangler secret put`.
-
-At cutover: set `EMDASH_SITE_URL` to the public address, set `workers_dev` to `false`, deploy,
-and have every user register a passkey again.
-
 ## Moving to the production domain
 
-1. `npx emdash site export` from the review site.
-2. Deploy a second Worker with its own D1, R2, secrets and route, with
-   `EMDASH_SITE_URL` set to the new address.
-3. Create the first Admin, then `site import` into the empty site.
-4. Users register their passkeys again: passkeys do not move between domains.
-5. Indexing turns on by itself: only `*.sites.locus-t.com` and local hosts send `noindex`
-   (`isReviewHost` in `src/content/seo.ts`, host rule in `public/_headers`). Before launch,
-   confirm or unpublish the event and CSR stories, decide the AI-training crawler policy
-   (admin, Settings, SEO), and submit `/sitemap.xml` to Search Console and Bing.
+Production is this same Worker, D1 and R2: there is no second Worker and no content import.
+(A separate `jitrapadu-production` Worker existed for a few hours on 30 December 2026 and
+was deleted with its D1, R2 and KV.)
+
+Already in place:
+
+- Routes `jitrapadu.com/*` and `www.jitrapadu.com/*` on Worker `jitrapadu`, in the
+  `digitalbee.ai` SaaS zone.
+- Cloudflare for SaaS custom hostnames `jitrapadu.com` and `www.jitrapadu.com` in that zone
+  (fallback origin `fallback.digitalbee.ai`). They stay pending until the client adds DNS.
+
+Cutover:
+
+1. Confirm SMTP works on this Worker (`EMAIL_SMTP_*` secrets): account recovery after the
+   domain change is by email link.
+2. The client adds the TXT validation records shown for each custom hostname, then points
+   `www` (CNAME) and the bare domain at the SaaS zone. MX records stay as they are.
+3. Set `EMDASH_SITE_URL` to the public address (`npx wrangler secret put EMDASH_SITE_URL`).
+4. Users register their passkeys again: passkeys do not move between domains. Users and
+   content are unchanged.
+5. Indexing turns on by itself: only `*.sites.locus-t.com`, `*.workers.dev` and local hosts
+   send `noindex` (`isReviewHost` in `src/content/seo.ts`, host rule in `public/_headers`).
+   Before launch, confirm or unpublish the event and CSR stories, decide the AI-training
+   crawler policy (admin, Settings, SEO), and submit `/sitemap.xml` to Search Console and Bing.
 
 ## History
 

@@ -31,7 +31,7 @@ test('canonical is absolute, without query, and honours an override', () => {
 })
 
 test('only the review host and local hosts are kept out of search', () => {
-  for (const host of ['jitrapadu.sites.locus-t.com', 'jitrapadu-production.easondev.workers.dev', 'localhost', '127.0.0.1']) assert.equal(isReviewHost(host), true)
+  for (const host of ['jitrapadu.sites.locus-t.com', 'jitrapadu.easondev.workers.dev', 'localhost', '127.0.0.1']) assert.equal(isReviewHost(host), true)
   for (const host of ['www.jitrapadu.com', 'jitrapadu.com', 'www.jitrapadu.com.my']) assert.equal(isReviewHost(host), false)
 })
 

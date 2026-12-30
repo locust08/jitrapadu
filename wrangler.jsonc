@@ -7,29 +7,14 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": false,
   "preview_urls": false,
+  // jitrapadu.com reaches these routes through Cloudflare for SaaS custom hostnames in the
+  // digitalbee.ai zone, once the client points DNS there (see docs/CLOUDFLARE_DEPLOYMENT.md).
   "routes": [
-    { "pattern": "jitrapadu.sites.locus-t.com/*", "zone_id": "505c3ab8007c8a0ef1c1b2b19df4a4f9" }
+    { "pattern": "jitrapadu.sites.locus-t.com/*", "zone_id": "505c3ab8007c8a0ef1c1b2b19df4a4f9" },
+    { "pattern": "jitrapadu.com/*", "zone_id": "505c3ab8007c8a0ef1c1b2b19df4a4f9" },
+    { "pattern": "www.jitrapadu.com/*", "zone_id": "505c3ab8007c8a0ef1c1b2b19df4a4f9" }
   ],
   "d1_databases": [{ "binding": "DB", "database_name": "jitrapadu-cms", "database_id": "21cdd060-9250-46ae-8c22-87766305ee39" }],
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "jitrapadu-media" }],
-  "triggers": { "crons": ["* * * * *"] },
-  // Production. Build and deploy with CLOUDFLARE_ENV=production (see docs/CLOUDFLARE_DEPLOYMENT.md).
-  // The routes are in the digitalbee.ai SaaS zone; jitrapadu.com reaches them through
-  // Cloudflare for SaaS custom hostnames once the client points DNS at fallback.digitalbee.ai.
-  "env": {
-    "production": {
-      "name": "jitrapadu-production",
-      // workers.dev is on only until the domain is pointed: it is how the first Admin is
-      // created and the content imported. Turn it off at cutover.
-      "workers_dev": true,
-      "preview_urls": false,
-      "routes": [
-        { "pattern": "jitrapadu.com/*", "zone_id": "505c3ab8007c8a0ef1c1b2b19df4a4f9" },
-        { "pattern": "www.jitrapadu.com/*", "zone_id": "505c3ab8007c8a0ef1c1b2b19df4a4f9" }
-      ],
-      "d1_databases": [{ "binding": "DB", "database_name": "jitrapadu-cms-production", "database_id": "fb6f79f7-397d-4534-8510-7029b79eb350" }],
-      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "jitrapadu-media-production" }],
-      "triggers": { "crons": ["* * * * *"] }
-    }
-  }
+  "triggers": { "crons": ["* * * * *"] }
 }
