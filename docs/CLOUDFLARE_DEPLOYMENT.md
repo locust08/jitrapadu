@@ -158,6 +158,33 @@ npx wrangler rollback <version-id>
 Rolling back to the version noted before the first deploy restores the old static site.
 D1 and R2 are left as they are. To restore data, use `wrangler d1 time-travel restore`.
 
+## Production Worker
+
+Created 30 December 2026 (first version `0710be19-9594-4289-af1c-ef1571503e0e`). It is the
+`production` environment in `wrangler.jsonc`:
+
+- Worker `jitrapadu-production`, D1 `jitrapadu-cms-production`, R2 `jitrapadu-media-production`,
+  KV `jitrapadu-production-session`.
+- Routes `jitrapadu.com/*` and `www.jitrapadu.com/*` in the `digitalbee.ai` SaaS zone. They
+  carry traffic only after both names exist as Cloudflare for SaaS custom hostnames and the
+  client points DNS at `fallback.digitalbee.ai`.
+- Until then the site is at https://jitrapadu-production.easondev.workers.dev, which sends
+  `noindex` (`isReviewHost`). `EMDASH_SITE_URL` is set to that address, so passkeys made now
+  belong to it.
+
+Build and deploy:
+
+```bash
+CLOUDFLARE_ENV=production npm run build
+CLOUDFLARE_ENV=production npx wrangler deploy
+```
+
+A build without `CLOUDFLARE_ENV` targets the review Worker. Secrets are per Worker: add
+`--name jitrapadu-production` to `wrangler secret put`.
+
+At cutover: set `EMDASH_SITE_URL` to the public address, set `workers_dev` to `false`, deploy,
+and have every user register a passkey again.
+
 ## Moving to the production domain
 
 1. `npx emdash site export` from the review site.

@@ -10,7 +10,7 @@ export const canonicalUrl = (origin: string, path: string, override?: string | n
   absolute(origin, override || normalizedPath(path))
 
 export const isReviewHost = (hostname: string) =>
-  hostname === 'localhost' || hostname === '127.0.0.1' || hostname.endsWith('.sites.locus-t.com')
+  hostname === 'localhost' || hostname === '127.0.0.1' || hostname.endsWith('.sites.locus-t.com') || hostname.endsWith('.workers.dev')
 
 /** JSON for a script element: `<` is escaped so editor text cannot close it. */
 export const jsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c')
