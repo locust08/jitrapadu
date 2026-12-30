@@ -28,7 +28,7 @@ export const site = {
       { name: 'Hazim', number: '+6012 728 5663' },
       { name: 'Nazree', number: '+6012 767 3631' },
     ],
-    email: 'hello@jitrapadu.com',
+    email: 'jitrapadu@jitrapadu.com',
     fax: '03-3343 5663',
     contacts_heading: 'Contacts',
     copyright_year: '2026',

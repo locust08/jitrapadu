@@ -25,7 +25,7 @@ export const contact = page('contact', 'Contact Us', [
   submit_label: 'Send Enquiry',
   details_eyebrow: 'Headquarters',
   details_title: 'Jitrapadu Engineering Sdn Bhd',
-  email: 'hello@jitrapadu.com',
+  email: 'jitrapadu@jitrapadu.com',
   people: [
     { heading: 'Telephone', numbers: '+603 3343 5663' },
     { heading: 'Hazim', numbers: '+6012 728 5663\n+6017 7982 984' },
